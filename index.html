@@ -286,6 +286,9 @@ body{background-image:radial-gradient(var(--dot) 1.6px,transparent 2px);backgrou
 .upload-cta .tx span{font-size:.88rem;font-weight:600;color:var(--muted)}
 .row .em{flex:none;font-size:1.6rem;width:46px;height:46px;border-radius:14px;background:var(--cc-soft,var(--surface-2));display:grid;place-items:center}
 .row-btns{display:flex;gap:8px;flex-wrap:wrap}
+#mic-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);max-width:min(560px,92vw);background:#1F2D3A;color:#fff;padding:14px 18px;border-radius:14px;font-size:.95rem;line-height:1.6;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:10000}
+#mic-toast.on{opacity:1;transform:translateX(-50%)}
+#mic-toast b{color:#FFD58A}
 .with-mic{display:flex;gap:8px;align-items:flex-start}
 .with-mic > input,.with-mic > textarea{flex:1;min-width:0}
 .mic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--surface);cursor:pointer;font-size:1.2rem;--press:3px;border-width:2px}
@@ -704,6 +707,8 @@ body:has(.tpage) .gfoot, body:has(.fpage) .gfoot{display:none}
 .rec-guide ol{margin:6px 0;padding-left:22px}
 .rec-galaxy{color:#C0392B;line-height:1.7;padding:12px 16px;background:#FFF6F4;border:1px solid #F3C9C2;border-radius:12px}
 .rec-galaxy b{font-size:1.02rem}
+.rec-galaxy .rec-app{background:#C0392B;color:#fff;font-weight:900;padding:1px 8px;border-radius:6px;font-size:1rem}
+.rec-iphone{margin:8px 0 0;padding-top:8px;border-top:1px dashed #F3C9C2;color:#7A2E22}
 .rec-galaxy ol{margin:6px 0 4px;padding-left:22px}
 .rec-galaxy small{color:#C0392B;opacity:.85}
 .rec-big{font-size:1rem;padding:10px 18px}
@@ -3083,8 +3088,8 @@ const WIZ={
 function wizHTML(f){
   const W=WIZ[f.id]; if(!W) return ""; const v=getF(f), a=v._wz||(v._wz={});
   const step=(s,i)=>{ let ctl="";
-    if(s.type==="area") ctl=`<textarea class="wz-in wz-area" rows="${s.rows||5}" data-wzt="${s.k}" placeholder="${esc(phOf("wz-"+f.id+"-"+s.k,s.ph))}">${esc(a[s.k]||"")}</textarea>`+exHint("wz-"+f.id+"-"+s.k,s.ph);
-    if(s.type==="text") ctl=`<input type="text" class="wz-in" data-wzt="${s.k}" value="${esc(a[s.k]||"")}" placeholder="${esc(phOf("wz-"+f.id+"-"+s.k,s.ph))}">${exHint("wz-"+f.id+"-"+s.k,s.ph)}${s.quick?`<div class="chips wz-quick">${s.quick.map(o=>`<button type="button" class="chip-b" data-wzq="${s.k}" data-val="${esc(o)}">${esc(o)}</button>`).join("")}</div>`:""}`;
+    if(s.type==="area") ctl=`<div class="with-mic"><textarea id="wzi-${s.k}" class="wz-in wz-area" rows="${s.rows||5}" data-wzt="${s.k}" placeholder="${esc(phOf("wz-"+f.id+"-"+s.k,s.ph))}">${esc(a[s.k]||"")}</textarea>${vmic("wzi-"+s.k)}</div>`+exHint("wz-"+f.id+"-"+s.k,s.ph);
+    if(s.type==="text") ctl=`<div class="with-mic"><input id="wzi-${s.k}" type="text" class="wz-in" data-wzt="${s.k}" value="${esc(a[s.k]||"")}" placeholder="${esc(phOf("wz-"+f.id+"-"+s.k,s.ph))}">${vmic("wzi-"+s.k)}</div>${exHint("wz-"+f.id+"-"+s.k,s.ph)}${s.quick?`<div class="chips wz-quick">${s.quick.map(o=>`<button type="button" class="chip-b" data-wzq="${s.k}" data-val="${esc(o)}">${esc(o)}</button>`).join("")}</div>`:""}`;
     if(s.type==="chips"||s.type==="multi") ctl=`<div class="chips">${s.opts.map(o=>{ const on=s.type==="multi"?(a[s.k]||[]).includes(o):a[s.k]===o; return `<label class="chip"><input type="${s.type==="multi"?"checkbox":"radio"}" name="wz-${s.k}" value="${esc(o)}" data-wzc="${s.k}" data-multi="${s.type==="multi"?1:0}" ${on?"checked":""}><span>${esc(o)}</span></label>`; }).join("")}</div>`;
     if(s.type==="nums") ctl=`<div class="wz-nums">${s.items.map(([k,l,u])=>`<label>${esc(l)} <input type="number" min="0" inputmode="numeric" data-wzt="${k}" value="${esc(a[k]||"")}"> ${u}</label>`).join("")}</div>`;
     return `<div class="wz-step"><p class="wz-q"><b>${i+1}</b>${esc(s.q)}</p>${ctl}</div>`; };
@@ -3694,19 +3699,26 @@ document.addEventListener("change",async e=>{
 
 /* ---- 마이크 ---- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-const hasMic = !!SR;
+const hasMic = true; /* 버튼은 항상 보이고, 지원 안 되는 브라우저는 누르면 안내 */
 let recog=null;
+function micToast(m){ let t=document.getElementById("mic-toast"); if(!t){ t=document.createElement("div"); t.id="mic-toast"; t.setAttribute("role","status"); document.body.appendChild(t); } t.innerHTML=m; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),7000); }
+const IN_APP=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent||"");
+function micHelp(){ return IN_APP?"<b>카카오톡 안에서는 마이크를 쓸 수 없어요.</b><br>오른쪽 위 ⋮ → <b>다른 브라우저로 열기</b>(크롬)로 열어 주세요.":"<b>이 브라우저는 말로 입력을 지원하지 않아요.</b><br>PC는 <b>크롬·엣지</b>로 열어 주세요. 휴대폰은 <b>키보드의 🎤 마이크 버튼</b>을 눌러 말하면 돼요."; }
 function startMic(btn,target,onText){
+  if(!SR){ micToast(micHelp()); return; }
   if(recog){ try{recog.stop()}catch(e){} recog=null; document.querySelectorAll(".mic.on").forEach(b=>b.classList.remove("on")); return; }
   try{
     recog=new SR(); recog.lang="ko-KR"; recog.interimResults=false; recog.continuous=false;
     btn.classList.add("on");
     recog.onresult=e=>{ const t=Array.from(e.results).map(r=>r[0].transcript).join(" "); onText(t); };
-    recog.onerror=()=>{ btn.classList.remove("on"); recog=null; };
+    recog.onerror=ev=>{ btn.classList.remove("on"); recog=null; if(ev&&(ev.error==="not-allowed"||ev.error==="service-not-allowed")) micToast("<b>마이크 사용이 막혀 있어요.</b><br>주소창 왼쪽 자물쇠(또는 설정) → <b>마이크 허용</b> 후 다시 눌러 주세요."); else if(ev&&ev.error==="network") micToast("인터넷 연결을 확인해 주세요. (크롬 음성 인식은 인터넷이 필요해요)"); };
     recog.onend=()=>{ btn.classList.remove("on"); recog=null; };
     recog.start();
-  }catch(e){ btn.classList.remove("on"); recog=null; alertMsg("이 화면에서는 마이크를 쓸 수 없어요. 폰 키보드의 마이크 버튼을 써주세요."); }
+  }catch(e){ btn.classList.remove("on"); recog=null; micToast(micHelp()); }
 }
+const vmic=id=>`<button type="button" class="mic b3d" data-vmic="${id}" aria-label="말로 입력">${ico("mic")}</button>`;
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-vmic]"); if(!b) return; const el=document.getElementById(b.dataset.vmic); if(!el) return;
+  startMic(b, el, t=>{ el.value=(el.value?el.value.replace(/\s+$/,"")+" ":"")+t; el.dispatchEvent(new Event("input",{bubbles:true})); }); });
 function alertMsg(m){ const s=document.getElementById("fstatus")||document.getElementById("ustatus"); if(s){ s.textContent=m; s.classList.add("warn"); } }
 
 
@@ -3866,8 +3878,9 @@ function renderRec(){
     <div class="page-head"><p class="label">회의 녹음</p><h2>🎙️ 회의 녹음 서식 만들기 <button type="button" class="man-link" data-man="rec">📘 사용법</button></h2>
       <p>회의·상담 녹음을 글로 바꾸고, 원하는 서식을 누르면 AI가 그 서식에 맞춰 초안을 써 줘요. 회의록 · 프로그램 계획서 · 제안서 · 공문 등 어떤 서식이든 돼요.</p></div>
     <div class="rec-galaxy"><b>★ 중요 · 삼성 갤럭시폰은 녹음하면서 바로 글(텍스트)로 바꿀 수 있어요</b>
-      <ol><li>갤럭시 <b>음성 녹음</b> 앱으로 회의를 녹음해요.</li><li>녹음 파일을 열고 <b>텍스트 변환</b>(글자 모양 버튼)을 눌러요. 언어는 한국어를 골라요.</li><li>바뀐 글을 <b>복사</b>해서 아래 ①의 ‘녹음을 글로 이미 바꿨다면’ 칸에 붙여 넣어요.</li></ol>
-      <small>※ 갤럭시 AI를 지원하는 기종에서 돼요. 메뉴 이름은 기종·버전마다 조금 다를 수 있어요.</small></div>
+      <ol><li>갤럭시 <b class="rec-app">음성 녹음</b> 앱으로 회의를 녹음해요.</li><li>녹음 파일을 열고 <b>텍스트 변환</b>(글자 모양 버튼)을 눌러요. 언어는 한국어를 골라요.</li><li>바뀐 글을 <b>복사</b>해서 아래 ①의 ‘녹음을 글로 이미 바꿨다면’ 칸에 붙여 넣어요.</li></ol>
+      <small>※ 갤럭시 AI를 지원하는 기종에서 돼요. 메뉴 이름은 기종·버전마다 조금 다를 수 있어요.</small>
+      <p class="rec-iphone"><b>아이폰은?</b> 기본 <b class="rec-app">음성 메모</b> 앱에서는 한국어 텍스트 변환이 <b>안 되거나 제한</b>될 수 있어요. 아이폰은 녹음 파일을 아래 ③에서 <b>제미나이</b>에 올려 글로 바꿔 주세요.</p></div>
     <section class="card"><h3 class="step-title"><b>1</b>녹음 파일 올리기</h3>
       <div class="rec-live"><label class="pill b3d main rec-big" for="rec-file">🎙️ 녹음 파일 고르기</label><input type="file" id="rec-file" class="sr-file" accept="audio/*,.m4a,.mp3,.wav,.webm,.aac,.amr,.3gp,.ogg">
         <span id="rec-fname" class="hint">${REC.file?esc(REC.file.name)+` (${(REC.file.size/1048576).toFixed(1)}MB)`:"휴대폰·녹음기 파일 (m4a, mp3 등)"}</span></div>
@@ -3875,7 +3888,7 @@ function renderRec(){
       <div class="rec-warn">녹음 전에 참석자에게 알리고 동의를 받아요. 이용자는 이름 대신 <b>○○님</b>으로 부르고, 주민번호·연락처·진단명은 말하지 않아요. (평가지표 B1 비밀보장)</div>
       <label class="check-mini"><input type="checkbox" id="rec-ok" ${REC.consent?"checked":""}><span>참석자에게 녹음을 알리고 동의를 받았어요</span></label>
       <details class="more"${hasT||REC.on?" open":""}><summary>녹음을 글로 이미 바꿨다면 (갤럭시 텍스트 변환 · PC 받아쓰기)</summary><div class="inner">
-        <div class="field"><label for="rec-text">받아쓴 글 붙여 넣기</label><textarea id="rec-text" rows="6" placeholder="갤럭시에서 텍스트로 바꾼 글을 복사해 붙여 넣어요.">${esc(REC.text)}</textarea>
+        <div class="field"><label for="rec-text">받아쓴 글 붙여 넣기</label><div class="with-mic"><textarea id="rec-text" rows="6" placeholder="갤럭시에서 텍스트로 바꾼 글을 복사해 붙여 넣어요.">${esc(REC.text)}</textarea>${vmic("rec-text")}</div>
           <p class="rec-int" id="rec-int">${esc(REC.interim)}</p><p class="hint" id="rec-count">${hasT?`지금 ${REC.text.length.toLocaleString("ko-KR")}자`:""}</p></div>
         <div class="rec-live">${SR?`<button type="button" class="pill b3d" id="rec-go">${REC.on?"■ 받아쓰기 멈추기":"● PC 마이크로 받아쓰기"}</button>`:""}
           <span id="rec-state">${REC.on?`<span class="rec-dot"></span> 듣는 중 <span class="rec-time" id="rec-time">${recTime()}</span>`:""}</span>
@@ -5512,7 +5525,7 @@ function renderTask(t){
     const lab = `<label for="${id}">${esc(i.label)} ${i.opt?"<small>(선택)</small>":""}</label>`;
     const ctl = i.area ? `<textarea id="${id}" data-input="${i.k}" placeholder="${esc(phOf(id,i.ph))}">${esc(st.v[i.k])}</textarea>`
                        : `<input id="${id}" type="text" data-input="${i.k}" placeholder="${esc(phOf(id,i.ph))}" value="${esc(st.v[i.k])}">`;
-    return `<div class="field">${lab}${ctl}${exHint(id,i.ph)}</div>`;
+    return `<div class="field">${lab}<div class="with-mic">${ctl}${vmic(id)}</div>${exHint(id,i.ph)}</div>`;
   }).join("");
   const related = TASKS.filter(x=>x.cat===t.cat && x.id!==t.id);
 
