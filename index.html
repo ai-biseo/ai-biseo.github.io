@@ -5895,6 +5895,32 @@ emoObs.observe(document.body,{childList:true,subtree:true});
 window.addEventListener("hashchange",route);
 (()=>{ let asked=false; try{ asked=!!localStorage.getItem("aibox-prof-asked"); }catch(e){} if(!PROF.name && !asked) setTimeout(()=>openProf(true),400); })();
 window.addEventListener("popstate",route);
+/* Register document exporters for the additive UI. */
+window.GHBridge={
+ form:id=>FBY[id],
+ blocks:(f,v)=>docBlocks(f,v),
+ blockHTML:blocksHTML,
+ text:blocksText,
+ zip:zipStore,
+ save:saveFile,
+ copy:(s,onOk,onFail)=>copyText(s,null,onOk,onFail),
+ wordBlocks:bs=>zipStore(Object.entries(docxFiles(blocksDocx(bs)))),
+ docx:s=>zipStore(Object.entries(docxFiles(s.split('\n').map(l=>wP(l,{size:22})).join('')))),
+ read:(node,label)=>{
+  if(node.id==='fpreview'&&curForm)return blocksText(docBlocks(curForm,getF(curForm)));
+  if(node.id==='ad-paper'&&curForm)return blocksText(adDraft(curForm,getF(curForm)));
+  if(node.id==='plan-pv'&&current?.plan)return planText(current);
+  const ta=node.matches('textarea')?node:node.querySelector('.out-text');
+  if(ta)return ta.value;
+  if(node.id==='fresults'&&!node.querySelector('.recipe'))return '';
+  return node.innerText?.trim()||'';
+ },
+ word:node=>{
+  const f=node.id==='fpreview'?'fdown':node.id==='ad-paper'?'ad-down':node.id==='myf-pv'?'myf-down':null;
+  const b=f&&document.getElementById(f);
+  if(b){b.click();return true;}return false;
+ }
+};
 route();
 })();
 </script>
