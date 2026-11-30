@@ -27,3 +27,17 @@ body :is(
   .fpage .fnav button,.fpage .fnav button b,.fpage [role="tab"],.tpage [role="tab"],[role="tablist"] > button,[role="tablist"] > button b
 ) {font-weight:450!important;}
 body :is(.gh-tabs>b,.qb b,.gl,.gbox-h h2,.pane .hd h2,[role="heading"]) {font-weight:700!important;}
+
+/* Readable Korean body copy: emphasize with placement and color, not heavy labels. */
+body :is(#app,main.wrap) :is(button,select,option) {font-weight:450!important;}
+body :is(#app,main.wrap) button :is(b,small,strong) {font-weight:450!important;}
+body :is(#app,main.wrap) :is(
+  p,small,figcaption,dd,.hint,.gh-lead,.gl2,.sub2,.gdesc,.mfx-ih .tip,
+  .work-select-row label span,.dck,.dlab label,.ftb td,.aig-path span,.gset-aside li,
+  .dw-step .s,.src td span,.fr-hint,.fr-t small,.pr-body .muted,.note,.gh-phelp
+) {font-weight:400!important;}
+body :is(#app,main.wrap) :is(
+  h1,h2,h3,h4,[role="heading"],.qb b,.gl,.gh-question legend,.work-pedit label,
+  .mfx-ih b,.bar .t,.d-title,.gh-tabs>b,.gset-subhead,.gset-history b,
+  .gh-project-edit-actions strong
+) {font-weight:700!important;}
