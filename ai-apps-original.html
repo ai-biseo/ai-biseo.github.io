@@ -2570,24 +2570,24 @@ const current=render;render=function(){const result=current.apply(this,arguments
 #R .gh-focus-detail > .gh-focus-reference > figure:has(.gh-focus-shot){width:100%}
 </style>
 <style id="gh-official-source-style">
-#R .gh-source-box{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 12px;margin:8px 12px 10px;padding:8px 11px;border:1px solid #e8c66c;border-radius:9px;background:#fff8dc;color:#574129;font-size:14px;line-height:1.45}
-#R .gh-focus-detail>.gh-source-box{margin:0}
-#R .gh-source-box b{color:#50330d;font-weight:800}
-#R .gh-source-link,.gset-app-row a.gset-top-help{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:38px;padding:6px 11px;border:1px solid #9b2030;border-radius:8px;background:#ac2638;color:#fff!important;font-weight:750;text-decoration:underline!important;text-decoration-thickness:1.5px!important;text-underline-offset:3px;overflow-wrap:anywhere;text-align:left}
-#R .gh-source-link:hover,.gset-app-row a.gset-top-help:hover{background:#8b192a}
-#R .gh-source-link:focus-visible,.gset-app-row a.gset-top-help:focus-visible{outline:2px solid #761726;outline-offset:3px}
-#R .gh-source-link-row{display:flex;width:max-content;margin:0 7px 6px 10px;padding:4px 8px;min-height:32px;font-size:12px;line-height:1.4}
-#R .gh-source-box .gh-source-note{flex-basis:100%;font-size:12px}
-#R .gh-source-single{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:8px 12px}
-#R .gh-focus-detail>.gh-source-single{margin:0}
-#R .gh-source-single>.gh-source-link-row,#R .gh-overview-source>.gh-source-link-row{margin:0}
-#R .gh-source-single small{font-size:12px;color:#52615a}
-#R .gh-source-hint{margin:0;font-size:13px;color:#3a5148}
-#R .gh-overview-source{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:1px solid #EADFCF;border-radius:14px;background:#fff;overflow:hidden;min-width:0;padding-bottom:7px}
-#R .gh-overview-source>.ovc{width:100%;flex:1;border:0;border-bottom:1px solid #e8ede9;border-radius:0;min-width:0}
-#R .gh-overview-source>.ovc:focus-visible{outline:2px solid #1e5c46;outline-offset:-3px}
-#R .gh-overview-source>.gh-source-link-row{margin-inline:7px;max-width:calc(100% - 14px);min-height:28px}
-#R .gh-overview-source>.gh-source-link-row:focus-visible{outline-offset:1px}
+#R .gh-source-hint{margin:0;font-size:13px;color:#41554c}
+#R .gh-overview-source{position:relative;display:flex;flex-direction:column;border:1px solid #EADFCF;border-radius:13px;background:#fff;min-width:0}
+#R .gh-overview-source:hover{border-color:#d7ad85}
+#R .gh-overview-head{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:7px 8px;border-radius:12px 12px 0 0;background:#F3F9F5;border-bottom:1px solid #E4EEE7;min-width:0}
+#R .gh-overview-head>.ovc{display:inline-flex;align-items:center;gap:5px;flex:1 1 92px;min-width:0;max-width:100%;border:0;border-radius:5px;background:transparent}
+#R .gh-overview-head>.ovc::after{content:'';position:absolute;inset:0;z-index:1;border-radius:13px}
+#R .gh-overview-head>.ovc:focus-visible::after{outline:2px solid #1e5c46;outline-offset:2px}
+#R .gh-overview-head>.ovc .ovi{width:24px;height:24px;border-radius:6px}
+#R .gh-overview-head>.ovc .ovi svg{width:15px;height:15px}
+#R .gh-overview-head>.ovc b{font-size:14px;color:#1d2826;overflow-wrap:anywhere}
+#R .gh-overview-head>.badge{flex:none}
+#R .gh-overview-head>.gh-source-link{position:relative;z-index:2;display:inline-flex;align-items:center;gap:3px;min-height:23px;padding:2px 6px;border:1px solid #eedac8;border-radius:5px;background:#fff6ee;color:#412e22;font-size:11.5px;font-weight:600;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+#R .gh-overview-head>.gh-source-link:hover{background:#ffebd9;color:#302016}
+#R .gh-source-link:focus-visible{outline:2px solid #92562d;outline-offset:2px}
+#R .gh-overview-source table{width:100%;border-collapse:collapse;font-size:13.5px}
+#R .gh-overview-source th{width:54px;background:#FFF4EA;color:#B5541E;font-weight:800;text-align:center;padding:6px 4px;border-top:1px solid #F3E6D6;vertical-align:top}
+#R .gh-overview-source td{padding:6px 8px;border-top:1px solid #F3E6D6;line-height:1.45;color:#263331;vertical-align:top}
+#R a.gh-source-link:not(.gh-overview-link){font-weight:600;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;color:#412e22}
 @media(max-width:520px){#R .ovg{grid-template-columns:1fr}}
 </style>
 <script id="gh-official-source-links">
@@ -2690,52 +2690,39 @@ const current=render;render=function(){const result=current.apply(this,arguments
   'Claude|모션그래픽':'이 탭의 실습 방식은 예시예요. 링크에서는 관련 제작 도구를 확인할 수 있어요.'
  };
  function el(tag,txt,cls){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
- function link(entry,feature){
-  const [label,url]=entry,b=el('a',feature+' 공식 출처 ↗','gh-source-link gh-source-link-row');
-  b.href=url;b.target='_blank';b.rel='noopener noreferrer';b.setAttribute('aria-label',feature+' 공식 출처: '+label+' (한국어, 새 탭)');return b;
- }
+ const names={
+ 'ChatGPT':{'이미지 편집 화면':'GPT 이미지 편집 안내','움짤 GIF':'GPT 움짤 생성 기능 소개','라이브러리':'GPT 라이브러리 안내','내 dot':'닷 기능 안내','스페이스':'GPT 스페이스 안내','예약':'GPT 예약 작업 안내','플러그인':'GPT 연결 앱 안내','프로젝트':'GPT 프로젝트 안내','웹 검색':'GPT 웹 검색 안내','심층 리서치':'GPT 심층 리서치 안내','스케치':'GPT 스케치 기능 소개','파일 가져오기':'GPT 파일 첨부 안내'},
+ '제미나이':{'음악 30초':'제미나이 음악 생성 안내','영상 만들기':'제미나이 동영상 생성 안내','노트북':'제미나이 노트북 안내','캔버스':'제미나이 Canvas 안내','Deep Research':'제미나이 Deep Research 안내','가이드 학습':'제미나이 가이드 학습 안내','태스크':'제미나이 작업 안내','예약':'제미나이 작업 예약 안내','개인 인텔리전스':'제미나이 개인화 안내'},
+ 'Claude':{'예약됨':'Claude 반복 작업 예약 안내','Design':'Claude Design 안내','한글 서식 스킬':'Claude 맞춤 스킬 관련 안내','Skill 녹화':'Claude 스킬 관련 안내','모션그래픽':'Claude 아티팩트 관련 안내'},
+ 'Canva':{'이미지 편집 사용설명서':'Canva 이미지 편집 안내','원고 → PPT 흐름':'Canva 원고로 PPT 만들기 안내','AI 앱과 연결':'Canva 연결 앱 안내'}
+ };
  function addOfficial(){
   if(typeof VIEW==='undefined'||VIEW!=='apps')return;
   const app=APPS[S.app||0],card=app?.cards[S.fc||0],r=document.getElementById('R');
-  if(!r||!app||r.querySelector('.gh-official-placement'))return;
-  const list=byApp[app.n];if(!card||!list)return;
-  if(card.n==='기능 한눈에'){
-   const grid=r.querySelector('.ovg');if(!grid)return;
-   grid.before(el('p','기능을 누르면 사용법이 열려요. 공식 도움말은 각 표 아래에 있어요.','gh-official-placement gh-source-hint'));
-   [...grid.querySelectorAll('button.ovc[data-feature]')].forEach(button=>{
-    const name=app.cards[Number(button.dataset.feature)]?.n, entry=list[name]?.[0];
-    if(!entry)return;
-    if(app.n==='ChatGPT'&&name==='라이브러리'){
-     const td=button.querySelectorAll('table td');
-     if(td.length===3){td[0].textContent='올리거나 만든 파일을 다시 찾아 쓰는 보관함';td[1].textContent='왼쪽 메뉴 → 라이브러리';td[2].textContent='지난번 보고서나 첨부 파일 다시 사용';}
-    }
-    const wrapper=el('div',null,'gh-overview-source');button.before(wrapper);wrapper.append(button,link(entry,name==='내 dot'?'닷':name));
-   });return;
-  }
-  if(card.n==='메뉴 사용설명서'){
-   const manual=r.querySelector('.man');if(!manual)return;
-   manual.classList.add('gh-official-placement');
-   manual.querySelectorAll('.mm-r').forEach(row=>{
-    const title=row.querySelector('.mm-t b')?.textContent?.trim();
-    const specific=list[row.dataset.go]||list[title];
-    if(specific?.length)row.after(link(specific[0],title));
-   });return;
-  }
-  if(card.n==='이미지 편집 사용설명서'){
-   const manual=r.querySelector('.man');if(!manual)return;
-   manual.classList.add('gh-official-placement');
-   manual.querySelectorAll('.cv-list .mc').forEach(row=>{
-    const title=row.querySelector('.mc-t b')?.textContent?.trim();
-    if(list[title]?.length)row.append(link(list[title][0],title));
-   });return;
-  }
-  const entry=list[card.n]?.[0];if(!entry)return;
-  const panel=el('div',null,'gh-official-placement gh-source-single');
-  panel.append(link(entry,card.n==='내 dot'?'닷':card.n));
-  const note=notes[app.n+'|'+card.n];
-  if(note)panel.append(el('small',note,'gh-source-note'));
-  const table=r.querySelector('.gh-focus-detail > table'),bar=r.querySelector(':scope > .bar');
-  if(table)table.after(panel);else if(bar)bar.after(panel);else r.prepend(panel);
+  if(!r||!app||card?.n!=='기능 한눈에'||r.querySelector('.gh-official-placement'))return;
+  const list=byApp[app.n],grid=r.querySelector('.ovg');if(!list||!grid)return;
+  const hint=el('p',null,'gh-official-placement gh-source-hint');
+  hint.append(el('strong','공식 출처'),document.createTextNode(' · 기능 이름 옆의 밑줄 링크를 누르면 공식 문서가 새 탭으로 열려요.'));
+  grid.before(hint);
+  [...grid.querySelectorAll('button.ovc[data-feature]')].forEach(button=>{
+   const name=app.cards[Number(button.dataset.feature)]?.n, entries=list[name];
+   const entry=(app.n==='ChatGPT'&&['플러그인','스케치','움짤 GIF'].includes(name)?entries?.[1]:entries?.[0]);
+   const oldHead=button.querySelector('.ovh'),table=button.querySelector('table'),badge=oldHead?.querySelector('.badge');
+   if(!entry||!oldHead||!table)return;
+   if(app.n==='ChatGPT'&&name==='라이브러리'){
+    const td=table.querySelectorAll('td');
+    if(td.length===3){td[0].textContent='올리거나 만든 파일을 다시 찾아 쓰는 보관함';td[1].textContent='왼쪽 메뉴 → 라이브러리';td[2].textContent='지난번 보고서나 첨부 파일 다시 사용';}
+   }
+   const label=names[app.n]?.[name]||app.n+' '+name+' 안내';
+   const anchor=el('a',label+' ↗','gh-source-link gh-overview-link');anchor.href=entry[1];anchor.target='_blank';anchor.rel='noopener noreferrer';
+   anchor.setAttribute('aria-label',label+' (한국어 공식 출처, 새 탭)');
+   if(notes[app.n+'|'+name])anchor.title=notes[app.n+'|'+name];
+   const wrapper=el('div',null,'gh-overview-source'),head=el('div',null,'gh-overview-head');
+   button.before(wrapper);badge?.remove();button.replaceChildren(...oldHead.childNodes);
+   button.setAttribute('aria-label',name+' 사용법 보기');
+   head.append(button);if(badge)head.append(badge);head.append(anchor);
+   wrapper.append(head,table);
+  });
  }
  const prev=render;render=function(){const result=prev.apply(this,arguments);addOfficial();return result};
 })();
