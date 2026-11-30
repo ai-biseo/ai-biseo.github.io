@@ -2698,6 +2698,11 @@ const current=render;render=function(){const result=current.apply(this,arguments
  'Claude':{'예약됨':'Claude 반복 작업 예약 안내','Design':'Claude Design 안내','한글 서식 스킬':'Claude 맞춤 스킬 관련 안내','Skill 녹화':'Claude 스킬 관련 안내','모션그래픽':'Claude 아티팩트 관련 안내'},
  'Canva':{'이미지 편집 사용설명서':'Canva 이미지 편집 안내','원고 → PPT 흐름':'Canva 원고로 PPT 만들기 안내','AI 앱과 연결':'Canva 연결 앱 안내'}
  };
+ window.__ghGetFeatureSource=(app,name)=>{
+ const entries=byApp[app]?.[name];
+ const entry=app==='ChatGPT'&&['플러그인','스케치','움짤 GIF'].includes(name)?entries?.[1]:entries?.[0];
+ return entry?{label:names[app]?.[name]||app+' '+name+' 안내',href:entry[1]}:null
+ };
  function addOfficial(){
   if(typeof VIEW==='undefined'||VIEW!=='apps')return;
   const app=APPS[S.app||0],card=app?.cards[S.fc||0],r=document.getElementById('R');
@@ -2727,6 +2732,140 @@ const current=render;render=function(){const result=current.apply(this,arguments
   });
  }
  const prev=render;render=function(){const result=prev.apply(this,arguments);addOfficial();return result};
+})();
+</script>
+<style id="gh-beginner-lesson">
+#R .gh-lesson{display:grid;gap:12px;margin:10px 0;padding:clamp(9px,2vw,18px);border:1px solid #d9e7e0;border-radius:14px;background:#fff;color:#18342b;min-width:0;font-size:15px;line-height:1.62}
+#R .gh-lesson h3{font-size:16px;font-weight:750;margin:0 0 4px;color:#194b3b}
+#R .gh-lesson p{margin:0;font-weight:400;overflow-wrap:anywhere}
+#R .gh-l-intro{padding:12px 14px;background:#ebf7f1;border-radius:10px}
+#R .gh-l-uses{display:grid;gap:5px;padding:0 4px}
+#R .gh-l-uses ul,#R .gh-l-files{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:5px}
+#R .gh-l-uses li,#R .gh-l-files li{padding:2px 8px;border-radius:6px;background:#fff0df;font-size:13px;color:#61401f}
+#R .gh-l-steps{display:grid;gap:4px;list-style:none;margin:0;padding:0}
+#R .gh-l-steps li{display:flex;align-items:center;gap:8px;color:#253831}
+#R .gh-l-num{display:grid;place-items:center;min-width:24px;height:24px;border:1px solid #e9bfba;border-radius:999px;background:#fff5f3;color:#9b322a;font-weight:700;font-size:13px}
+#R .gh-l-example{background:#f5f7f6;border:1px solid #e5eeea;padding:9px 12px;border-radius:9px}
+#R .gh-l-result{box-sizing:border-box;margin:0;background:#f0f8f3;border:1px solid #d9e8df;border-radius:10px;padding:8px 11px;display:grid;grid-template-columns:minmax(65px,115px) minmax(0,1fr);align-items:center;gap:10px}
+#R .gh-l-art svg{display:block;width:100%;height:auto}
+#R .gh-l-result figcaption{display:grid;gap:3px;min-width:0}
+#R .gh-l-label{font-size:12px;color:#386753;font-weight:700}
+#R .gh-l-result figcaption strong{font-size:15px}
+#R .gh-l-result figcaption p{font-size:14px}
+#R .gh-l-pics{display:grid;gap:5px}
+#R .gh-l-pics figure{margin:0;max-width:min(100%,720px)}
+#R .gh-l-pics img,#R .gh-l-pics svg{display:block;max-width:100%;height:auto}
+#R .gh-lesson-source{justify-self:end;text-align:right;color:#ab2525;text-decoration:underline;background:transparent}
+#R .gh-l-more summary{cursor:pointer;color:#255448;font-weight:700;font-size:13px}
+@media(prefers-reduced-motion:reduce){#R .gh-l-art svg:has(animateTransform){display:none}}
+@media(max-width:460px){#R .gh-l-result{grid-template-columns:60px minmax(0,1fr)}#R .gh-l-uses li,#R .gh-l-files li{font-size:12px}}
+</style><script>
+(function(){
+const lessons={
+'ChatGPT':{
+'이미지 편집 화면':['사진이나 그림에서 바꾸고 싶은 부분을 콕 집어서 고쳐요.','포스터 색 바꾸기 · 사진 배경 다듬기','웹에서 이미지 열기|댓글 누르기|바꿀 곳 클릭|댓글 추가 후 보내기','제목 아래 파란 선만 주황색으로 바꿔줘.','포스터 수정 전 → 수정 후','파란 선 → 주황색 선. 다른 부분도 달라지지 않았는지 확인해요.','edit'],
+'움짤 GIF':['멈춰 있는 그림을 짧게 움직이는 반복 그림으로 만들어요.','캐릭터 손 흔들기 · 하늘에 별 돌리기','채팅에 그림 첨부|움직일 부분과 반복 시간 적기|받은 GIF 재생','배경은 그대로 두고 캐릭터가 한 손을 들어 두 번 흔드는 3초 반복 GIF로 만들어 줘.','손 흔드는 반복 그림','움직임 없는 원본 → 인사하는 반복 GIF. 계정에 따라 사용 가능 여부가 달라요.','gif'],
+'라이브러리':['지난번에 내가 만들거나 올린 파일이 모여 있는 자료 창고예요. 컴퓨터에서 파일을 다시 찾아 올릴 필요 없이 꺼내 쓸 수 있어요.','올렸던 활동 결과보고서 PDF · 만든 카드뉴스 그림 · 만든 발표자료','왼쪽 메뉴에서 라이브러리 열기|파일 이름으로 찾기|새 채팅에 넣을 땐 입력창 ＋에서 라이브러리 파일 선택','지난달 카드뉴스 그림을 참고해서 이번 달 활동 카드뉴스 초안을 만들어 줘.','전에 만든 자료를 새 채팅에서 다시 사용','스페이스가 대신 보이면 전체 → 내 항목. 만든 그림만 모아 보려면 이미지 메뉴도 확인해요.','library'],
+'내 dot':['채팅으로 부탁하면 일을 챙기고 결과를 알려주는 나만의 업무 비서예요.','행사 준비표 만들기 · 새 강사 공고 살펴보기','내 dot 대화 열기|할 일과 원하는 결과 적기|돌아온 결과 확인','이 행사 안내문을 보고 준비물을 표로 정리해 줘. 빠진 정보는 확인 필요라고 써 줘.','행사 준비표','안내문 · 명찰 · 활동 재료가 표로 정리돼요.','file'],
+'스페이스':['내가 만든 페이지, 슬라이드 같은 작업물을 모아두고 다시 열어 고치는 작업 공간이에요.','지난 발표자료 수정 · 작업물 모아 보기','왼쪽 메뉴의 스페이스 열기|전체 → 내 항목|작업물 선택','지난달에 만든 행사 소개 슬라이드에서 새 행사 일정만 바꾸고 싶어요.','다시 열어 편집한 발표자료','작업물을 새로 시작하지 않고 이어서 고쳐요.','file'],
+'예약':['잊기 쉬운 일을 정해둔 때 알려주는 기능이에요.','한 번만 신청 마감 알림 · 매주 프로그램 준비 알림','웹 왼쪽 메뉴 예약됨|새 작업 누르기|할 일과 시간 정하기','매주 월요일 아침에 이번 주 프로그램 준비물을 확인하라고 알려줘.','월요일 아침 알림','“이번 주 프로그램 준비물을 확인하세요.” 일정은 예약됨에서 확인해요.','clock'],
+'플러그인':['이미 쓰고 있는 앱과 연결해서 그 앱의 자료를 채팅에서 찾아 쓰는 기능이에요.','드라이브에서 빈 서식 찾기 · 일정 확인','연결 앱 열기|쓸 앱을 고르고 권한 확인|채팅에서 필요한 자료 요청','연결된 드라이브에서 빈 사업계획서 서식을 찾아 줘.','드라이브 문서와 링크','찾은 파일 제목과 링크를 열어 맞는 서식인지 확인해요.','file'],
+'프로젝트':['같은 일을 자주 할 때 쓰는 업무서랍이에요. 서식과 작성 규칙을 한 번 넣어두고 새 자료로 계속 일해요.','매달 결과보고서 · 해마다 사업계획서 · 계속 만드는 홍보물','왼쪽 프로젝트에서 새 프로젝트|빈 서식과 예시 넣기|지침 넣고 그 안에서 대화 시작','올려둔 우리 기관 결과보고서 서식에 맞춰 이번 달 활동 내용으로 초안을 써 줘.','우리 기관 서식에 맞춘 보고서 초안','지난달 양식은 그대로 참고하고, 이번 달 내용만 달라져요.','file'],
+'웹 검색':['인터넷 창을 따로 열지 않아도 ChatGPT에서 원하는 정보나 홈페이지를 찾아요. 검색어만 쓰거나 말하듯 물어봐도 돼요.','이번 달 무료 교육 · 기관 홈페이지 · 모집 마감일','채팅 입력창 ＋에서 웹 검색 찾기|검색어 또는 질문 쓰기|답변의 출처 링크 열기','창원시에서 이번 달에 신청할 수 있는 무료 교육을 찾아줘. 기관 홈페이지 링크도 알려줘.','교육 이름 · 접수 기간 · 신청 링크','답변에 붙은 기관 링크를 눌러 실제 모집 글과 날짜를 확인해요.','search'],
+'심층 리서치':['여러 자료를 비교해서 근거와 함께 보고서처럼 정리하는 조사 기능이에요.','기관별 교육 비교 · 사업 사례 조사','입력창 도구에서 심층 리서치 선택|조사 범위와 비교 기준 적기|보고서의 출처 확인','경남 지역 공공기관의 디지털 교육 사례를 공식 홈페이지 기준으로 비교해 줘.','기관별 사례 비교표','대상 · 교육 방식 · 공식 출처가 나란히 보여요.','search'],
+'스케치':['완성 그림을 그리지 않아도 대충 그린 밑그림으로 원하는 배치를 알려줄 수 있어요.','포스터 배치 · 그림 구도 잡기','입력창 도구에서 스케치 찾기|간단히 그리기|어떤 그림으로 만들지 적기','위에는 행사 제목, 가운데에는 큰 사진 한 장이 들어가게 이 밑그림으로 포스터 시안을 만들어 줘.','손그림 → 포스터 시안','상자 두 개로 그린 배치가 제목과 사진이 있는 시안으로 바뀌어요.','edit'],
+'파일 가져오기':['지금 할 일에 참고할 파일을 채팅에 붙이는 기능이에요. 파일을 찾아 모아 보는 라이브러리와 달라요.','빈 보고서 서식 붙이기 · 예전 발표자료 참고','입력창 ＋ 누르기|컴퓨터 파일 또는 저장된 파일 선택|무엇을 할지 적기','첨부한 결과보고서에서 제목과 칸 순서만 뽑아 줘.','서식 항목 목록','사업명 → 진행 내용 → 결과 → 다음 계획.','file']},
+'제미나이':{
+'음악 30초':['글로 분위기를 말하면 짧은 음악을 만들어 들려줘요.','행사 영상 배경음 · 밝은 오프닝','음악 만들기 도구가 보이면 선택|길이와 분위기 적기|재생해서 듣기','가사 없이 통통 튀는 행사 오프닝 음악을 만들어 줘.','밝은 행사 오프닝 음악','결과에서 재생해 보고 영상 분위기에 맞는지 들어요.','gif'],
+'영상 만들기':['장면을 글로 설명하거나 참고 그림을 올려 짧은 영상으로 만들어요.','행사 홍보 영상 · 활동 소개 장면','영상 만들기 도구 선택|장면과 움직임 설명|영상 재생','종이 단풍잎이 천천히 떨어지고 카메라는 움직이지 않는 짧은 영상을 만들어 줘.','단풍잎이 움직이는 짧은 영상','멈춘 그림과 달리 단풍잎이 떨어지는 장면을 볼 수 있어요.','gif'],
+'노트북':['한 주제의 자료를 한곳에 모아 놓고 그 자료를 보며 질문하는 공책이에요.','교육 자료 묶기 · 사업안내 요약','노트북 메뉴가 보이면 열기|주제에 맞는 자료 추가|자료에 대해 질문','첨부한 교육 안내에서 대상과 신청 서류를 뽑아 줘.','교육 안내 요약','대상 · 신청 서류를 확인하고 원문과 대조해요.','file'],
+'캔버스':['초안을 옆에 펼쳐놓고 글을 직접 고치거나 AI에 일부만 다시 써 달라고 하는 편집 공간이에요.','홍보글 문장 다듬기 · 안내문 초안 수정','캔버스 선택|초안 만들기|바꿀 문장 고치기','가족 대상 행사 안내문을 써 줘. 첫 문장은 더 따뜻하게 고쳐 줘.','안내문 초안 → 다듬은 문장','전체 글을 다시 만들지 않고 원하는 부분을 손봐요.','edit'],
+'Deep Research':['여러 곳을 찾아보고 근거를 모아 비교 보고서를 만들어 줘요.','지역 프로그램 비교 · 기관 사업 사례 조사','Deep Research 고르기|질문과 조사 기준 적기|보고서 출처 열기','공공기관의 디지털 배움터 사례 3개를 대상과 운영 방식으로 비교해 줘.','사례 3개 비교표','대상 · 운영 방식 · 출처를 비교하며 봐요.','search'],
+'가이드 학습':['정답만 주는 대신 쉬운 질문과 예시를 주면서 하나씩 가르쳐 줘요.','엑셀 기초 배우기 · 새 메뉴 익히기','가이드 학습 선택|배우고 싶은 것 적기|질문에 답하며 따라가기','엑셀 처음 쓰는 사람에게 합계 구하는 법을 한 단계씩 알려줘.','한 단계씩 따라 하는 연습','예시 표 → 숫자 넣기 → 합계 확인 순서로 배워요.','file'],
+'태스크':['장보기처럼 잊기 쉬운 할 일을 목록에 적어 두는 기능이에요.','재료 준비 · 이번 주 해야 할 일','할 일을 말로 요청|Google Tasks 연결이 필요하면 확인|목록에 들어갔는지 확인','금요일까지 요리 프로그램 재료 주문하기를 할 일에 추가해 줘.','할 일 목록 한 줄','금요일: 요리 프로그램 재료 주문하기.','clock'],
+'예약':['매번 같은 요청을 보내지 않고 정한 때 실행하게 하는 기능이에요.','월요일 준비 알림 · 금요일 한 주 정리','대화에 할 일과 반복 시간 적기|예약이 만들어졌는지 확인|예약 목록에서 관리','매주 월요일 아침에 행사 준비 체크리스트를 알려줘.','월요일 아침 체크리스트','시간을 정해두면 다시 질문하지 않아도 결과를 받을 수 있어요.','clock'],
+'개인 인텔리전스':['허용한 Google 앱의 정보를 참고해서 내 상황에 맞게 답해 주는 기능이에요.','내 일정 참고 · 연결한 앱의 정보 확인','기능 사용 가능 여부 확인|참고할 앱과 권한 확인|내 상황에 맞는 질문 적기','연결한 내 일정에서 다음 주 비는 시간대를 정리해 줘.','내 일정 기준으로 정리한 시간대','연결을 허용한 정보만 참고해요. 개인정보가 있는 자료는 주의해요.','file']},
+'Claude':{
+'프로젝트':['서식과 작성 규칙을 넣어 두고 같은 종류의 일을 이어서 하는 업무서랍이에요.','매달 회의록 · 활동 결과보고서','프로젝트 열기|서식과 지침 추가|그 안에서 대화','우리 기관 빈 서식을 참고해 11월 결과보고서 초안을 써 줘.','서식에 맞춘 보고서','사업명 · 진행 내용 · 결과 순서가 유지돼요.','file'],
+'아티팩트':['글이나 표 같은 결과물을 채팅 옆에 따로 펼쳐 보고 고칠 수 있어요.','행사 안내문 · 간단한 웹페이지','만들 결과물 요청|옆에 열린 결과 확인|바꿀 내용 부탁','송년회 안내문을 한 페이지로 만들어 줘.','채팅 옆에 열린 안내문','초안만 따로 보면서 제목과 문구를 고쳐요.','file'],
+'플러그인':['평소 쓰는 앱이나 관련 도구를 연결해 다른 곳의 자료를 찾아 일에 활용해요.','연결한 문서 찾기 · 필요한 도구 불러오기','앱이나 도구 연결 메뉴 열기|권한 확인|대화에서 할 일 요청','연결한 드라이브에서 행사 안내문을 찾아 줘.','연결 앱에서 찾은 문서','문서 제목과 위치를 확인해요. 제공되는 연결은 환경에 따라 달라요.','file'],
+'폴더 추가':['컴퓨터의 폴더를 허용하면 그 안에 있는 여러 파일을 하나씩 붙이지 않아도 함께 살펴볼 수 있어요.','일지 여러 개 정리 · 문서 목록 만들기','지원되는 앱에서 폴더 추가|필요한 폴더만 허용|정리할 내용 적기','일지 파일의 날짜와 프로그램명을 표로 정리해 줘.','폴더 안 일지 목록','파일을 삭제하거나 고치는 대신 먼저 목록을 받아 봐요.','library'],
+'예약됨':['반복해서 부탁할 일을 미리 정해 놓는 기능이에요.','매주 공모 소식 확인 · 금요일 주간 정리','예약됨이 보이면 열기|새 예약에서 할 일과 시간 적기|결과 확인','매주 월요일 아침에 새 공모사업을 찾아 제목과 마감을 알려줘.','공모사업 제목과 마감일','찾은 공고의 원문을 열어 마감 날짜를 확인해요.','clock'],
+'리서치':['여러 자료를 찾아 읽고 출처와 함께 한곳에 정리해 줘요.','기관 사례 비교 · 복지 사업 조사','리서치 선택|조사 범위 적기|답변의 출처 확인','한국의 장애인 여가 프로그램 사례를 공식 기관 자료로 찾아줘.','기관별 프로그램 사례','대상 · 활동 · 출처를 함께 확인해요.','search'],
+'Design':['어떤 홍보물을 원하는지 말하고 그림과 글 배치 초안을 받아 고쳐요.','포스터 · 행사 안내지 디자인','Design이 보이면 열기|제목과 용도 적기|시안 비교','가족 행사 제목이 잘 보이는 따뜻한 색의 포스터를 만들어 줘.','행사 포스터 시안','제목 크기와 사진 위치를 보고 수정할 곳을 골라요.','edit'],
+'디자인 시스템':['우리 기관의 색과 로고처럼 디자인에서 반복해서 쓰는 기준을 모아두는 기능이에요.','행사 포스터와 카드뉴스 분위기 통일','디자인 시스템 열기|기관 색과 로고 추가|새 디자인에서 선택','이 기관 색과 로고를 적용한 홍보 포스터 초안을 만들어 줘.','같은 색과 로고가 들어간 홍보물','직원이 달라도 기관 느낌을 맞출 수 있어요.','edit'],
+'슬라이드':['메모를 여러 장의 발표 화면으로 나누어 정리해요.','운영회의 발표 · 프로그램 결과 공유','발표 목적과 자료 주기|장수와 꼭 넣을 내용 적기|각 장 제목 확인','프로그램 결과를 목적·활동·다음 계획 순서로 발표 3장으로 정리해 줘.','발표 3장 초안','1장 목적 · 2장 활동 · 3장 다음 계획.','file'],
+'모션그래픽':['글이나 도형이 순서대로 나타나는 움직이는 시각 자료를 만들 수 있어요.','홍보 제목이 나타나는 장면 · 순서를 보여주는 그림','장면과 동작 설명|나온 미리보기 열기|재생 확인','행사 제목이 먼저 나오고 날짜가 아래에서 천천히 나타나는 시안을 만들어 줘.','움직이는 홍보 시안','결과 형태는 사용한 제작 도구에 따라 달라요.','gif'],
+'한글 서식 스킬':['우리 기관의 작성 순서와 규칙을 저장해 다음에 다시 쓰는 방법이에요.','결과보고서 작성 규칙 · 회의록 항목 순서','지원되는 스킬 기능 열기|빈 서식과 규칙으로 만들기|예시로 시험','회의록은 회의명·안건·결정사항·담당 순서로 정리해 줘.','같은 순서로 작성한 초안','원본 한글 표나 파일로 그대로 저장되는지는 따로 확인해요.','file'],
+'Skill 녹화':['녹화 기능이 제공되는 경우, 내 작업 순서를 보여 주고 다음에 참고할 규칙으로 저장해요.','반복하는 표 정리 · 문서 작성 순서','녹화 기능이 보이면 선택|개인정보 없는 예시로 시연|저장된 순서 검토','지금 보여 준 월간 일지 정리 순서를 스킬로 저장해 줘.','월간 일지 정리 규칙','입력 → 분류 → 표 만들기 순서가 맞는지 확인해요.','file']},
+'Canva':{
+'이미지 편집 사용설명서':['사진 크기를 바꾸거나 필요 없는 부분을 잘라 쓰는 기능이에요.','행사 사진 자르기 · 포스터에 사진 넣기','디자인에서 사진 선택|이미지 편집 또는 자르기|결과 확인','현장 사진의 가운데 활동 장면만 남겨 카드뉴스에 넣어요.','원본 사진 → 필요한 장면을 살린 사진','인물의 머리와 중요한 글자가 잘리지 않았는지 확인해요.','edit'],
+'AI 프레젠테이션':['짧은 설명을 주면 글과 배치가 들어간 발표자료 초안을 만들어요.','직원교육 자료 · 행사 발표','프레젠테이션 도구에서 AI 기능 열기|주제와 장수 적기|초안 선택 후 수정','초보자용 AI 업무 교육을 쉬운 말로 설명하는 발표자료 5장.','5장 발표자료 초안','표지 · 기능 소개 · 실습 · 정리 화면을 고쳐 쓸 수 있어요.','file'],
+'매직 레이어':['한 장짜리 이미지에서 글이나 도형이 분리되면 따로 옮기고 고칠 수 있어요.','포스터 제목 고치기 · 사진 위치 조정','이미지 선택|매직 레이어가 보이면 실행|나뉜 요소 확인','행사 포스터에서 제목을 더 크게 하고 오른쪽으로 옮기고 싶어요.','제목을 따로 고칠 수 있는 시안','모든 이미지가 완벽하게 분리되는 것은 아니에요.','edit'],
+'원고 → PPT 흐름':['긴 원고를 소개·핵심·마무리로 나눠 발표 화면으로 바꾸는 작업 순서예요.','교육 원고 발표자료로 옮기기 · 실적 보고','원고를 장별로 나누기|Canva 프레젠테이션에 배치|필요하면 PowerPoint로 내려받기','AI 교육 원고를 도입·실습·마무리 3장으로 나눠요.','발표용 슬라이드 3장','한 장마다 제목 한 줄과 핵심 내용만 남겨요.','file'],
+'AI 앱과 연결':['연결을 지원하는 AI 앱에서 디자인을 시작하고 Canva에서 이어서 고칠 수 있어요.','AI 초안을 포스터로 다듬기 · 카드뉴스 편집','AI 앱에서 Canva 연결 확인|디자인 시안 받기|Canva에서 열고 수정','가족 행사 카드뉴스 시안을 만든 다음 Canva에서 날짜를 수정해요.','편집 가능한 카드뉴스','Canva에서 제목과 날짜가 정확한지 마지막으로 확인해요.','edit'],
+'템플릿·디자인 만들기':['잘 만들어진 틀을 고른 다음 우리 사진과 글로 바꾸면 쉽게 디자인을 만들 수 있어요.','행사 포스터 · 블로그 썸네일','템플릿에서 만들 것 검색|마음에 드는 틀 선택|사진과 글 바꾸기','봄나들이 사진과 행사 이름을 넣은 블로그 썸네일.','우리 기관 사진이 들어간 썸네일','빈 화면부터 만들지 않아도 사진과 제목만 바꿔 쓸 수 있어요.','edit']}
+};
+const RMAP=Object.fromEntries(Object.entries(lessons).flatMap(([app,items])=>Object.keys(items).map(n=>[app+'|'+n,items[n]])));
+function make(tag,label,cls){const x=document.createElement(tag);if(label)x.textContent=label;if(cls)x.className=cls;return x}
+const draw={
+ edit:'<path d="M12 23h42v40H12zM82 23h42v40H82z" fill="#fff" stroke="#a7c3b6" stroke-width="2"/><path d="M20 32h24m46 0h24" stroke="#61786d" stroke-width="3"/><path d="M20 48h24" stroke="#377ebf" stroke-width="5"/><path d="M90 48h24" stroke="#e28139" stroke-width="5"/><path d="M60 43h15m-5-5 5 5-5 5" stroke="#17634e" stroke-width="2" fill="none"/>',
+ gif:'<path d="M22 23h88v46H22z" fill="#fff" stroke="#a7c3b6" stroke-width="2"/><circle cx="63" cy="40" r="8" fill="#e9a66c"/><path d="M63 49v13m0-11-13 7" fill="none" stroke="#28664f" stroke-width="4" stroke-linecap="round"/><g><path d="M63 51 77 40" stroke="#28664f" stroke-width="4" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="-20 63 51;20 63 51;-20 63 51" dur="2s" repeatCount="indefinite"/></g><path d="M92 43v11l10-5z" fill="#e28139"/>',
+ library:'<path d="M14 29h45l8 7h55v35H14z" fill="#ffe7ba" stroke="#b78131" stroke-width="2"/><g fill="#fff" stroke="#659883" stroke-width="2"><rect x="27" y="18" width="24" height="33" rx="3"/><rect x="56" y="13" width="24" height="39" rx="3"/><rect x="85" y="18" width="24" height="33" rx="3"/></g><path d="M32 40l5-7 3 4 6-7 3 10m13-17h11m-11 7h11m17-3h14m-14 6h14" fill="none" stroke="#397d64" stroke-width="2"/>',
+ clock:'<rect x="26" y="17" width="84" height="52" rx="8" fill="#fff" stroke="#a7c3b6" stroke-width="2"/><circle cx="51" cy="42" r="13" fill="#ffe7ba" stroke="#b78131" stroke-width="2"/><path d="M51 34v9l5 3m16-7h24m-24 8h16" fill="none" stroke="#28664f" stroke-width="2"/>',
+ search:'<rect x="16" y="18" width="107" height="48" rx="8" fill="#fff" stroke="#a7c3b6" stroke-width="2"/><circle cx="36" cy="34" r="6" fill="none" stroke="#28664f" stroke-width="2"/><path d="M40 38l7 6m8-12h52m-52 11h38m-38 12h26" stroke="#28664f" stroke-width="2" fill="none"/>',
+ file:'<rect x="31" y="13" width="75" height="56" rx="6" fill="#fff" stroke="#a7c3b6" stroke-width="2"/><path d="M44 27h39M44 38h48M44 49h48M44 60h28" stroke="#438269" stroke-width="3" fill="none"/>'
+};
+const typeLabels={'음악 30초':'재생 결과 예시','영상 만들기':'영상 화면 예시','모션그래픽':'움직임 설명 그림','스케치':'밑그림과 결과 예시','이미지 편집 사용설명서':'편집 결과 예시','매직 레이어':'요소 편집 결과 예시','디자인 시스템':'디자인 결과 예시','AI 앱과 연결':'디자인 결과 예시','템플릿·디자인 만들기':'디자인 결과 예시'};
+function addLesson(){
+ if(VIEW!=='apps')return;
+ const app=APPS[S.app||0],r=document.querySelector('#R'),key=app?.n+'|'+app?.cards[S.fc||0]?.n;
+ if(!lessons[app?.n]||!r)return;
+ document.querySelectorAll('#app .fg-b').forEach(b=>{if(b.textContent.trim()==='메뉴 사용설명서')b.remove()});
+ const lesson=RMAP[key];
+ if(!lesson){
+  Array.from(r.querySelectorAll('.ovg .gh-overview-source')).forEach(w=>{
+   const bt=w.querySelector('button[data-feature]'), data=RMAP[app.n+'|'+app.cards[+(bt?.dataset.feature)]?.n], td=w.querySelectorAll('td');
+   if(data&&td.length===3){td[0].textContent=data[0].split(/(?<=요\.) /)[0];td[1].textContent=data[2].split('|')[0];td[2].textContent=data[1]}
+   w.querySelector('.gh-source-link')?.remove();
+  });
+  const hint=r.querySelector('.gh-source-hint');if(hint)hint.textContent='기능 이름을 누르면 따라 하는 순서와 결과 예시를 볼 수 있어요.';
+  return;
+ }
+ const name=app.cards[S.fc||0].n;
+ const [what,uses,where,say,outcome,detail,type]=lesson;
+ const current=[...r.children].filter(c=>!c.classList.contains('bar'));
+ const shell=make('section',null,'gh-lesson');
+ const lead=make('div',null,'gh-l-intro');lead.append(make('h3','어떤 기능이에요?'),make('p',what));
+ const use=make('div',null,'gh-l-uses');use.append(make('strong','이럴 때 써요'));const chips=make('ul');uses.split(' · ').forEach(v=>chips.append(make('li',v)));use.append(chips);
+ const how=make('div',null,'gh-l-how');how.append(make('h3','이렇게 따라 해요'));const ol=make('ol',null,'gh-l-steps');
+ where.split('|').forEach((v,i)=>{const li=make('li');li.append(make('span',String(i+1),'gh-l-num'),make('span',v));ol.append(li)});how.append(ol);
+ const example=make('div',null,'gh-l-example');example.append(make('h3','따라 해 볼 예시'),make('p',say));
+ const result=make('figure',null,'gh-l-result');
+ const art=make('div',null,'gh-l-art');art.innerHTML='<svg aria-hidden="true" viewBox="0 0 136 80">'+draw[name==='움짤 GIF'?'gif':type==='gif'?'file':type]+'</svg>';
+ const caption=make('figcaption');caption.append(make('span',name==='움짤 GIF'?'설명용 움직임 그림':typeLabels[name]||'결과 예시','gh-l-label'),make('strong',outcome),make('p',detail));result.append(art,caption);
+ if(name==='라이브러리'){const l=make('ul',null,'gh-l-files');['PDF · 활동 결과보고서','이미지 · 카드뉴스','슬라이드 · 교육 발표자료'].forEach(v=>l.append(make('li',v)));caption.append(l)}
+ const extras=make('div',null,'gh-l-pics');
+ if(name!=='라이브러리'){
+  for(const node of current){
+   for(const f of node.querySelectorAll('.gh-focus-reference figure'))extras.append(f);
+  }
+ }
+ shell.append(lead,use,how,example,result);
+ if(extras.childElementCount){extras.prepend(make('h3',name==='이미지 편집 화면'?'참고 이미지':'화면으로 따라 보기'));shell.append(extras)}
+ const src=window.__ghGetFeatureSource?.(app.n,name);
+ if(src){const link=make('a',src.label+' ↗','gh-source-link gh-lesson-source');link.href=src.href;link.target='_blank';link.rel='noopener noreferrer';shell.append(link)}
+ const preserve=current.filter(el=>!el.classList.contains('gh-focus-detail')&&el.childElementCount);
+ if(preserve.length){const details=make('details',null,'gh-l-more');details.append(make('summary','기존 예시와 참고 자료 더 보기'),...preserve);shell.append(details)}
+ current.filter(n=>n.parentNode===r).forEach(n=>n.remove());
+ r.append(shell);
+}
+const beforeGuide=render;
+render=function(){
+ if(VIEW==='apps'&&APPS[S.app||0]?.cards[S.fc||0]?.n==='메뉴 사용설명서')S.fc=0;
+ const v=beforeGuide.apply(this,arguments);addLesson();return v;
+};
+
 })();
 </script>
 <script>homeAppHash();render();</script></body></html>
