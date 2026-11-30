@@ -1474,7 +1474,25 @@ main,.wrap>section,#v-drawer,#v-vent,#v-heart{background:transparent!important}
 #gh-proj-walk aside ul{margin:5px 0;padding-left:1.25em;list-style:disc}
 #gh-proj-walk small{font-size:12px}
 @media(max-width:580px){#gh-proj-walk ol{grid-template-columns:1fr}#gh-proj-walk img{max-height:230px}}
-</style></head><body><nav class="extra-work-nav" aria-label="페이지 이동"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></nav><main class="wrap"><div id="v-drawer">
+</style>
+<style id="gh-project-compact-prompts">
+#dw-body .ins .r{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+#dw-body .ins .note{display:none!important}
+#dw-body .ins .r+.r{margin-top:2px!important}
+#dw-body .gh-r{gap:6px}
+#dw-body .gh-r .dw-step{padding:7px 10px!important}
+#dw-body .gh-r .dw-step p.s{margin-bottom:4px!important;font-size:13px!important}
+#dw-body .gh-r .ins{min-height:0!important;max-height:none!important;overflow:visible!important;padding:5px 8px!important}
+#dw-body .gh-r .gh-project-generated{max-height:145px;overflow:auto;scrollbar-width:thin;scrollbar-color:#aabcae transparent}
+#dw-body .gh-r .gh-first .gh-project-generated{max-height:155px}
+#dw-body .gh-r .ins .r>div,#dw-body .gh-r .gh-project-editor{font-size:14px!important;line-height:1.45!important}
+#dw-body .gh-r .gh-project-edit-actions{margin-bottom:3px}
+#dw-body .gh-r .gh-project-edit-status{font-size:11px}
+#dw-body .gh-r .gh-seven{margin:0 0 5px;padding:4px 7px;background:#fff6d5;color:#5d471c;border-radius:6px;font-size:13px;font-weight:650;line-height:1.4}
+#dw-body .gh-r .gh-seven span{margin-right:3px}
+@media(max-width:900px){#dw-body.gh-grid{display:flex;flex-direction:column;gap:7px}#dw-body.gh-grid .gh-l,#dw-body.gh-grid .gh-r{display:contents}#dw-body.gh-grid #dw-in{order:0}#dw-body.gh-grid .gh-l>.dw-step:first-of-type{order:1}#dw-body.gh-grid .gh-ins{order:2}#dw-body.gh-grid .dw-step:has(table.src){order:3}#dw-body.gh-grid .gh-first{order:4}#dw-body.gh-grid :is(.gh-l,.gh-r)>*:not(#dw-in,.gh-ins,.gh-first,.dw-step:first-of-type,.dw-step:has(table.src)){order:5}#dw-body.gh-grid :is(.gh-l,.gh-r)>*{width:100%;min-width:0}#dw-body .gh-l table.src{min-height:0;max-height:125px}}
+</style>
+</head><body><nav class="extra-work-nav" aria-label="페이지 이동"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></nav><main class="wrap"><div id="v-drawer">
   <div class="gh-home-center"><button type="button" class="vback" data-home>← 업무도우미 처음으로</button></div><div class="vbar"><h2 id="dw-h">업무 프로젝트</h2><button type="button" class="tag gh-guide-btn" id="dw-tag" aria-haspopup="dialog" aria-controls="gh-guide-dialog">업무 프로젝트 안내서</button><span class="sp"></span><button type="button" class="btn mini" id="dw-swap">홍보물 프로젝트로 ›</button></div>
   <div class="dw-tabs" id="dw-tabs" role="tablist"></div>
   <div class="dw-in" id="dw-in">
@@ -1675,7 +1693,8 @@ function step(n,title,body,act){return '<section class="dw-step"><h3><span class
 function dwDrawer(d){var proj=d.t+' 프로젝트';DWTXT.proj=proj;
   var h='<p class="dw-when"><b>'+esc(d.t)+' 프로젝트</b> · 언제 여나요? '+esc(d.when)+'</p>';
   h+=step(1,'프로젝트 만들기','<div class="ins">'+row('프로젝트 이름: <b>'+esc(proj)+'</b>')+'</div><ol><li>ChatGPT 왼쪽 메뉴에서 <b>프로젝트 → 새 프로젝트</b>를 누르세요.</li><li>이름 칸에 붙여 넣고 만드세요. 사업별로 나누고 싶으면 뒤에 사업명을 붙여요. (예: '+esc(proj)+' - '+esc(dwV()['사업'])+')</li><li>메모리 선택이 보이면 <b>프로젝트 전용</b>을 고르세요. 다른 대화와 섞이지 않아요.</li></ol>',cpBtn('proj','이름 복사'));
-  h+=step(2,'지침 붙여 넣기','<p class="s">ChatGPT로 열면 새 채팅으로 전달돼요. 프로젝트에 저장하려면 <b>지침 복사 → 프로젝트 설정의 지침 칸에 붙여넣기</b>를 해 주세요.</p>'+dwInstr(d),cpBtn('ins','지침 복사')+'<button type="button" class="btn mini" data-project-chatgpt="ins" data-ai-brand="gpt">ChatGPT로 열기</button><button type="button" class="btn mini" data-project-chatgpt="ins" data-ai-brand="cla">Claude로 열기</button>');
+  var insStep=step(2,'지침 붙여 넣기','<p class="s">ChatGPT로 열면 새 채팅으로 전달돼요. 프로젝트에 저장하려면 <b>지침 복사 → 프로젝트 설정의 지침 칸에 붙여넣기</b>를 해 주세요.</p>'+dwInstr(d),cpBtn('ins','지침 복사')+'<button type="button" class="btn mini" data-project-chatgpt="ins" data-ai-brand="gpt">ChatGPT로 열기</button><button type="button" class="btn mini" data-project-chatgpt="ins" data-ai-brand="cla">Claude로 열기</button>');
+  h+=d.id==='all'?insStep.replace('<h3>','<p class="gh-seven"><span aria-hidden="true">📣</span> 이 지침 하나로 한 프로젝트에서 7가지 홍보물을 모두 만들 수 있어요.</p><h3>'):insStep;
   h+=step(3,'소스에 넣으면 좋은 자료','<p class="s">아래 자료는 <b>넣으면 더 좋아지는 것</b>이에요. 넣을지는 직접 고르세요.  무료 계정은 프로젝트당 파일 5개까지라 위에서부터 중요한 순서로 적었어요.</p><table class="src">'+d.src.map(function(s,i){return '<tr><td><input type="checkbox" data-chk="'+d.id+i+'"'+(DWCHK[d.id+i]?' checked':'')+' aria-label="'+esc(s[0])+' 넣음"></td><td><b>'+esc(s[0])+'</b><br><span>'+esc(s[1])+'</span></td></tr>';}).join('')+'</table><p class="dw-no">넣지 마세요: '+esc(d.no)+'</p>');
   h+=step(4,'첫 대화 시작','<p class="s">프로젝트 안에서 <b>새 채팅</b>을 열고 붙여 넣으세요. '+(d.g==='doc'?'AI가 꼭 필요한 것만 요약해서 묻고, 답하면 전체를 작성해요.':'자료가 부족하면 AI가 먼저 알려 주고, 항목 하나씩 같이 완성해요.')+'</p>'+dwFirst(d)+'<div class="ask">'+esc(d.ask)+'</div>',cpBtn('first','프롬프트 복사')+'<button type="button" class="btn mini" data-project-chatgpt="first" data-ai-brand="gpt">ChatGPT로 열기</button><button type="button" class="btn mini gh-guide-provider" data-project-chatgpt="first" data-ai-brand="gem">복사하고 제미나이 열기</button><button type="button" class="btn mini gh-guide-provider" data-project-chatgpt="first" data-ai-brand="cla">Claude로 열기</button>');
   if(d.g!=='doc'){h+=step(5,'이어 가기','<p class="s">AI 답을 보고 상황에 맞는 문장을 복사하세요. [ ] 칸은 내 상황으로 바꿔요.</p>'+dwNext(d));
@@ -2132,7 +2151,7 @@ function dwFullHtml(t,note){
  var para=t.slice(a,e),parts=para.match(/[^.]+\.\s*/g)||[para];
  var r1=parts[0]||'',r2=/^이 프로젝트에서는/.test((parts[1]||'').trim())?'':(parts[1]||''),rest=parts.slice(r2?2:1).join('');
  var br=function(x){return esc(x).replace(/\n/g,'<br>');};
- var h='<div class="ins">'+row(br(t.slice(0,a).replace(/\n+$/,'')),note)+row(hl(r1.trim()),DW_NOTE.role);
+ var h='<div class="ins">'+row(br(t.slice(0,i).replace(/\n+$/,'')))+row(hl(r1.trim()),DW_NOTE.role);
  if(r2)h+=row(hl(r2.trim()),DW_NOTE.ctx);
  return h+row((rest.trim()?br(rest.trim())+'<br><br>':'')+br(t.slice(e).replace(/^\n+/,'')))+'</div>';}
 var _dwInstr1109b=dwInstr;
@@ -2363,14 +2382,19 @@ dwInstr=function(d){var h=_dwInstr1109b(d);if(!d.fullT&&!d.full)return h;return 
     '<div class="gh-project-edit-actions"><button type="button" class="btn mini" data-project-action="edit"'+(editing?' hidden':'')+'>'+title+' 직접 수정</button>'+
     '<button type="button" class="btn mini" data-project-action="reset"'+(!editing?' hidden':'')+'>자동 생성 원본으로 되돌리기</button>'+
     '<span class="gh-project-edit-status" role="status">'+(editing?'직접 수정 중 · 사업명이나 소스를 바꿔도 수정 내용을 유지합니다.':'자동 생성 원본')+'</span></div>'+
-    '<div class="gh-project-generated"'+(editing?' hidden':'')+'>'+content+'</div>'+
+    '<div class="gh-project-generated" tabindex="0" aria-label="'+title+' 미리보기"'+(editing?' hidden':'')+'>'+content+'</div>'+
     '<textarea class="gh-project-editor f" data-project-text aria-label="'+title+' 수정" spellcheck="false" rows="8"'+(!editing?' hidden':'')+'>\n'+(editing?esc(draft.text):'')+'</textarea>'+
     '</div>';
   });
  }
  var oldIns=dwInstr,oldFirst=dwFirst;
- dwInstr=function(d){return wrap(d,'ins',oldIns.apply(this,arguments));};
- dwFirst=function(d){return wrap(d,'first',oldFirst.apply(this,arguments));};
+ function compactPrompt(d,kind,renderer,args){
+  var h=renderer.apply(null,args);
+  DWTXT[kind]=String(DWTXT[kind]||'').replace(/^## 역할[ \t]*\n/gm,'').replace(/\n[ \t]*\n+/g,'\n').trim();
+  return wrap(d,kind,h.replace(/(?:<br\s*\/?>(?:[ \t\r\n]*)){2,}/gi,'<br>'));
+ }
+ dwInstr=function(d){return compactPrompt(d,'ins',oldIns,arguments);};
+ dwFirst=function(d){return compactPrompt(d,'first',oldFirst,arguments);};
  function active(kind){
   var d=drafts.get(id(DWT,kind));
   return d?d.text:String(DWTXT[kind]||'');
