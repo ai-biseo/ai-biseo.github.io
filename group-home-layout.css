@@ -1,8 +1,8 @@
 /* One site frame for the legacy dashboard and the independent tool pages. */
 html:root { zoom:1!important; scrollbar-gutter:stable both-edges; }
 body { margin-inline:0; }
-:root { --gh-page-gutter:24px; --gh-page-width:1440px; }
-@media(max-width:700px){:root{--gh-page-gutter:16px;}}
+:root { --gh-page-gutter:clamp(28px,3vw,42px); --gh-page-width:1340px; }
+@media(max-width:700px){:root{--gh-page-gutter:18px;}}
 body > .wrap,
 body > header.top > .wrap {
   box-sizing:border-box!important;
@@ -131,4 +131,17 @@ body .jx :is(.jx-pv,.jx-msg pre) .o,body #jx-p-pv .o,body .jx .jx-legend .lo {
  #v-heart #h2-tool .htabs button{flex-direction:row!important;min-height:39px!important;padding:4px 5px!important;gap:4px!important;}
  #v-heart #h2-tool .htabs .htab-ic{width:17px!important;height:17px!important;}
  #v-heart #h2-tool .htabs .htab-t{font-size:12px!important;line-height:1.18;word-break:keep-all;overflow-wrap:anywhere;}
+}
+
+/* The home artwork should show the full source, even on shorter screens. */
+body.home-mode .ghome .gvis-img{min-width:0;padding:0!important;}
+body.home-mode .ghome .gvis-img img{
+  display:block;inset:0;inline-size:100%;block-size:100%;margin:0!important;
+  object-fit:contain!important;object-position:center center!important;
+}
+body.home-mode .ghome .gvis-img::before{display:none!important}
+@media(max-width:899px){
+  body.home-mode .ghome .gvis{grid-template-columns:minmax(0,1fr)!important}
+  body.home-mode .ghome .gvis-txt{min-width:0;padding-inline:clamp(12px,4vw,22px)!important}
+  body.home-mode .ghome .gvis-img{width:100%;max-width:100%;aspect-ratio:900/484}
 }
