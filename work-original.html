@@ -2231,7 +2231,7 @@ if(GH_FACILITY){
    opt:[['구도',['원본 한 장 중심','사진 2장 콜라주','사진 3장 모음','사진 옆에 제목']],['편집 범위',['제목·여백만','배치와 색감','포스터처럼 정돈','사진은 그대로, 테두리만']],['용도',['블로그','홈페이지','인스타그램','시설 게시판']]],
    f:[['name','행사명·사진 제목'],['act','사진 설명·넣을 문구'],['date','활동 일시']],
    q:['공개 동의를 확인한 사진이나 얼굴·명찰을 가린 사진을 첨부해 주세요.','바꾸지 말아야 할 부분이나 센터 로고·색이 있나요?'],
-   steps:['원본 인물의 얼굴·표정·체형과 실제 활동을 바꾸지 마. 실제 없는 사람이나 장면을 추가하지 마.','고른 구도와 편집 범위로 문구·배치 2안을 제시해 줘. 이미지 편집이 안 되면 따라 할 수 있는 배치안을 줘.']}
+   steps:['원본사진 모드에서는 인물·표정·체형·현장을 유지해. 캐릭터 모드나 활동 그림은 실제 기록과 구분해.','고른 구도와 편집 범위로 문구·배치 2안을 제시해 줘. 이미지 편집이 안 되면 따라 할 수 있는 배치안을 줘.']}
  );FACILITY_KINDS.push(GEN.length-2,GEN.length-1);
  GEN[3].opt[0][1]=['1장','2장','3장','4장'];
  GEN[3].steps.unshift('장수는 표지와 마지막 장을 포함해 내가 고른 수로 정확히 맞춰. 1장이면 한 장에 제목·본문·마무리를 담아 줘.');
@@ -2244,6 +2244,22 @@ function facilityCustom(key){
  return t;
 }
 const FACILITY_STYLES=G_STY.concat(['한국 웹툰형','손그림 일러스트','펜 드로잉','색연필 그림','종이 오리기','플랫 벡터','픽토그램','레트로 포스터','미니멀 라인아트']);
+function facilityQuestions(G,i,purpose){
+ const review=purpose.includes('후기');
+ const photoOnly=G.t==='현장 사진 재디자인';
+ const stickers=G.t==='이모티콘';
+ const photoQuestion=stickers
+  ? '이모티콘에 본인이 나오나요? ① 본인 사진을 캐릭터로(사진 첨부·닮게 할 정도) ② 사진 없이 내 특징으로 캐릭터 만들기 ③ 가상 캐릭터 중 골라 주세요.'
+  : photoOnly
+   ? '첨부할 현장 사진이 있나요? ① 원본사진을 살려 배치 ② 사진 속 인물을 캐릭터로 ③ 사진 없이 활동 장면을 그림으로 중 골라 주세요.'
+   : '첨부할 '+(review?'활동 후기 사진':'사진')+'이 있나요? ① 원본사진 그대로 ② 사진 속 인물을 캐릭터로 ③ 사진 없이 활동 그림'+([5,9].includes(i)?' ④ 글만':'')+' 중 골라 주세요.';
+ const specific=stickers
+  ? '원하는 표정·동작과 넣을 짧은 말을 알려 주세요.'
+  : review
+   ? '실제 한 활동과 꼭 보여 주고 싶은 장면·문구를 알려 주세요.'
+   : (G.q.find(x=>!/(사진|그림|이미지|첨부한|이용자 이야기|캐릭터 성격|읽는 사람|받는 사람)/.test(x))||'꼭 넣을 핵심 내용이나 문구를 알려 주세요.');
+ return [photoQuestion,specific];
+}
 const FACILITY_MOODS=['따뜻하고 편안하게','밝고 신나게','차분하고 믿음직하게','산뜻하고 경쾌하게','AI가 제안'];
 function gopt(i,j,o,multi){const k='go'+i+'_'+j;return multi?mchips(k,o):chips(k,o)}
 VIEWS.gen=()=>{_qn=0;S.gt=S.gt??(GH_FACILITY?3:0);if(GH_FACILITY&&!FACILITY_KINDS.includes(S.gt))S.gt=3;if(S.gt>=GEN.length)S.gt=0;const G=GEN[S.gt],i=S.gt;
@@ -2284,6 +2300,12 @@ VIEWS.gen=()=>{_qn=0;S.gt=S.gt??(GH_FACILITY?3:0);if(GH_FACILITY&&!FACILITY_KIND
   if(GH_FACILITY)opts.push('- 분위기: '+M(val('facMood',FACILITY_MOODS[S.facMood])));
   if(!GH_FACILITY)opts.push('- 말투: '+M(G_TONE[S.gn]));
   const info=G.f.map(f=>f[1]+': '+F(f[0],f[1])).join(' / ');
+  const chosenPurpose=val('gp',G_PURP[S.gp]);
+  const questions=GH_FACILITY?facilityQuestions(G,i,chosenPurpose):G.q;
+  const firstStep=GH_FACILITY?'첫 답변은 아래 질문 중 아직 답하지 않은 것만 한 번에 묻고 기다려. 답하기 전에는 시안·이미지를 만들지 마. 이미 합의한 내용은 다시 묻지 마.':'바로 만들지 말고, 아래 질문을 번호를 붙여 한 번에 물어봐. 내가 이미 준 정보는 다시 묻지 마.';
+  const photoRules=GH_FACILITY?'\n[사진 사용] ① 원본은 인물·표정·현장을 그대로 두고 배치·문구만 편집. ② 캐릭터는 본인 또는 허락받은 사람만 참고. ③ 사진 없이는 가상 활동 그림(실제 기록처럼 표시 금지). 공개 동의 없는 얼굴·개인정보는 가려. 이모티콘에는 본인이 고른 특징을, 후기는 확인된 활동만 반영해.':'';
+  const guard=GH_FACILITY?'공개 동의 없는 식별 정보':'실제 이용자 얼굴·실명·연락처';
+
   const t=`너는 ${M(G.role)}야.
 [목표] ${ORG} ${M(bn)} · ${M(p)}의 ${M(val('facGt',G.t))}을(를) 만든다.
 - 목적: ${M(val('gp',G_PURP[S.gp]))}${GH_FACILITY?(G_READ.includes(S.facAudience)?' / 보는 사람: '+M(S.facAudience):''):' / 읽는 사람: '+M(G_READ[S.gr])} / 시기: ${M(val('gs',G_SEA[S.gs]))}
@@ -2292,12 +2314,12 @@ ${opts.join('\n')}
 [내가 아는 정보] ${info}
 
 [진행 순서]
-1단계. 바로 만들지 말고, 아래 질문을 번호를 붙여 한 번에 물어봐. 내가 이미 준 정보는 다시 묻지 마.
-${G.q.map((x,n)=>'  '+(n+1)+') '+x).join('\n')}
+1단계. ${firstStep}
+${questions.map((x,n)=>'  '+(n+1)+') '+x).join('\n')}
 ${G.steps.map((x,n)=>(n+2)+'단계. '+x).join('\n')}
 
 [필수] 장애인을 도움받는 사람이 아니라 ${M('활동의 주인공')}으로 · 큰 글씨·고대비·쉬운 말 · 모르는 칸은 [확인 필요]로 표시 · 시기(${val('gs',G_SEA[S.gs])})에 맞는 색·소재
-[금지] 지어낸 숫자·날짜·이름 · 동정·시혜적 표현 · 실제 이용자 얼굴·실명·연락처 · 다른 기관 로고·캐릭터 베끼기
+[금지] 지어낸 숫자·날짜·이름 · 동정·시혜적 표현 · ${guard} · 다른 기관 로고·캐릭터 베끼기${photoRules}
 진행 중 확인이 필요한 수치·자료는 나에게 확인한 뒤 진행해.`;
   return workPromptPanel('gen:'+i,G.t+' 프롬프트',t,fmt(tight(t)))})};
 if(typeof VIEW!=='undefined'&&VIEW==='gen')render();
