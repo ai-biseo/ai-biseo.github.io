@@ -60,13 +60,13 @@ function adapter(){
   node.before(bar);
  }
 }
-function actions(ai, read, native){
+function actions(ai, read, native, files=true){
  const e=make('div',
    (ai?modes.map(([k,n,u])=>'<a class="gh-btn gh-ai" data-gh-open href="'+u+'" target="_blank" rel="noopener">'+icon(k)+n+'로 열기</a>').join(''):'')+
    btn('copy','복사')+
-   '<button type="button" class="gh-btn gh-file gh-word" data-gh="docx" aria-label="워드(DOCX) 다운로드"><span class="gh-file-mark" aria-hidden="true">W</span>워드</button>'+
+   (files?'<button type="button" class="gh-btn gh-file gh-word" data-gh="docx" aria-label="워드(DOCX) 다운로드"><span class="gh-file-mark" aria-hidden="true">W</span>워드</button>'+
    '<button type="button" class="gh-btn gh-file gh-han" data-gh="hwpx" aria-label="한글(HWPX) 다운로드"><span class="gh-file-mark" aria-hidden="true">ㅎ</span>한글</button>'+
-   '<button type="button" class="gh-btn gh-file gh-pdf" data-gh="pdf" aria-label="PDF 다운로드"><span class="gh-file-mark" aria-hidden="true">PDF</span>PDF</button>'+
+   '<button type="button" class="gh-btn gh-file gh-pdf" data-gh="pdf" aria-label="PDF 다운로드"><span class="gh-file-mark" aria-hidden="true">PDF</span>PDF</button>':'')+
    '<span class="gh-status" role="status" aria-live="polite"></span>','gh-export');
  e.setAttribute('aria-label','결과 복사 및 다운로드');
  const status=$('.gh-status',e);
@@ -230,7 +230,7 @@ function generator(key,onlyPromo=false){
   ].filter(Boolean).join('\n\n');
  }
  left.append(box);right.firstElementChild.textContent='상세 프롬프트';
- right.append(actions(true,()=>out.textContent),out);
+ right.append(actions(true,()=>out.textContent,null,false),out);
  setupInputs(box,labels,st,()=>labels.map(l=>exFor(l,examples[Math.max(0,businesses.indexOf(st.opts.biz))]+' (가상 예시)')),update);
  details((k,b)=>{if(k==='type'){const n=data.GEN.findIndex(v=>v.t===b.dataset.val);if(n!==st.type){st.type=n;st.vals={};for(const t of Object.keys(st.opts))if(t.startsWith('opt')||t==='style'||t==='size')delete st.opts[t];generator(key,onlyPromo);}return;}mark(left,k,st.opts[k]);update();},st,left);update();
 }
@@ -240,7 +240,7 @@ function channel(key){
  const [left,right]=split(key,'블로그·인스타·홈페이지 홍보글','활동 기록을 넣고 게시할 곳을 선택하면 채널별 초안을 볼 수 있어요.');
  left.innerHTML=q('어디에 올리나요?',chips('channel',channels,{opts:{channel:st.opts.channel||'블로그'}}))+q(Q.biz,chips('biz',businesses,st))+q(Q.tone,chips('tone',data.G_TONE,st));
  const box=formMap(labels,st),out=make('pre','','gh-output');left.append(box);right.firstElementChild.textContent='채널별 홍보글';
- right.append(actions(true,()=>out.textContent),out);
+ right.append(actions(true,()=>out.textContent,null,false),out);
  function update(){
   const v=labels.map((_,i)=>st.vals[i]?.trim()), [a,b,c,d,n]=v;
   if(!v.some(Boolean)){out.textContent='';return;}
@@ -294,7 +294,7 @@ function project(key){
  right.firstElementChild.textContent='프로젝트에 넣을 자료';
  const bar=make('div',btn('instr','지침','gh-mint')+btn('first','첫 대화')+btn('sources','첨부 자료'),'gh-headrow');
  const out=make('pre','','gh-output');
- right.append(bar,actions(true,()=>out.textContent),make('p','위의 AI 버튼은 새 채팅을 열어요. 만든 프로젝트에 넣으려면 복사 버튼을 누른 다음, 해당 프로젝트를 직접 열어 붙여 넣으세요.','gh-guide-note'),out);
+ right.append(bar,actions(true,()=>out.textContent,null,false),make('p','위의 AI 버튼은 새 채팅을 열어요. 만든 프로젝트에 넣으려면 복사 버튼을 누른 다음, 해당 프로젝트를 직접 열어 붙여 넣으세요.','gh-guide-note'),out);
  let mode='instr';
  function update(){const list=readLines(labels,st);const scope= list.length?'\n\n[이번 사업 정보]\n'+list.join('\n'):'';
   out.textContent=mode==='sources'?'첨부할 자료 · '+d[0]+'\n\n'+d[2].split(' / ').map((x,i)=>(i+1)+'. '+x).join('\n')+'\n\n실명, 주민번호, 진단명, 상담일지 원본이나 동의 없는 사진은 첨부하지 않는다.':mode==='first'?'공동생활가정의 '+d[0]+'를 만들려고 해.\n저장된 프로젝트 지침과 첨부한 빈 서식을 먼저 읽어 줘.\n'+d[3]+'\n이미 전달한 것은 다시 묻지 말고 비어 있는 부분만 [확인 필요]로 표시해 줘.'+scope:
@@ -314,7 +314,7 @@ const quick={
  design:['프롬프트 디자인실','시설 안내 그림이나 활동 카드에 맞는 디자인 요청문을 작성하세요.',['무엇을 디자인할까요?','꼭 넣을 요소','피할 요소'],['안내 이미지','활동 카드','쉬운 글 포스터'],['장보기 활동 안내 그림','그림 목록·장바구니','인물 얼굴·작은 글자']]
 };
 function quickView(key){
- const d=quick[key],st=state(key), [left,right]=split(key,d[0],d[1]),box=formMap(d[2],st),out=make('pre','','gh-output');left.innerHTML=q('어떤 방식으로 할까요?',chips('kind',d[3],st));left.append(box);right.append(actions(key!=='rest',()=>out.textContent),out);
+ const d=quick[key],st=state(key), [left,right]=split(key,d[0],d[1]),box=formMap(d[2],st),out=make('pre','','gh-output');left.innerHTML=q('어떤 방식으로 할까요?',chips('kind',d[3],st));left.append(box);right.append(actions(key!=='rest',()=>out.textContent,null,false),out);
  function update(){const lines=readLines(d[2],st),k=st.opts.kind||d[3][0];if(key==='rest'){const acts={'숨 고르기':'편한 자세에서 들이쉬고, 내쉴 때 조금 더 길게. 부담 없이 세 번 반복해요.','어깨 힘 빼기':'어깨를 가볍게 올렸다가 내리고, 턱과 목에도 힘을 풀어 봐요.','손 쥐었다 펴기':'손을 가볍게 쥐었다가 천천히 펴 보세요. 불편하면 바로 멈춰요.'};out.textContent=k+'\n\n'+acts[k]+(lines.length?'\n\n'+lines.join('\n'):'');return;}
  if(!lines.length){out.textContent='';return;}
  if(key==='vent'&&k==='공감'){out.textContent='마음 정리\n\n그 상황에 답답함을 느낀 건 이상하지 않아요. 지금은 바로 답장하지 말고, 실제로 바라는 변화가 무엇인지 한 줄만 짚어 보세요.\n\n'+lines.join('\n');return;}
@@ -350,7 +350,7 @@ function guide(key){
  l.append(make('div','<h2>'+esc(goal)+'</h2>'+visual+'<ol class="gh-guide-steps">'+steps.map(([k,s,t],i)=>'<li><span class="gh-stepnum">'+(i+1)+'</span><span class="gh-icon-tile" aria-hidden="true">'+gico(k)+'</span><div><b>'+esc(s)+'</b><p>'+esc(t)+'</p></div></li>').join('')+'</ol>','gh-tip'));
  if(url)l.append(make('p','<a class="gh-btn gh-ai" href="'+url+'" target="_blank" rel="noopener">'+icon(key==='guide'?'gpt':(apps[i]||[])[0])+esc(name==='AI 맞춤 설정 가이드'?'ChatGPT':name)+' 열기 ↗</a>'));
  if(source)l.append(make('p','<a class="gh-guide-source" href="'+source+'" target="_blank" rel="noopener">공식 도움말 보기 ↗</a>'));
- const out=make('pre','','gh-output');out.textContent=example;r.firstElementChild.textContent='복사해서 써 보는 예시';r.append(actions(false,()=>out.textContent),out,make('p','실제 이용자·보호자 이름, 연락처, 진단명은 입력하지 마세요.','gh-guide-note'));
+ const out=make('pre','','gh-output');out.textContent=example;r.firstElementChild.textContent='복사해서 써 보는 예시';r.append(actions(false,()=>out.textContent,null,false),out,make('p','실제 이용자·보호자 이름, 연락처, 진단명은 입력하지 마세요.','gh-guide-note'));
 }
 function goHome(){location.hash='';}
 function routeNew(){
