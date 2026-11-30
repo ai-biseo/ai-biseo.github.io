@@ -18,7 +18,7 @@ const modes=[
 ];
 function make(tag,html='',cls=''){const e=document.createElement(tag);if(cls)e.className=cls;e.innerHTML=html;return e;}
 const icon=k=>logos[k]?'<img class="gh-logo" alt="" src="'+logos[k]+'">':'';
-const refRoute={'generator':'work-original.html?v=20261130-14#gen','design':'work-original.html?v=20261130-14#room','entry-progplan':'work-original.html?v=20261130-14#plan','entry-program':'work-original.html?v=20261130-14#journal','channel':'work-original.html?v=20261130-14#promo','project-plan':'projects-original.html?v=20261130-14#dw-plan','project-result':'projects-original.html?v=20261130-14#dw-result','project-impact':'projects-original.html?v=20261130-14#dw-perf','project-promo':'projects-original.html?v=20261130-14#dw-all','guide':'ai-apps-original.html?v=20261130-14#guide','app-0':'ai-apps-original.html?v=20261130-14#gpt','app-1':'ai-apps-original.html?v=20261130-14#gem','app-2':'ai-apps-original.html?v=20261130-14#cla','app-3':'ai-apps-original.html?v=20261130-14#canva','app-5':'ai-apps-original.html?v=20261130-14#desktop','vent':'mind-tools-original.html?v=20261130-11#vent','rest':'mind-tools-original.html?v=20261130-11#heart','photo':'mind-tools-original.html?v=20261130-11#studio','gemini':'mind-tools-original.html?v=20261130-11#gbiz','music':'mind-tools-original.html?v=20261130-11#song'};
+const refRoute={'generator':'work-original.html?v=20261130-15#gen','design':'work-original.html?v=20261130-15#room','entry-progplan':'work-original.html?v=20261130-15#plan','entry-program':'work-original.html?v=20261130-15#journal','channel':'work-original.html?v=20261130-15#promo','project-plan':'projects-original.html?v=20261130-14#dw-plan','project-result':'projects-original.html?v=20261130-14#dw-result','project-impact':'projects-original.html?v=20261130-14#dw-perf','project-promo':'projects-original.html?v=20261130-14#dw-all','guide':'ai-apps-original.html?v=20261130-14#guide','app-0':'ai-apps-original.html?v=20261130-14#gpt','app-1':'ai-apps-original.html?v=20261130-14#gem','app-2':'ai-apps-original.html?v=20261130-14#cla','app-3':'ai-apps-original.html?v=20261130-14#canva','app-5':'ai-apps-original.html?v=20261130-14#desktop','vent':'mind-tools-original.html?v=20261130-11#vent','rest':'mind-tools-original.html?v=20261130-11#heart','photo':'mind-tools-original.html?v=20261130-11#studio','gemini':'mind-tools-original.html?v=20261130-11#gbiz','music':'mind-tools-original.html?v=20261130-11#song'};
 const link=(key,label,cl='')=>'<a class="gh-btn '+cl+'" href="'+(refRoute[key]||'#gh-'+key)+'">'+label+'</a>';
 const btn=(act,text,cls='')=>'<button class="gh-btn '+cls+'" type="button" data-gh="'+act+'">'+text+'</button>';
 function tabbar(key){return make('nav','<b>업무별 프로젝트</b><div>'+tabs.map(([n,k])=>link(k,n,key===k?'gh-sel':'')).join('')+'</div>','gh-tabs');}
@@ -160,7 +160,7 @@ function hxHeader(){
 function hxSection(B){
  let pid=1,tid=1;
  const P=(text,{al=0,cp=0}={})=>String(text==null?'':text).split('\n').map(t=>`<hp:p id="${pid++}" paraPrIDRef="${al}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="${cp}">${t?`<hp:t>${xe(t)}</hp:t>`:'<hp:t/>'}</hp:run></hp:p>`).join('');
- const TW=42520;
+ const HX_PAGE_W=59528,HX_SIDE=5669,TW=HX_PAGE_W-2*HX_SIDE;
  const tbl=(rows,ws,al,asChar)=>{ /* rows: [[{text,label,span,rs,skip}]] ws: 열 너비 */
   const rc=rows.length,cc=ws.length,RH=2600;
   const trs=rows.map((r,ri)=>{let ci=0;return '<hp:tr>'+r.map(c=>{while(c._at!=null&&ci<c._at)ci++;const sp=c.span||1,w=ws.slice(ci,ci+sp).reduce((a,x)=>a+x,0),rs=c.rs||1;
@@ -177,10 +177,10 @@ function hxSection(B){
   if(b.t==='gap'||b.t==='line')return P('');
   if(b.t==='p')return P(b.text,{cp:b.bold?1:0});
   if(b.t==='table'){const cols=Math.max(...b.rows.map(r=>r.reduce((n,c)=>n+(c.span||1),0)));
-   const tw=b.w&&b.w.length===cols?b.w.reduce((a,x)=>a+x,0):cols;const ws=(b.w&&b.w.length===cols?b.w:Array(cols).fill(1)).map(x=>Math.floor(TW*x/tw));
+   const tw=b.w&&b.w.length===cols?b.w.reduce((a,x)=>a+x,0):cols;const ws=(b.w&&b.w.length===cols?b.w:Array(cols).fill(1)).map(x=>Math.floor(TW*x/tw)); if(cols===2&&b.w?.[0]===1&&b.w?.[1]===4)ws[0]=8504; ws[cols-1]=TW-ws.slice(0,-1).reduce((a,x)=>a+x,0);
    return tbl(b.rows.map(r=>r.map(c=>({text:c.label?c.text:String(c.text||'').replace(/^· /gm,'○ ').replace(/^- /gm,'  - '),label:c.label||c.q,span:c.span,center:c.opt}))),ws,0)}
   return '';}).join('');
- const sec=`<hp:p id="0" paraPrIDRef="0" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="0"><hp:secPr id="" textDirection="HORIZONTAL" spaceColumns="1134" tabStop="8000" tabStopVal="4000" tabStopUnit="HWPUNIT" outlineShapeIDRef="0" memoShapeIDRef="0" textVerticalWidthHead="0" masterPageCnt="0"><hp:grid lineGrid="0" charGrid="0" wonggojiFormat="0"/><hp:startNum pageStartsOn="BOTH" page="0" pic="0" tbl="0" equation="0"/><hp:visibility hideFirstHeader="0" hideFirstFooter="0" hideFirstMasterPage="0" border="SHOW_ALL" fill="SHOW_ALL" hideFirstPageNum="0" hideFirstEmptyLine="0" showLineNumber="0"/><hp:lineNumberShape restartType="0" countBy="0" distance="0" startNumber="0"/><hp:pagePr landscape="WIDELY" width="59528" height="84186" gutterType="LEFT_ONLY"><hp:margin header="2834" footer="2834" gutter="0" left="8504" right="8504" top="5669" bottom="4252"/></hp:pagePr><hp:pageBorderFill type="BOTH" borderFillIDRef="1" textBorder="PAPER" headerInside="0" footerInside="0" fillArea="PAPER"><hp:offset left="1417" right="1417" top="1417" bottom="1417"/></hp:pageBorderFill></hp:secPr><hp:t/></hp:run></hp:p>`;
+ const sec=`<hp:p id="0" paraPrIDRef="0" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="0"><hp:secPr id="" textDirection="HORIZONTAL" spaceColumns="1134" tabStop="8000" tabStopVal="4000" tabStopUnit="HWPUNIT" outlineShapeIDRef="0" memoShapeIDRef="0" textVerticalWidthHead="0" masterPageCnt="0"><hp:grid lineGrid="0" charGrid="0" wonggojiFormat="0"/><hp:startNum pageStartsOn="BOTH" page="0" pic="0" tbl="0" equation="0"/><hp:visibility hideFirstHeader="0" hideFirstFooter="0" hideFirstMasterPage="0" border="SHOW_ALL" fill="SHOW_ALL" hideFirstPageNum="0" hideFirstEmptyLine="0" showLineNumber="0"/><hp:lineNumberShape restartType="0" countBy="0" distance="0" startNumber="0"/><hp:pagePr landscape="WIDELY" width="59528" height="84186" gutterType="LEFT_ONLY"><hp:margin header="2834" footer="2834" gutter="0" left="${HX_SIDE}" right="${HX_SIDE}" top="5669" bottom="4252"/></hp:pagePr><hp:pageBorderFill type="BOTH" borderFillIDRef="1" textBorder="PAPER" headerInside="0" footerInside="0" fillArea="PAPER"><hp:offset left="1417" right="1417" top="1417" bottom="1417"/></hp:pageBorderFill></hp:secPr><hp:t/></hp:run></hp:p>`;
  return `<?xml version="1.0" encoding="UTF-8" standalone="yes" ?><hs:sec ${HXNS}>${sec}${body}</hs:sec>`;
 }
 function structure(node,label){
@@ -220,7 +220,7 @@ function structuredPDF(name,blocks){
 }
 function hwpx(text){
  const pp=text.split('\n').map((l,i)=>'<hp:p id="'+(i+2)+'" paraPrIDRef="0" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="0"><hp:t>'+esc(l.replace(/[\u0000-\u0008\u000b-\u001f]/g,''))+'</hp:t></hp:run></hp:p>').join('');
- return B.zip(Object.entries(H).map(([file,x])=>[file,file==='Contents/section0.xml'?x.replace('</hs:sec>',pp+'</hs:sec>'):x]));
+ return B.zip(Object.entries(H).map(([file,x])=>[file,file==='Contents/section0.xml'?x.replace(/(<hp:margin[^>]*?)left="8504" right="8504"/,'$1left="5669" right="5669"').replace('</hs:sec>',pp+'</hs:sec>'):x]));
 }
 function pdf(text){
  const can=document.createElement('canvas');can.width=1240;can.height=1754;const ctx=can.getContext('2d'), lines=[];
