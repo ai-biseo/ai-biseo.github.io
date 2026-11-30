@@ -1252,7 +1252,7 @@ html.gh-facility-promo-mode body #app .view:has(.gh-generator-primary) .qrow .ch
   /* ---------------- 홍보·안내 왼쪽 ---------------- */
   function v2PromoLeft() {
     var sns = (S.pr ?? 1) <= 1;
-    return '<div class="gl">상황</div>' + v2chips('pr', PROMOS) + highlightBiz('promo') +
+    return '<section class="gh-promo-situations" aria-label="홍보 상황 선택"><div class="gl">상황</div>' + v2chips('pr', PROMOS) + '</section>' + highlightBiz('promo') +
       (sns ? '<div class="gl">함께한 사람</div>' + v2chips('wi', WITH, { multi: 1 }) +
         '<div class="gl">분위기</div>' + v2chips('md', MOOD) +
         '<div class="gl">길이</div>' + v2chips('ln', LEN) : '') +
@@ -1883,7 +1883,7 @@ VIEWS.promo=()=>{S.pr=S.pr??1;S.md=S.md??0;S.ln=S.ln??1;S.wi=S.wi||[0];const sns
  ()=>{if(S.pr<=1){const bl=blog(),ig=insta(),kk=kakao(),hm=home();const prm=`너는 ${ORG} 홍보 담당자야. 아래 블로그 초안을 ${M(MOOD[S.md])}, ${M(['약 500자','약 1000자','약 1500자'][S.ln])}로 자연스럽게 다듬어 줘. [ ] 칸은 그대로 두고 사진 자리 표시 유지.\n\n`+bl;
  W4=[bl,ig,kk,hm];CUR=()=>prm;
  return `<div class="bar"><span class="t">${PROMOS[S.pr]} · 채널별 원고</span><button class="btn" onclick="openAI('gpt',CUR())">${aimark('gpt','블로그 AI로 다듬기')}</button><button class="btn" onclick="openAI('gemini',CUR())">${aimark('gem','제미나이')}</button><button class="btn" onclick="openAI('claude',CUR())">${aimark('cla','Claude')}</button></div>
- <div class="grid4">${[['네이버 블로그',bl],['인스타그램',ig],['카카오톡 채널',kk],['홈페이지 게시글',hm]].map(([n,t],i)=>`<div class="box ch${i}"><div class="bh"><span class="chn">${n}</span><button class="sm sp" onclick="copyTxt(W4[${i}])">복사</button>${chFiles(i)}</div><div class="bb">${fmt(t)}</div></div>`).join('')}</div>`}
+ <div class="grid4">${[['네이버 블로그',bl],['인스타그램',ig],['카카오톡 채널',kk],['홈페이지 게시글',hm]].map(([n,t],i)=>`<div class="box ch${i}"><div class="bh"><span class="chn">${n}</span><button class="sm sp" onclick="copyTxt(W4[${i}])">복사</button></div><div class="bb">${fmt(t)}</div></div>`).join('')}</div>`}
  const t=promoText();return outBox(PROMOS[S.pr],t)})};
 let W4=[];
 const DTASKS=[
@@ -2458,6 +2458,16 @@ html:not(.gh-facility-promo-mode) body #app .view:has(.gh-generator-primary) .qr
 .gh-gen-business.gh-promo-business{background:#fff5cc;border-color:#ecd78d}
 .gh-gen-business.gh-promo-business h3,.gh-gen-business.gh-promo-business .work-select-row label>span{color:#624818!important}
 .gh-gen-business.gh-promo-business .work-other{background:#fff7dd!important;border-color:#e9d79a!important;color:#624818!important}
+
+#app .gh-promo-situations{margin:0 0 6px}
+#app .gh-promo-situations .gl{background:#ffe5ed!important;border-color:#ecc0d0!important;color:#6b324a!important}
+#app .gh-promo-situations .chip{background:#fff0f4!important;border-color:#eac8d4!important;color:#583345!important;box-shadow:none!important}
+#app .gh-promo-situations .chip:nth-child(n+4){background:#fff4e4!important;border-color:#ecd0ad!important;color:#5c402b!important}
+#app .gh-promo-situations .chip.on{border-color:#af748c!important;box-shadow:0 0 0 1px #f0d5df!important;color:#482635!important}
+#app .gh-promo-business .work-select-row select{background-color:#fff3b7!important;border-color:#d7b95d!important;color:#4c3a19!important}
+#app .gh-promo-business .work-other{background:#ffebae!important;border-color:#d9bf72!important;color:#584218!important}
+#app .gh-promo-business .work-other-input{background:#fffbee!important;border-color:#d7b95d!important;color:#4c3a19!important}
+
 .gh-gen-business .work-other{background:#ffe1ec!important;color:#793750!important;border-color:#edbccd!important}
 @media(max-width:425px){.gh-gen-guide-body .gh-work-strip{gap:4px}.gh-gen-guide-body .gh-work-strip li{padding:5px}.gh-gen-figure{width:54px;height:41px}.gh-gen-guide-table{font-size:11px}}
 
