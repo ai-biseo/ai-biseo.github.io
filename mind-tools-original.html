@@ -2695,7 +2695,7 @@ function prompt(html){var o=ST.o,s=ST.step,L=[];
   '- 인물과 배경이 자연스럽게 어우러지게. 그 장소가 가장 아름다운 시간과 빛을 네가 골라 시네마틱한 조명과 깊이 있는 색감으로.',
   '- 자신감 있고 우아한 자세와 은은한 미소. 증명사진처럼 정면에 똑바로 선 자세는 피해 줘.',
   '- 하단에 작게 "10년 후, '+yr+'"을 넣고, 세로(2:3)로 만들어 줘.']}
- if(s<=2)L.unshift('본인 사진이 아직 없다면 먼저 “본인 사진을 첨부해 주실까요?”라고 한 번만 물어보고, 사진이 올라오면 시작해 줘. 이미 받았다면 다시 묻지 마.');
+ if(s<=2)L.unshift('내 사진이 이미 첨부되어 있으면 그 사진으로 바로 만들어 줘. 아직 없다면 “내 사진을 첨부해 주세요.”라고 한 번만 말하고 사진을 받은 뒤 시작해 줘.');
  return L.join('\n')}
 function chips(arr,key,multi){var o=ST.o;return '<div class="st-chips">'+arr.map(function(x,i){var on=multi?!!o[key][i]:o[key]===i;return '<button type="button" data-stc="'+key+'" data-i="'+i+'"'+(on?' class="on"':'')+'>'+esc(x)+'</button>'}).join('')+'</div>'}
 function left(){var o=ST.o,s=ST.step;

@@ -191,3 +191,18 @@ body.home-mode .ghome:has(.gh-tools) .gcols>section:nth-child(2) .gh-tools>.gh-b
  .gh-legacy-doc #fpreview{padding:7px}
  .gh-legacy-doc #fpreview .d-table td,.gh-legacy-doc #fpreview .d-table th{padding:3px 4px}
 }
+
+/* First screen only: larger labels, preserving the established home layout. */
+.ghome .gvis-brand,.ghome .gvis-kick{font-size:14px!important}
+.ghome .gvis-sub{font-size:14px!important}
+.ghome .gsearch input{font-size:14px!important}
+.ghome .gbox-h h2,.ghome .gh-apps h2{font-size:17px!important}
+.ghome .gboard .bd-t,.ghome .gh-apps a>b{font-size:15px!important}
+.ghome .gh-apps a>small{font-size:12px!important;line-height:1.25}
+.ghome .gh-tabs>b,.ghome .gh-tabs .gh-btn{font-size:14px!important}
+.ghome .gh-tabs>div{flex-wrap:wrap}
+body.home-mode .ghome:has(.gh-tools) .qm>b,
+body.home-mode .ghome:has(.gh-tools) .gh-tools>.gh-btn{font-size:14px!important;line-height:1.2;overflow-wrap:anywhere}
+
+.ghome .gvis h1{font-size:clamp(23px,2.15vw,30px)!important}
+body.home-mode .ghome:has(.gh-apps) .gvis h1{font-size:clamp(23px,2.15vw,30px)!important}

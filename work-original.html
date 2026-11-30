@@ -1505,7 +1505,7 @@ const RSTKEYS={
  month:['mm','mt','mtg','mk','people','place','mo','mlg'],
  vent:['vg','vs','vl','vap','vh','vin'],
  memo:['mf','mi','date','mextra'],
- gen:['gt','gp','gr','gs','gn','sy','sz','name','date','place','people','apply','tel','act','pbud','pname'],
+ gen:['gt','gp','gr','gs','gn','sy','sz','name','date','place','people','apply','tel','act','pbud','pname','graphicFacts','cardFacts'],
  room:[]
 };
 function v2reset(){
@@ -1526,10 +1526,10 @@ const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;retur
 
 /* ================= 라우팅 ================= */
 const VIEWS={};let VIEW='home';
-function refreshWork(){const k=location.hash.slice(1);VIEW=({plan:'plan',journal:'plan',promo:'promo',gen:'gen',room:'room',month:'month'})[k]||'plan';if(k==='plan'||k==='journal')S.pl=k==='journal'?1:0;render();}
+function refreshWork(){const k=location.hash.slice(1);VIEW=({plan:'plan',journal:'plan',promo:'promo',gen:'gen',room:'room',month:'month',photo:'photo'})[k]||'plan';if(k==='plan'||k==='journal')S.pl=k==='journal'?1:0;render();}
 function go(v){if(v==='home')location.assign('./');else location.hash=v}
 window.addEventListener('hashchange',refreshWork);
-function render(){window.RIGHT=null;FL=[];document.querySelector('header').style.display=VIEW==='home'||!VIEWS[VIEW]?'none':'grid';const app=document.getElementById('app');const f=VIEWS[VIEW]||VIEWS.home;
+function render(){window.RIGHT=null;FL=[];document.querySelector('header').style.display=VIEW==='home'||!VIEWS[VIEW]?'none':'grid';const app=document.getElementById('app');const f=VIEWS[VIEW]||VIEWS.home||VIEWS.plan;
  const ae=document.activeElement&&document.activeElement.id;app.innerHTML=f();if(window.RIGHT)RIGHT();
  if(ae){const el=document.getElementById(ae);if(el&&el.tagName!=='BUTTON'){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n)}catch(e){}}}}
 function view(title,leftBody,rightFn){leftBody=leftBody.replace('%%IBOX%%',ibox());window.RIGHT=()=>{const r=document.getElementById('R');if(r)r.innerHTML=rightFn()};return `<div class="view">${pane(title,leftBody)}${rpane('')}</div>`}
@@ -1547,7 +1547,7 @@ function workPromptPanel(k,title,src,preview){
   const st=workPromptState(k);st.auto=plain(src);
   const altered=st.edited!==undefined, labels=Object.entries(workPromptApps);
   return '<div class="bar work-pbar"><span class="t">'+esc(title)+'</span>'+
-    '<button type="button" class="btn" aria-expanded="'+st.open+'" onclick="workPromptEdit()">'+(st.open?'수정 닫기':'직접 수정')+'</button>'+
+    '<button type="button" class="btn'+(k.startsWith('gen:')?' prompt-edit-yellow':'')+'" aria-expanded="'+st.open+'" onclick="workPromptEdit()">'+(st.open?'수정 닫기':k.startsWith('gen:')?'프롬프트 수정':'직접 수정')+'</button>'+
     '<button type="button" class="btn p" onclick="workPromptUse()">복사</button>'+
     labels.map(([id,[name]])=>'<button type="button" class="btn" onclick="workPromptUse(\''+id+'\')">'+aimark(id,name)+' <span>열기</span></button>').join('')+'</div>'+
     '<p class="work-phelp" aria-live="polite" id="work-phelp">'+(altered?'수정한 문구가 적용돼요. AI로 보내기 전에 개인정보가 없는지 확인해 주세요.':'ChatGPT는 누르면 바로 전송, Claude는 로그인 후 확인, 제미나이는 복사 후 붙여넣기예요. 너무 긴 문구는 복사해서 열어요.')+'</p>'+
@@ -1746,7 +1746,7 @@ function hwpxEntries(B){return [
 function dlHwp(){saveFile(DOCN+'.hwpx',new Blob([zipStore(hwpxEntries(DOCB))],{type:MIME.hwpx}),null)}
 function dlPdf(){const w=window.open('','_blank');if(!w){toast('팝업이 막혔어요 · 팝업 허용 후 다시 눌러 주세요');return}
  const css='body{font-family:Pretendard,"Malgun Gothic",sans-serif;color:#111;font-size:14px;margin:0}.d-title{text-align:center;font-size:1.5em;font-weight:900;margin:0 0 .6em;letter-spacing:4px}.d-table{width:100%;border-collapse:collapse;margin:.4em 0}.d-table th,.d-table td{border:1px solid #555;padding:7px 9px;vertical-align:top;text-align:left;word-break:keep-all;line-height:1.6}.d-table th{background:#EEF2EA;text-align:center;vertical-align:middle;white-space:nowrap;width:1%}.d-appr{margin:0 0 6px auto;border-collapse:collapse;font-size:.8em}.d-appr th,.d-appr td{border:1px solid #555;text-align:center;padding:2px 6px;min-width:4.4em}.d-appr th{background:#EEF2EA}.d-appr td{height:3em}.d-appr .d-appr-h{min-width:1.6em;width:1.6em}.d-sign{text-align:right;margin-top:8px;line-height:1.9}.d-sign p{margin:0;white-space:pre}.d-sign-n{display:inline-block;min-width:6em;border-bottom:1px solid #999}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:15mm}';
- w.document.write(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${esc(DOCN)}</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>${css}</style></head><body>${blocksHTML(DOCB)}<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>`);w.document.close();toast('인쇄 창에서 "PDF로 저장"을 고르세요')}
+ w.document.write(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${esc(DOCN)}</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>${css}</style><style id="prompt-edit-73">.bar .btn.prompt-edit-yellow{background:#ffe57e!important;border-color:#d6a620!important;color:#263550!important;font-weight:800}.bar .btn.prompt-edit-yellow:hover,.bar .btn.prompt-edit-yellow:focus-visible{background:#ffd955!important;outline:2px solid #ac7710;outline-offset:2px}.gen-edit-label{display:block;font-size:14px;font-weight:800;margin:8px 0 4px}#gen-prompt-edit{display:block;width:100%;box-sizing:border-box;min-height:250px;resize:vertical;padding:12px;border:1px solid #c2b477;border-radius:8px;font:inherit;line-height:1.55;margin-bottom:10px}</style></head><body>${blocksHTML(DOCB)}<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>`);w.document.close();toast('인쇄 창에서 "PDF로 저장"을 고르세요')}
 function dlBtns(){return `<span class="dlb"><button class="dlx w" onclick="dlDoc()" title="워드(.docx)로 받기"><i>W</i>워드</button><button class="dlx h" onclick="dlHwp()" title="한글(.hwpx)로 받기"><i>ㅎ</i>한글</button><button class="dlx p" onclick="dlPdf()" title="PDF로 받기"><i>PDF</i>PDF</button></span>`}
 
 let DOCB=[],DOCN='';function dlDoc(){saveFile(DOCN+'.docx',new Blob([zipStore(Object.entries(docxFiles(blocksDocx(DOCB))))],{type:MIME.docx}),null)}
@@ -2152,8 +2152,8 @@ const GEN=[
   q:['이미지를 어디에 올리나요? (인스타·홈페이지·문자 첨부·게시판)','꼭 들어가야 할 글자는 무엇인가요? 없으면 그림만 만들까요?','실제 사진을 참고로 줄 수 있나요? (얼굴 나오지 않은 사진)','피해야 할 색이나 분위기가 있나요?'],
   steps:['질문 답을 받은 뒤 그림 설명(장면·색·배치) 2가지를 글로 먼저 보여 줘.','내가 하나를 고르면 그 설명대로 이미지 1장을 만들어 줘.','이미지 속 한글 글자는 한 글자씩 오타·깨짐을 확인하고, 틀리면 다시 만들어 줘.']},
  {t:'카드뉴스',role:'장애인공동생활가정 SNS 카드뉴스 기획·디자인 전문가',size:1,sty:1,
-  opt:[['장수',['4장','6장','8장','10장']],['표지',['질문형 제목','숫자형(3가지)','공감 한 줄','후기 사진형']],['마지막 장',['신청 방법','문의처','다음 일정','후원 안내']]],
-  f:[['name','행사명'],['date','일시'],['place','장소'],['people','대상·인원'],['apply','신청 방법'],['tel','전화번호']],
+  opt:[['장수',['1장','2장','3장','4장']],['표지',['질문형 제목','숫자형(3가지)','공감 한 줄','후기 사진형']],['마지막 장',['신청 방법','문의처','다음 일정','후원 안내']]],
+  f:[['name','행사명'],['date','일시'],['place','장소'],['people','대상·인원'],['apply','신청 방법'],['tel','전화번호'],['cardFacts','카드에 넣을 핵심 내용']],
   q:['카드뉴스를 올릴 채널은 어디인가요? (인스타·카카오 채널·블로그)','읽는 사람이 꼭 기억해야 할 한 가지는 무엇인가요?','장마다 사진을 넣을까요, 그림(일러스트)으로 할까요?','신청 링크나 QR, 해시태그가 필요한가요?','이번 사업·프로그램에서 자랑하고 싶은 점이나 참여자 반응이 있나요?'],
   steps:['질문 답을 받은 뒤 장별 구성안을 표로 보여 줘: | 장 | 제목(15자 이내) | 본문(2줄) | 그림 설명 |','서로 다른 디자인 시안 2개(색·글꼴 느낌·배치)를 표지 1장씩으로 보여 줘.','내가 고른 시안으로 나머지 장을 같은 톤으로 한 장씩 만들어 줘.','장마다 한글 오타·깨짐, 날짜·전화번호를 내가 준 정보와 대조해 확인해 줘.']},
  {t:'포스터',role:'공공기관 행사 포스터 디자인 전문가',size:1,sty:1,
@@ -2168,7 +2168,7 @@ const GEN=[
   steps:['질문 답을 받은 뒤 모집 안내문을 "제목 → 한 줄 소개 → 모집 개요 표 → 신청 방법 → 문의" 순서로 써 줘.','같은 내용으로 문자용(200자) 짧은 버전도 만들어 줘.','이미지가 필요하면 시안 2개를 먼저 보여 주고 고르면 만들어 줘.']},
  {t:'인포그래픽',role:'공공기관 데이터 인포그래픽 디자이너',size:1,sty:1,
   opt:[['주제',['올해 사업 실적','이용 절차','프로그램 구성','전년 대비 성과','만족도 결과']],['형태',['숫자 카드','흐름도(1→2→3)','비교표','타임라인','지도·공간']]],
-  f:[['name','제목'],['people','대상']],
+  f:[['name','행사명·제목'],['people','대상'],['graphicFacts','넣을 수치·핵심 내용']],
   q:['넣을 숫자·자료를 붙여 주세요. 숫자는 내가 준 것만 써요.','가장 강조할 숫자 하나는 무엇인가요?','보고용(결재·평가)인가요, 홍보용(SNS)인가요?','기관 대표 색이 있나요?'],
   steps:['질문 답을 받은 뒤 숫자·문구를 영역별로 배치한 구성안을 표로 먼저 보여 줘.','서로 다른 시안 2개를 만들어 비교하게 해 줘.','고른 시안으로 완성하고, 그림 속 숫자가 내가 준 자료와 같은지 한 줄씩 대조해 줘.']},
  {t:'이모티콘',role:'귀여운 캐릭터 이모티콘 작가',size:0,sty:1,
@@ -2238,8 +2238,6 @@ if(GH_FACILITY){
    f:[['name','프로그램명'],['date','활동 일시'],['place','장소'],['act','실제로 진행한 활동·장면']],
    q:[],steps:['실제 기록으로 제목, 도입, 활동 과정, 마무리를 써 줘. 사진이 있으면 각 사진에 짧은 설명을 붙여 줘.','확인되지 않은 참여자 반응·발언·성과는 쓰지 마. 가상 삽화를 고르면 실제 기록 사진과 구분해 표시하고, 글만 고르면 그림을 만들지 마.']}
  );FACILITY_KINDS.push(GEN.length-3,GEN.length-2,GEN.length-1);
- GEN[3].opt[0][1]=['1장','2장','3장','4장'];
- GEN[3].steps.unshift('장수는 표지와 마지막 장을 포함해 내가 고른 수로 정확히 맞춰. 1장이면 한 장에 제목·본문·마무리를 담아 줘.');
 }
 function facilityChoose(_,idx){S.gt=FACILITY_KINDS[idx]??3;if(GEN[S.gt].t==='프로그램 후기')S.gp=G_PURP.indexOf('활동 후기');save();render();}
 if(GH_FACILITY){window.facilityChoose=facilityChoose;QMAP['편집 범위']='어디까지 다듬을까요?';}
@@ -2258,7 +2256,31 @@ function facilityQuestions(G,i,purpose){
 }
 const FACILITY_MOODS=['따뜻하고 편안하게','밝고 신나게','차분하고 믿음직하게','산뜻하고 경쾌하게','AI가 제안'];
 function gopt(i,j,o,multi){const k='go'+i+'_'+j;return multi?mchips(k,o):chips(k,o)}
-VIEWS.gen=()=>{_qn=0;S.gt=S.gt??(GH_FACILITY?3:0);if(GH_FACILITY&&!FACILITY_KINDS.includes(S.gt))S.gt=3;if(S.gt>=GEN.length)S.gt=0;const G=GEN[S.gt],i=S.gt;
+const fastKinds=['홍보 이미지','포스터','인포그래픽','이모티콘','소식지','짧은 영상','레퍼런스 따라 만들기','홍보물','블로그 썸네일','현장 사진 재디자인','프로그램 후기','모집 안내','안내지','카드뉴스'];
+function shortPromotion(G,i,purpose,n){
+ if(!fastKinds.includes(G.t))return '';
+ const kind=G.t, review=kind==='프로그램 후기'||(/후기|활동 기록/.test(purpose)&&['카드뉴스','홍보 이미지','홍보물','블로그 썸네일','소식지','짧은 영상'].includes(kind));
+ const textOnly=kind==='프로그램 후기'&&S['go'+i+'_1']===1;
+ const required=['현장 사진 재디자인','레퍼런스 따라 만들기'].includes(kind);
+ const instructions=['고른 조건과 입력한 정보를 그대로 써 줘. 다시 묻거나 시안을 고르라고 하지 마. 작업을 시작할 수 없을 때만 빠진 핵심을 한 번에 묻고, 나머지는 [확인 필요]로 표시해 줘.'];
+ if(required)instructions.push('원본이 이미 있으면 다시 묻지 말고, 없으면 “사용할 원본 사진을 올려 주세요”라고 한 번만 안내해 줘.');
+ if(review&&!textOnly&&!required)instructions.push('사진을 이미 받았거나 사진 없이 하기로 정했으면 바로 진행해 줘. 사진 사용 여부를 아직 정하지 않았다면 “첨부할 사진이 있으면 올려 주세요. 없으면 글만으로 진행할까요?”라고 한 번만 묻고, 답을 받으면 다시 묻지 마. 후기의 핵심 활동이 빠져서 글을 쓸 수 없으면 같은 답변에서 그것만 함께 확인해 줘.');
+ if(textOnly)instructions.push('사진 없이 글만 작성해 줘.');
+ if(kind==='카드뉴스'){
+  instructions.push('표지를 포함해 총 '+n+'장으로 만들고, 실제 카드뉴스 이미지를 한 번에 한 장만 보여 줘. 구성안이나 다른 표지 시안은 먼저 제안하지 말고, 내가 선택한 표지 유형으로 바로 표지(1/'+n+')를 한 장 만들어 줘.');
+  if(n===1)instructions.push('표지 한 장에 제목과 핵심 내용을 담고 “1장 완성됐어요.”라고 알려 줘. 다음 장을 제안하지 마.');
+  else {
+   instructions.push('표지를 보여준 뒤 “이 표지로 2장째를 만들까요?”라고 물어봐. 진행하겠다고 하면 같은 디자인으로 다음 한 장만 만들고, 매번 장 번호(예: 2/'+n+')를 표시해 줘.');
+   for(let k=3;k<=n;k++)instructions.push((k-1)+'장 뒤에 “'+(k===n?'마지막 ':'')+k+'장째를 만들까요?”라고 물어보고 답을 기다려.');
+   instructions.push('마지막 장에 내가 고른 마무리 항목을 넣고 “'+n+'장 모두 완성됐어요.”로 끝내. 두 장씩 만들거나 총 장수를 넘기지 마.');
+  }
+ }else if(kind==='프로그램 후기')instructions.push('확인된 활동으로 제목·도입·활동 과정·마무리를 바로 작성해 줘. 사진이 있으면 짧은 설명을 붙여 줘.');
+ else instructions.push('별도의 확인이나 시안 선택 없이 고른 형식의 결과물부터 바로 만들어 줘. 이미지가 필요한 종류면 이미지부터, 안내문이나 글이면 문안부터 줘.');
+ instructions.push('이미지 속 한글·수치·일시를 입력 내용과 대조해 확인해 줘. 공개 동의 없는 개인 식별 정보는 넣지 말고, 가상 그림은 실제 활동 사진으로 표시하지 마.');
+ return instructions.join('\n');
+}
+function normalizeCardCount(){if(!S.cardPages14){if(!GH_FACILITY&&S.go3_0!==undefined)S.go3_0=3;S.cardPages14=1;save();}if(!Number.isInteger(S.go3_0)||S.go3_0<0||S.go3_0>3)S.go3_0=0;}
+VIEWS.gen=()=>{_qn=0;normalizeCardCount();S.gt=S.gt??(GH_FACILITY?3:0);if(GH_FACILITY&&!FACILITY_KINDS.includes(S.gt))S.gt=3;if(S.gt>=GEN.length)S.gt=0;const G=GEN[S.gt],i=S.gt;
  S.gp=S.gp??0;S.gr=S.gr??0;S.gs=S.gs??0;S.gn=S.gn??0;S.sy=S.sy??0;S.sz=S.sz??0;
  S.facMood=S.facMood??0;
  if(GH_FACILITY&&i===3&&(!Number.isInteger(S.go3_0)||S.go3_0<0||S.go3_0>3))S.go3_0=0;
@@ -2266,9 +2288,9 @@ VIEWS.gen=()=>{_qn=0;S.gt=S.gt??(GH_FACILITY?3:0);if(GH_FACILITY&&!FACILITY_KIND
  const pick=()=>QR('만들 것',GH_FACILITY?v2chips('facGt',FACILITY_KINDS.map(j=>GEN[j].t),{set:'facilityChoose'}):v2chips('gt',GEN.map(x=>x.t)));
  if(GH_FACILITY)S.facGt=FACILITY_KINDS.indexOf(i);
  const facilityHelp=GH_FACILITY?'<details class="fac-help" '+(new URLSearchParams(location.search).has('guide')?'open':'')+'><summary>사용법</summary><p>왼쪽에서 홍보물과 몇 가지 조건만 고르면 오른쪽 프롬프트가 바뀝니다. 아는 내용만 표에 적고, 사업·프로그램이나 계절을 바꾸고 싶을 때만 ‘세부 설정’을 여세요. ChatGPT는 열 때 바로 전송하고, 제미나이는 복사해 붙여넣습니다. Claude는 로그인 후 내용을 확인하세요. 실제 사진은 공개 동의가 있거나 개인정보를 가린 것만 첨부하세요.</p></details>':'';
- const optAt=(o,j)=>QR(o[0],v2chips('go'+i+'_'+j,o[1],{multi:(G.multi||[]).includes(j),label:o[0],noCustom:GH_FACILITY&&i===3&&j===0}),(G.multi||[]).includes(j));
+ const optAt=(o,j)=>QR(o[0],v2chips('go'+i+'_'+j,o[1],{multi:(G.multi||[]).includes(j),label:o[0],noCustom:i===3&&j===0}),(G.multi||[]).includes(j));
  const choice=(label,key,values)=>QR(label,v2chips(key,values));
- const infoTable=()=>v2table('gen',G.f.map(f=>[f[1],f[0]]),{title:'내가 아는 정보',sub:'모르면 비워 두세요'});
+ const infoTable=()=>v2table('gen',G.f.map(f=>[f[1],f[0]]),{title:'내가 아는 정보',sub:fastKinds.includes(G.t)?'홍보물에 들어갈 정보를 꼭 적어 주세요.':'모르면 비워 두세요'});
  const purpose=()=>{
   const audience=GH_FACILITY?'<label class="fac-audience">보는 사람 <select name="facAudience" onchange="inS(\'facAudience\',this.value)"><option value="">선택 안 함</option>'+G_READ.map(n=>'<option'+(S.facAudience===n?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>':'';
   return '<div class="work-purpose">'+(GH_FACILITY?QR('무슨 목적으로, 누구에게 보여주나요?',v2chips('gp',G_PURP)+audience):choice('목적','gp',G_PURP))+'</div>';
@@ -2297,32 +2319,23 @@ VIEWS.gen=()=>{_qn=0;S.gt=S.gt??(GH_FACILITY?3:0);if(GH_FACILITY&&!FACILITY_KIND
   if(!GH_FACILITY)opts.push('- 말투: '+M(G_TONE[S.gn]));
   const info=G.f.map(f=>f[1]+': '+F(f[0],f[1])).join(' / ');
   const chosenPurpose=val('gp',G_PURP[S.gp]);
-  const photoKinds=['홍보 이미지','카드뉴스','포스터','인포그래픽','이모티콘','소식지','짧은 영상','레퍼런스 따라 만들기','홍보물','블로그 썸네일','현장 사진 재디자인','프로그램 후기'];
-  const photoGate=photoKinds.includes(G.t)||(['모집 안내','안내지'].includes(G.t)&&/후기|활동 기록/.test(chosenPurpose));
-  const needed=G.t==='이모티콘'?'이모티콘에 쓸 본인 또는 사용 허락을 받은 사진을':G.t==='레퍼런스 따라 만들기'?'참고할 이미지를':(G.t==='프로그램 후기'||chosenPurpose.includes('후기')||G.t==='현장 사진 재디자인')?'실제 활동 사진을':'사용할 사진을';
-  const required=['현장 사진 재디자인','레퍼런스 따라 만들기'].includes(G.t);
-  const photoIntro=photoGate?'사진이 아직 없다면 먼저 “'+needed+' 첨부해 주실까요?”라고 한 번만 물어보고, '+(required?'파일이 올라온 뒤':'답을 받은 뒤')+' 진행해 줘. 이미 사진을 받았다면 다시 묻지 마.\n':'';
-  const questions=photoGate?facilityQuestions(G,i,chosenPurpose):G.q;
-  const firstStep=GH_FACILITY?'첫 답변은 아래 질문 중 아직 답하지 않은 것만 한 번에 묻고 기다려. 답하기 전에는 시안·이미지를 만들지 마. 이미 합의한 내용은 다시 묻지 마.':'바로 만들지 말고, 아래 질문을 번호를 붙여 한 번에 물어봐. 내가 이미 준 정보는 다시 묻지 마.';
-  const photoRules=photoGate?'\n[사진] 본인 또는 사용 허락을 받은 사진만 사용. 원본 배치라면 인물과 현장 유지. 가상 그림은 실제 기록으로 표시하지 마.':GH_FACILITY?'\n[사진 사용] ① 원본은 인물·표정·현장을 그대로 두고 배치·문구만 편집. ② 캐릭터는 본인 또는 허락받은 사람만 참고. ③ 사진 없이는 가상 활동 그림(실제 기록처럼 표시 금지). 공개 동의 없는 얼굴·개인정보는 가려. 이모티콘에는 본인이 고른 특징을, 후기는 확인된 활동만 반영해.':'';
+  const quick=shortPromotion(G,i,chosenPurpose,S.go3_0+1);
+  const workflow=quick||['1단계. 확인이 꼭 필요한 자료만 번호를 붙여 한 번에 물어봐. 이미 준 정보는 다시 묻지 마.',...G.q.map((x,n)=>'  '+(n+1)+') '+x),...G.steps.map((x,n)=>(n+2)+'단계. '+x)].join('\n');
   const guard=GH_FACILITY?'공개 동의 없는 식별 정보':'실제 이용자 얼굴·실명·연락처';
 
   const t=`너는 ${M(G.role)}야.
-${photoIntro}[목표] ${ORG} ${M(bn)} · ${M(p)}의 ${M(val('facGt',G.t))}을(를) 만든다.
+[목표] ${ORG} ${M(bn)} · ${M(p)}의 ${M(val('facGt',G.t))}을(를) 만든다.
 - 목적: ${M(val('gp',G_PURP[S.gp]))}${GH_FACILITY?(G_READ.includes(S.facAudience)?' / 보는 사람: '+M(S.facAudience):''):' / 읽는 사람: '+M(G_READ[S.gr])} / 시기: ${M(val('gs',G_SEA[S.gs]))}
 [내가 고른 조건]
 ${opts.join('\n')}
 [내가 아는 정보] ${info}
 
 [진행 순서]
-1단계. ${photoGate?"사진 질문에 답을 받은 뒤, 아직 필요한 내용만 확인해 줘.":firstStep}
-${questions.map((x,n)=>'  '+(n+1)+') '+x).join('\n')}
-${G.steps.map((x,n)=>(n+2)+'단계. '+x).join('\n')}
+${workflow}
 
 [필수] 장애인을 도움받는 사람이 아니라 ${M('활동의 주인공')}으로 · 큰 글씨·고대비·쉬운 말 · 모르는 칸은 [확인 필요]로 표시 · 시기(${val('gs',G_SEA[S.gs])})에 맞는 색·소재
-[금지] 지어낸 숫자·날짜·이름 · 동정·시혜적 표현 · ${guard} · 다른 기관 로고·캐릭터 베끼기${photoRules}
-진행 중 확인이 필요한 수치·자료는 나에게 확인한 뒤 진행해.`;
-  return (photoGate?'<p class="gdesc"><b>사진은 AI 채팅에 첨부해요.</b> 사진을 쓸지, 사진 없이 가상으로 만들지 먼저 묻습니다. 사진을 쓰려면 사용 허락을 받은 사진만 올려 주세요.</p>':'')+workPromptPanel('gen:'+i,G.t+' 프롬프트',t,fmt(tight(t)))})};
+[금지] 지어낸 숫자·날짜·이름 · 동정·시혜적 표현 · ${guard} · 다른 기관 로고·캐릭터 베끼기${quick?'':'\n진행 중 확인이 필요한 수치·자료는 나에게 확인한 뒤 진행해.'}`;
+  return workPromptPanel('gen:'+i,G.t+' 프롬프트',t,fmt(tight(t)))})};
 if(typeof VIEW!=='undefined'&&VIEW==='gen')render();
 })();
 </script><script>/* 2026.11.26 홍보·안내: 블로그 길게+오른쪽 3칸, 이미지류는 맞춤형 프롬프트로 */
@@ -2501,4 +2514,132 @@ html:not(.gh-facility-promo-mode) body #app .view:has(.gh-generator-primary) .qr
  if(typeof VIEW!=='undefined'&&['plan','gen'].includes(VIEW)&&document.getElementById('app'))render();
 })();
 </script>
-</body></html>
+<style>/* ===== 2026.11.30 9번 사진·카드뉴스 생성기: 선택 칸(칩) 글자 크게·선명한 까만색·넉넉한 간격 ===== */
+/* 왼쪽 선택 영역을 조금 넓게(46% → 48%) */
+#app .view.pv{grid-template-columns:minmax(0,48%) minmax(0,1fr)}
+#app .view.pv .qrow{margin-bottom:9px}
+#app .view.pv .qb b{font-size:15px}
+#app .view.pv .chips{gap:8px;margin-bottom:3px}
+/* 선택 버튼: 진한 까만 글자(#111827)·15px·넉넉한 여백 */
+#app .view.pv .chip{color:#111827;font-weight:600;font-size:15px;line-height:1.25;padding:8px 14px;border-radius:9px;border:1px solid #D3DEDA;background:#fff;letter-spacing:-.3px}
+#app .view.pv .chip:hover{border-color:#2F6B56;background:#F4FAF7;color:#111827}
+#app .view.pv .chip.on{background:#E7F5EE;border-color:#2F6B56;color:#111827;font-weight:800;box-shadow:0 0 0 2px rgba(47,107,86,.14)}
+#app .view.pv .chip.mfx-cchip{border-style:dashed;color:#111827}
+/* 오른쪽 프롬프트 본문: 진한 글자·넉넉한 크기 */
+#app .view.pv #R .out{color:#111827;font-size:15.5px;line-height:1.8}
+#app .view.pv #R .out .h{color:#17503E}
+@media (max-width:900px){#app .view.pv{grid-template-columns:1fr}}
+</style><script>/* 2026.11.30 기흥 v2 9번: 사진·카드뉴스 생성기 — 실제 활동 사진을 첨부해 카드뉴스·포스터를 만드는 프롬프트
+   맞춤형 프롬프트 생성과 같은 부품(qbar 질문 띠 · v2chips 칩 · + 직접 입력 · v2table 엔터 입력 · outBox 복사/AI 버튼)을 그대로 씁니다. */
+(function(){
+if(typeof VIEWS==='undefined'||typeof v2chips!=='function')return;
+var n=0;
+function Q(label,html,multi,hint){return '<div class="qrow">'+qbar(++n,qLabel(label),!!multi,hint)+html+'</div>'}
+/* 선택 칩에는 AI 앱 로고(data-aib 색)가 붙지 않게 — '캔바 카드뉴스형' 같은 칩 이름이 브랜드 버튼으로 바뀌는 것을 막음 */
+function CH(key,arr,opt){return v2chips(key,arr,opt).replace(/<button class="chip/g,'<button data-aib="x" class="chip pchip')}
+
+var PH1=['사업소식 카드뉴스 표지','활동 후기·기록 모음','프로그램 모집 공고','행사·축제 안내','후원·감사 인사','SNS·카톡 홍보용'];
+var PH2=['1장 크게(창·액자형)','2장 나란히','4장 격자 모음','여러 장 띄워서 콜라주','폴라로이드 겹치기','비포·애프터 비교'];
+var PH3=['연한 파스텔(라벤더·크림)','따뜻한 봄·꽃','시원한 여름·바다','포근한 가을·단풍','따뜻한 겨울·연말','깔끔한 흰색·공문형','공동생활가정 포인트(청록·주황)'];
+var PH4=['캔바 카드뉴스형(해시태그+창 프레임)','따뜻한 수채화·동화풍','3D 귀여운 입체 아이콘','손글씨·다이어리 꾸미기','깔끔한 매거진·뉴스레터','실사 사진 느낌 그대로'];
+var PH5=['말풍선','하트·별 스티커','상단 해시태그 알약','반짝이·AI 배지','리본·꽃 테두리','날짜·시설 이름','꾸밈 없이 깔끔하게'];
+var PH6=['정사각형(1:1 카드뉴스)','세로형(4:5 포스터·인스타)','가로형(16:9 배너·공지)'];
+var PHROWS=[['제목·프로그램','ptitle'],['팀·해시태그','ptags'],['일시·장소','pdl'],['한 줄 문구','pline'],['강조 포인트','ppoint']];
+
+/* 고른 값 풀어 쓰기 */
+var D1={'사업소식 카드뉴스 표지':'맨 위 해시태그 알약 → 가운데 큰 제목 → 사진을 넣은 창(액자) 프레임 → 아래 한 줄 문구와 기관명 순서로. 홈페이지 사업소식에 올리는 대표 표지 한 장.',
+'활동 후기·기록 모음':'사진을 여러 장 중심에 두고, 사진 사이사이에 짧은 후기 문구를 넣어 한 장에 모아. 표지보다 사진 비중을 크게.',
+'프로그램 모집 공고':'제목 아래에 대상·일시·장소·신청 방법을 표처럼 정리한 정보 상자를 넣고, 사진은 1~2장만. 정보가 한눈에 읽히게.',
+'행사·축제 안내':'날짜와 장소를 가장 크게, 축제 분위기의 배경과 사진을 어울리게. 초대하는 문장 한 줄.',
+'후원·감사 인사':'따뜻하고 차분한 톤으로 감사 문구를 크게. 아래쪽에 후원자·기관 이름 자리와 로고 자리(빈 자리)를.',
+'SNS·카톡 홍보용':'작은 화면에서도 읽히게 글자를 크게, 요소는 적게. 1~2초 안에 이해되는 한 장.'};
+var D2={'1장 크게(창·액자형)':'사진 1장을 창문이나 액자 프레임 안에 크게 넣고, 프레임 밖은 배경색과 꾸미기로 채워. 사진이 주인공.',
+'2장 나란히':'사진 2장을 같은 크기로 좌우(또는 위아래) 나란히, 사이에 여백을 두고.',
+'4장 격자 모음':'사진 4장을 2×2 격자로, 모서리를 둥글게. 격자 사이 간격을 똑같이.',
+'여러 장 띄워서 콜라주':'사진 3~5장을 크기와 각도를 조금씩 다르게, 겹치듯 띄워 콜라주처럼. 겹쳐도 얼굴은 가리지 않게.',
+'폴라로이드 겹치기':'사진마다 흰 테두리를 두른 폴라로이드 사진처럼 만들어 살짝씩 기울여 겹쳐. 아래에 손글씨 캡션 자리.',
+'비포·애프터 비교':'한 장을 좌우로 나눠 왼쪽에 전, 오른쪽에 후 사진. 가운데 나눔선과 "전 / 후" 라벨.'};
+var D3={'연한 파스텔(라벤더·크림)':'연한 라벤더·크림·아이보리 파스텔. 채도를 낮추고 그림자를 부드럽게.',
+'따뜻한 봄·꽃':'연분홍·연노랑·연두에 꽃잎·새싹 포인트. 밝고 화사하게.',
+'시원한 여름·바다':'하늘색·청록·모래색에 물결·햇살 포인트.',
+'포근한 가을·단풍':'주황·갈색·베이지에 단풍잎·낙엽 포인트.',
+'따뜻한 겨울·연말':'빨강·초록·금색 포인트에 눈·리본·트리 장식. 연말 분위기.',
+'깔끔한 흰색·공문형':'흰 바탕에 짙은 회색 글자, 기관 공문서 느낌. 장식은 최소로.',
+'공동생활가정 포인트(청록·주황)':'기관 대표색인 청록(#2F6B56 계열)과 주황(#E07A2E 계열)을 포인트로, 나머지는 흰 바탕.'};
+var D4={'캔바 카드뉴스형(해시태그+창 프레임)':'캔바 카드뉴스처럼 맨 위 해시태그 알약, 사진을 넣은 창(액자) 프레임, 둥근 모서리, 은은한 그림자.',
+'따뜻한 수채화·동화풍':'수채화 번짐과 동화책 그림 느낌. 단, 사진은 사진 그대로 두고 배경·장식만 수채화로.',
+'3D 귀여운 입체 아이콘':'말랑한 3D 입체 아이콘·스티커로 장식. 사진은 실제 사진 그대로.',
+'손글씨·다이어리 꾸미기':'손글씨 제목, 마스킹테이프·스티커로 다이어리 꾸민 느낌.',
+'깔끔한 매거진·뉴스레터':'잡지 화보처럼 넓은 여백, 얇은 선으로 구분, 단정한 제목.',
+'실사 사진 느낌 그대로':'장식을 최소로 하고 사진을 최대한 크게. 배경은 사진을 흐리게 늘린 색으로.'};
+var D6={'정사각형(1:1 카드뉴스)':'1080×1080','세로형(4:5 포스터·인스타)':'1080×1350','가로형(16:9 배너·공지)':'1920×1080'};
+var CNT={0:'1',1:'2',2:'4',3:'3~5',4:'3~4',5:'2'};
+
+function X(k){return (S[k+'O']&&String(S[k+'X']||'').trim())?String(S[k+'X']).trim():''}
+function one(k,a){var i=S[k]??0;return X(k)||a[i]||a[0]}
+function many(k,a){var r=(S[k]||[]).map(function(i){return a[i]}).filter(Boolean);var x=X(k);if(x)r.push(x);return r}
+
+/* 가상 예시 */
+var EXP={ptitle:'우리 동네 장보기 연습',ptags:'#장보기 #공동생활가정 #일상생활',pdl:'12월 5일 오후 2시 · 동네 마트 (가상)',pline:'필요한 물건을 직접 고르고 계산해 봤어요',ppoint:'그림 목록을 보고 필요한 물건을 직접 찾아보기'};
+var OLD=window.v2demo;
+window.v2demo=function(v){
+  if(v!=='photo')return OLD&&OLD.apply(this,arguments);
+  Object.keys(EXP).forEach(function(k){S[k]=EXP[k]});
+  save();render();toast('가상 예시를 넣었어요 · 그대로 고쳐 쓰세요');
+};
+
+/* 지우기 */
+try{RSTV.photo=1;RSTKEYS.photo=['ph1','ph2','ph3','ph4','ph5','ph6','ptitle','ptags','pdl','pline','ppoint'];}catch(e){}
+
+VIEWS.photo=function(){n=0;
+ var left=Q('어떤 용도·스타일로 만들까요?',CH('ph1',PH1))
+  +'<div class="gdesc"><b>이렇게 써요</b> 사진을 먼저 첨부하고, 오른쪽 프롬프트를 복사해 ChatGPT·제미나이에 붙여넣으면 돼요. 사진 속 사람과 활동 모습은 그대로 살리고 배경·틀만 꾸며요.</div>'
+  +Q('사진을 몇 장, 어떻게 배치할까요?',CH('ph2',PH2))
+  +Q('어떤 배경·분위기로 할까요?',CH('ph3',PH3))
+  +Q('어떤 화풍·디자인 느낌으로 할까요?',CH('ph4',PH4))
+  +Q('어떤 꾸미기 요소를 넣을까요?',CH('ph5',PH5,{multi:1,label:'꾸미기 요소'}),true)
+  +Q('결과 이미지 비율은 어떻게 할까요?',CH('ph6',PH6))
+  +v2table('photo',PHROWS,{title:'프로그램·사진 내용',sub:'엔터로 한 줄씩 · 모르면 비워 두세요'});
+ return view('사진·카드뉴스 생성기',left,function(){
+  var i2=S.ph2??0,i3=S.ph3??0,i4=S.ph4??0,i6=S.ph6??0;
+  var use=one('ph1',PH1),lay=one('ph2',PH2),bg=one('ph3',PH3),sty=one('ph4',PH4),sz=one('ph6',PH6);
+  var d1=D1[use],d2=D2[lay],d3=D3[bg],d4=D4[sty],d6=D6[sz];
+  var dec=many('ph5',PH5);
+  var decTxt=dec.length?dec.join(', '):'꾸미기는 최소로 (글자와 사진이 잘 보이게)';
+  if(dec.indexOf('꾸밈 없이 깔끔하게')>-1)decTxt='꾸밈 없이 깔끔하게 (스티커·테두리 없이 여백으로 정리)';
+  var cnt=X('ph2')?'1~4':(CNT[i2]||'1~4');
+  var t='너는 장애인 공동생활가정의 '+M('사업소식 카드뉴스·포스터 디자이너')+'야.\n'
+   +'우리 공동생활가정의 실제 활동 사진 속 사람과 현장을 그대로 살려서 아래 조건의 이미지 1장을 만들어 줘.\n'
+   +'[준비] 실제 활동 사진이 이미 첨부되어 있으면 바로 만들어 줘. 없다면 사용할 사진 '+M(cnt+'장')+'을 첨부해 달라고 한 번 요청해 줘. 공개·사용 허락을 받은 사진만 써 줘.\n'
+   +'[만들 것] '+M(use)+(d1?' — '+d1:'')+'\n'
+   +'[결과 비율] '+M(sz)+(d6?' — '+d6:'')+'\n'
+   +'[사진 배치] '+M(lay)+(d2?' — '+d2:'')+'\n'
+   +'[배경·분위기] '+M(bg)+(d3?' — '+d3:'')+'\n'
+   +'[화풍·디자인] '+M(sty)+(d4?' — '+d4:'')+'\n'
+   +'[꾸미기 요소] '+decTxt+'\n'
+   +'[넣을 글자]\n'
+   +'- 제목(가장 크게): '+F('ptitle','제목·프로그램명')+'\n'
+   +'- 해시태그(맨 위 알약): '+F('ptags','#해시태그')+'\n'
+   +'- 사진에 넣을 한 줄 문구: '+F('pline','한 줄 문구')+'\n'
+   +'- 일시·장소(작게): '+F('pdl','일시·장소')+'\n'
+   +'- 강조할 포인트: '+F('ppoint','강조 포인트')+'\n'
+   +'- 맨 아래 기관명: 장애인 공동생활가정\n'
+   +'\n[꼭 지킬 것]\n'
+   +'1) 첨부한 실제 사진 속 인물들의 얼굴·표정·체형·실제 활동 모습은 절대 임의로 변형하거나 훼손하지 말고 원본 그대로 배치할 것. (얼굴 보정·합성, 다른 사람 얼굴로 바꾸기, AI 인물 새로 만들기 금지)\n'
+   +'2) 한글 제목·해시태그·문구가 깨지거나 오타가 나지 않도록 또렷하고 읽기 쉬운 고딕/둥근체로 크게 배치할 것.\n'
+   +'3) 지정한 비율·사진 배치·배경·화풍·꾸미기 요소를 조화롭게 어우러지게 구성할 것.\n'
+   +'\n[구성 순서]\n'
+   +'1. 배경을 먼저 깔고, 2. 사진을 위 배치대로 놓고(얼굴이 가리지 않게), 3. 제목 → 해시태그 알약 → 한 줄 문구 → 일시·장소 → 기관명 순서로 글자를 얹고, 4. 꾸미기 요소는 글자·얼굴을 방해하지 않는 빈 곳에만 넣어 줘.\n'
+   +'[여백] 사진과 글자 사이를 넉넉히 띄우고, 요소를 너무 많이 넣어 복잡해지지 않게 해 줘.\n'
+   +'\n[확인]\n'
+   +'- 다 만들고 나서 이미지 속 한글을 한 글자씩 읽어 오타·깨짐이 없는지 알려 줘.\n'
+   +'- 얼굴이 가려지거나 사진이 잘렸으면 그 부분만 고쳐서 한 장 더 만들어 줘.\n'
+   +'- 내가 주지 않은 숫자·날짜·이름은 지어내지 말고 [확인 필요]로 남겨 줘.';
+  return outBox(use+' 프롬프트',t);
+ });
+};
+/* 2026.11.30: 이 화면에만 .pv 표시를 붙여 선택 칸(칩) 키우기·까만 글자·넓은 간격을 적용 */
+var _pvV=VIEWS.photo;VIEWS.photo=function(){return _pvV.apply(this,arguments).replace('<div class="view">','<div class="view pv">')};
+if(typeof VIEW!=='undefined'&&VIEW==='photo')render();
+})();
+</script></body></html>
