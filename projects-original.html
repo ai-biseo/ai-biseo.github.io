@@ -1544,7 +1544,10 @@ main,.wrap>section,#v-drawer,#v-vent,#v-heart{background:transparent!important}
 #gh-guide-dialog .gh-guide-compare tfoot td:last-child{background:#fff6ee;color:#663d24}
 .gh-proj-underline{text-decoration-color:#aa6535}
 #dw-body .reqck{background:#fff0e1;color:#754724}
-</style><link rel="stylesheet" id="group-home-shared-frame" href="group-home-layout.css?v=20261130-56"></head><body><nav class="extra-work-nav" aria-label="페이지 이동"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></nav><main class="wrap"><div id="v-drawer">
+</style><link rel="stylesheet" id="group-home-shared-frame" href="group-home-layout.css?v=20261130-56"><style id="gh-project-soft-underlines">
+html body #dw-body mark.hl {background:none!important;color:inherit!important;font-weight:inherit;padding:0;border-radius:0;text-decoration:none!important}
+html body #dw-body .gh-ins .gh-role-key {background:none;color:inherit;text-decoration-line:underline;text-decoration-color:#f5df86;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-skip-ink:auto}
+</style></head><body><nav class="extra-work-nav" aria-label="페이지 이동"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></nav><main class="wrap"><div id="v-drawer">
   <div class="gh-home-center"><button type="button" class="vback" data-home>← 업무도우미 처음으로</button></div><div class="vbar"><h2 id="dw-h">업무 프로젝트</h2><button type="button" class="tag gh-guide-btn" id="dw-tag" aria-haspopup="dialog" aria-controls="gh-guide-dialog">업무 프로젝트 사용 안내서</button><span class="sp"></span><button type="button" class="btn mini" id="dw-swap">홍보물 프로젝트로 ›</button></div>
   <div class="dw-tabs" id="dw-tabs" role="tablist"></div>
   <div class="dw-in" id="dw-in">
@@ -2623,5 +2626,21 @@ function ghAutoLink(url,text,custom){
  button.addEventListener('click',function(){openGuide(false,button);});
  modal.addEventListener('click',function(e){if(e.target===modal)modal.close();});
  modal.addEventListener('close',function(){cameFrom.focus();});
+})();
+</script><script>
+(function(){
+ function softRole(){
+  const heading=[...document.querySelectorAll('#dw-body .gh-ins mark.hl')].find(el=>!el.textContent.trimStart().startsWith('[사진 확인 먼저]'));
+  if(!heading||heading.querySelector('.gh-role-key'))return;
+  const raw=heading.textContent, match=raw.match(/([가-힣· ]{1,19}(?:전문가|기획자|에디터|디자이너|작가))(?:다[.]?)?$/);
+  if(!match)return;
+  const label=match[1].trim().split(/\s+/).slice(-2).join(' ');
+  const at=raw.lastIndexOf(label);
+  const key=document.createElement('span');key.className='gh-role-key';key.textContent=label;
+  heading.replaceChildren(document.createTextNode(raw.slice(0,at)),key,document.createTextNode(raw.slice(at+label.length)));
+ }
+ const draw=dwRender;
+ dwRender=function(){const result=draw.apply(this,arguments);softRole();return result};
+ softRole();
 })();
 </script></body></html>

@@ -2827,9 +2827,8 @@ function addLesson(){
   Array.from(r.querySelectorAll('.ovg .gh-overview-source')).forEach(w=>{
    const bt=w.querySelector('button[data-feature]'), data=RMAP[app.n+'|'+app.cards[+(bt?.dataset.feature)]?.n], td=w.querySelectorAll('td');
    if(data&&td.length===3){td[0].textContent=data[0].split(/(?<=요\.) /)[0];td[1].textContent=data[2].split('|')[0];td[2].textContent=data[1]}
-   w.querySelector('.gh-source-link')?.remove();
   });
-  const hint=r.querySelector('.gh-source-hint');if(hint)hint.textContent='기능 이름을 누르면 따라 하는 순서와 결과 예시를 볼 수 있어요.';
+  const hint=r.querySelector('.gh-source-hint');if(hint)hint.textContent='기능 이름을 누르면 순서와 결과를 볼 수 있어요. 각 카드 아래 빨간 링크는 공식 도움말이에요.';
   return;
  }
  const name=app.cards[S.fc||0].n;
@@ -2853,8 +2852,6 @@ function addLesson(){
  }
  shell.append(lead,use,how,example,result);
  if(extras.childElementCount){extras.prepend(make('h3',name==='이미지 편집 화면'?'참고 이미지':'화면으로 따라 보기'));shell.append(extras)}
- const src=window.__ghGetFeatureSource?.(app.n,name);
- if(src){const link=make('a',src.label+' ↗','gh-source-link gh-lesson-source');link.href=src.href;link.target='_blank';link.rel='noopener noreferrer';shell.append(link)}
  const preserve=current.filter(el=>!el.classList.contains('gh-focus-detail')&&el.childElementCount);
  if(preserve.length){const details=make('details',null,'gh-l-more');details.append(make('summary','기존 예시와 참고 자료 더 보기'),...preserve);shell.append(details)}
  current.filter(n=>n.parentNode===r).forEach(n=>n.remove());
