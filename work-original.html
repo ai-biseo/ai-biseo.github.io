@@ -748,7 +748,12 @@ html.gh-facility-promo-mode body #app .view:has(.gh-generator-primary) .qrow .ch
  border-color:#9cb6a6!important;border-style:solid!important;box-shadow:0 0 0 1px #dce9de!important;
 }
 </style>
-</head><body><div class="wrap"><header class="work-nav"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></header><main id="app"></main></div><div class="toast" id="toast"></div><script>/* 2026.11.29 기흥 v2 · 엔터 한 칸 입력 개편 (v2: 오른쪽 입력칸에 왼쪽 항목 줄과 맞춘 연한 가로줄)
+<style id="gh-facility-simple">
+.fac-advanced{margin-top:9px;border:1px solid #e2d8b5;border-radius:9px;background:#fffaf0;color:#51472f}
+.fac-advanced summary{padding:9px 11px;cursor:pointer;font-weight:700}
+.fac-advanced summary small{padding-left:4px;color:#5e5749;font-size:12px;font-weight:400}
+.fac-extra{padding:3px 8px 7px}
+</style></head><body><div class="wrap"><header class="work-nav"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></header><main id="app"></main></div><div class="toast" id="toast"></div><script>/* 2026.11.29 기흥 v2 · 엔터 한 칸 입력 개편 (v2: 오른쪽 입력칸에 왼쪽 항목 줄과 맞춘 연한 가로줄)
    - 왼쪽 항목 라벨 + 오른쪽 하나의 큰 textarea(엔터로 줄바꿈) + 가상 예시 넣기
    - 계획서·일지 공통 구조, 오른쪽 상단 서식 보기 / 결재란·서명란 / 항목 빼기·추가
    - dubaero.kr/giheung/v2/ 전용 (홈·/lectures/·/giheung/ v1은 건드리지 않음) */
@@ -1509,7 +1514,7 @@ const RSTKEYS={
  room:[]
 };
 function v2reset(){
- if(VIEW==='gen'&&GH_FACILITY){workPrompts.clear();S={b:0,p:0};save();render();toast('홍보물 선택과 입력을 지웠어요');return;}
+ if(VIEW==='gen'&&GH_FACILITY){workPrompts.clear();window.facAdvanceOpen=false;S={b:0,p:0};save();render();toast('홍보물 선택과 입력을 지웠어요');return;}
  if(VIEW==='month'){delete S.month28;save();render();toast('이달의 추천 선택과 입력을 지웠어요');return;}
  if(VIEW==='gen'||VIEW==='room'){workPrompts.delete(workPromptKey());delete S.reason;delete S.evidence;delete S.nextAct;}
  const ks=(RSTKEYS[VIEW]||[]).concat(/^(plan|promo|gen)$/.test(VIEW)?['workBiz','workBizOpen','pnameOpen','manualKind','observed','prepNote','support','staff','tel','more','actualEval','b','p','custom','name']:[]);
@@ -2244,12 +2249,26 @@ VIEWS.gen=()=>{_qn=0;S.gt=S.gt??(GH_FACILITY?3:0);if(GH_FACILITY&&!FACILITY_KIND
  S.facMood=S.facMood??0;
  const pick=()=>QR('만들 것',GH_FACILITY?v2chips('facGt',FACILITY_KINDS.map(j=>GEN[j].t),{set:'facilityChoose'}):v2chips('gt',GEN.map(x=>x.t)));
  if(GH_FACILITY)S.facGt=FACILITY_KINDS.indexOf(i);
- const facilityHelp=GH_FACILITY?'<details class="fac-help" '+(new URLSearchParams(location.search).has('guide')?'open':'')+'><summary>사용법</summary><p>왼쪽에서 홍보물과 조건을 고르면 오른쪽 프롬프트가 바뀝니다. 아는 내용만 표에 적으세요. ChatGPT는 열 때 바로 전송하고, 제미나이는 복사해 붙여넣습니다. Claude는 로그인 후 내용을 확인하세요. 실제 사진은 공개 동의가 있거나 개인정보를 가린 것만 첨부하세요.</p></details>':'';
- const left=facilityHelp+pick()+(G.desc?`<div class="gdesc">${G.desc}</div>`:'')+bizPick()
-  +`<div class="work-purpose">${QR('목적',v2chips('gp',G_PURP))}</div>`+QR('읽는 사람',v2chips('gr',G_READ))+QR('시기',v2chips('gs',G_SEA))
-  +G.opt.map((o,j)=>QR(o[0],v2chips('go'+i+'_'+j,o[1],{multi:(G.multi||[]).includes(j),label:o[0]}),(G.multi||[]).includes(j))).join('')
-  +(G.sty?QR('그림 느낌',v2chips('sy',G_STY)):'')+(G.size?QR('크기',v2chips('sz',G_SIZE)):'')+(GH_FACILITY?QR('어떤 분위기가 좋을까요?',v2chips('facMood',FACILITY_MOODS)):'')+QR('말투',v2chips('gn',G_TONE))
-  +v2table('gen',G.f.map(f=>[f[1],f[0]]),{title:'내가 아는 정보',sub:'모르면 비워 두세요'});
+ const facilityHelp=GH_FACILITY?'<details class="fac-help" '+(new URLSearchParams(location.search).has('guide')?'open':'')+'><summary>사용법</summary><p>왼쪽에서 홍보물과 몇 가지 조건만 고르면 오른쪽 프롬프트가 바뀝니다. 아는 내용만 표에 적고, 계절·크기 등을 바꾸고 싶을 때만 ‘세부 설정’을 여세요. ChatGPT는 열 때 바로 전송하고, 제미나이는 복사해 붙여넣습니다. Claude는 로그인 후 내용을 확인하세요. 실제 사진은 공개 동의가 있거나 개인정보를 가린 것만 첨부하세요.</p></details>':'';
+ const optAt=(o,j)=>QR(o[0],v2chips('go'+i+'_'+j,o[1],{multi:(G.multi||[]).includes(j),label:o[0]}),(G.multi||[]).includes(j));
+ const choice=(label,key,values)=>QR(label,v2chips(key,values));
+ const infoTable=()=>v2table('gen',G.f.map(f=>[f[1],f[0]]),{title:'내가 아는 정보',sub:'모르면 비워 두세요'});
+ const purpose=()=>'<div class="work-purpose">'+choice('목적','gp',G_PURP)+'</div>';
+ let left;
+ if(GH_FACILITY){
+  const primary=i===6?1:0; // Infographic prioritizes shape; card news prioritizes page count.
+  left=facilityHelp+pick()+purpose();
+  if(G.opt[primary])left+=optAt(G.opt[primary],primary);
+  left+=choice('어떤 분위기가 좋을까요?','facMood',FACILITY_MOODS);
+  left+=infoTable();
+  left+='<details class="fac-advanced" '+(window.facAdvanceOpen?'open':'')+'><summary onclick="window.facAdvanceOpen=!this.parentElement.open">세부 설정 <small>사업·프로그램, 계절, 디자인 등</small></summary><div class="fac-extra">'
+   +(G.desc?'<div class="gdesc">'+G.desc+'</div>':'')+bizPick()+choice('시기','gs',G_SEA)
+   +G.opt.map((o,j)=>j===primary?'':optAt(o,j)).join('')
+   +(G.sty?choice('그림 느낌','sy',G_STY):'')+(G.size?choice('크기','sz',G_SIZE):'')+choice('말투','gn',G_TONE)+'</div></details>';
+ }else{
+  left=pick()+(G.desc?'<div class="gdesc">'+G.desc+'</div>':'')+bizPick()+purpose()+choice('읽는 사람','gr',G_READ)+choice('시기','gs',G_SEA)
+   +G.opt.map(optAt).join('')+(G.sty?choice('그림 느낌','sy',G_STY):'')+(G.size?choice('크기','sz',G_SIZE):'')+choice('말투','gn',G_TONE)+infoTable();
+ }
  return view(GH_FACILITY?'우리 시설 홍보물 만들기':'맞춤형 프롬프트 생성기',left,()=>{
   const bn=BN(),p=P(),opts=G.opt.map((o,j)=>{const k='go'+i+'_'+j,mu=(G.multi||[]).includes(j);const v=mu?(S[k]||[]).map(x=>o[1][x]).filter(Boolean).join(', ')||'[AI가 제안]':o[1][S[k]??0];return '- '+o[0]+': '+M((GH_FACILITY?facilityCustom(k):'')||v)});
   const val=(k,x)=>(GH_FACILITY?facilityCustom(k):'')||x;
@@ -2259,7 +2278,7 @@ VIEWS.gen=()=>{_qn=0;S.gt=S.gt??(GH_FACILITY?3:0);if(GH_FACILITY&&!FACILITY_KIND
   const info=G.f.map(f=>f[1]+': '+F(f[0],f[1])).join(' / ');
   const t=`너는 ${M(G.role)}야.
 [목표] ${ORG} ${M(bn)} · ${M(p)}의 ${M(val('facGt',G.t))}을(를) 만든다.
-- 목적: ${M(val('gp',G_PURP[S.gp]))} / 읽는 사람: ${M(val('gr',G_READ[S.gr]))} / 시기: ${M(val('gs',G_SEA[S.gs]))}
+- 목적: ${M(val('gp',G_PURP[S.gp]))}${GH_FACILITY?'':' / 읽는 사람: '+M(G_READ[S.gr])} / 시기: ${M(val('gs',G_SEA[S.gs]))}
 [내가 고른 조건]
 ${opts.join('\n')}
 [내가 아는 정보] ${info}
