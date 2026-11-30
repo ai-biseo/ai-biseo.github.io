@@ -2402,8 +2402,14 @@ dwInstr=function(d){var h=_dwInstr1109b(d);if(!d.fullT&&!d.full)return h;return 
   });
  }
  var oldIns=dwInstr,oldFirst=dwFirst;
+ var photoGate='[사진 확인 먼저] 후기·홍보 이미지·이모티콘을 만들 때 사진 사용 여부가 정해지지 않았으면 첫 답변에서 “사진을 첨부할까요, 아니면 사진 없이 가상 그림이나 캐릭터로 만들까요?”라고 한 번 묻고 멈춰. 동물 캐릭터 후보를 골라도 사진 없이 진행해도 된다는 뜻은 아니야. 사진을 쓰기로 했지만 아직 없다면 “사진을 첨부해 주세요”라고 말하고 실제 파일이 올라올 때까지 기다려. 답을 받기 전에는 기획안이나 이미지를 만들지 마. 사진은 본인 또는 공개·사용 허락을 받은 것만 받고, 원본 배치와 캐릭터화 중 어떤 방식인지 확인해. 사진 없이 만들기로 한 경우에는 가상 그림을 실제 활동 기록처럼 표시하지 마. 이미 답한 내용은 다시 묻지 마.';
+
  function compactPrompt(d,kind,renderer,args){
   var h=renderer.apply(null,args);
+  if(['all','card','blog','flyer','toon'].includes(d.id)){
+   DWTXT[kind]=photoGate+'\n'+String(DWTXT[kind]||'');
+   h=h.replace(/^<div class="ins">/,function(head){return head+row(hl(esc(photoGate)),'');});
+  }
   DWTXT[kind]=String(DWTXT[kind]||'').replace(/^## 역할[ \t]*\n/gm,'').replace(/\n[ \t]*\n+/g,'\n').trim();
   return wrap(d,kind,h.replace(/(?:<br\s*\/?>(?:[ \t\r\n]*)){2,}/gi,'<br>'));
  }
