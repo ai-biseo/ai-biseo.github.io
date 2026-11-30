@@ -1497,17 +1497,14 @@ main,.wrap>section,#v-drawer,#v-vent,#v-heart{background:transparent!important}
 @media(max-width:900px){#dw-body.gh-grid{display:flex;flex-direction:column;gap:7px}#dw-body.gh-grid .gh-l,#dw-body.gh-grid .gh-r{display:contents}#dw-body.gh-grid #dw-in{order:0}#dw-body.gh-grid .gh-l>.dw-step:first-of-type{order:1}#dw-body.gh-grid .gh-ins{order:2}#dw-body.gh-grid .dw-step:has(table.src){order:3}#dw-body.gh-grid .gh-first{order:4}#dw-body.gh-grid :is(.gh-l,.gh-r)>*:not(#dw-in,.gh-ins,.gh-first,.dw-step:first-of-type,.dw-step:has(table.src)){order:5}#dw-body.gh-grid :is(.gh-l,.gh-r)>*{width:100%;min-width:0}#dw-body .gh-l table.src{min-height:0;max-height:125px}}
 </style>
 
-<style id="gh-project-guide-46">
+<style id="gh-project-guide-47">
 #dw-tag.gh-guide-btn{white-space:normal;text-align:left}
 #gh-guide-dialog{width:min(760px,calc(100vw - 24px))}
 .gh-guide-explainer h3{display:table;margin:0 0 8px;padding:5px 12px;border-radius:7px;background:#a92b38;color:#fff;font-size:17px;line-height:1.4}
-.gh-guide-explainer h4{margin:14px 0 6px;color:#243829;font-size:15px;line-height:1.4}
-.gh-guide-use{margin:0;padding-left:20px;color:#30453b;font-size:14px;line-height:1.55}
-.gh-guide-use li+li{margin-top:4px}
-.gh-guide-example46{margin:12px 0 15px;padding:10px 12px;background:#fff5e6;border:1px solid #f1d9bb;border-radius:9px;color:#513f2e;font-size:14px;line-height:1.55}
-.gh-guide-example46 h4{margin:0 0 5px}
-.gh-guide-example46 p{margin:4px 0}
-.gh-guide-example46 p strong{display:inline-block;margin-right:4px}
+.gh-guide-compare tfoot :is(td,th){border-top:1px solid #d4e4da;background:#f2f5f8}
+#gh-guide-dialog .gh-guide-compare tfoot td:last-child{background:#fff0e6;color:#69291f}
+.gh-guide-compare tfoot td strong{display:inline-block;margin-bottom:2px}
+@media(max-width:520px){.gh-guide-compare .gh-guide-rowcol{width:21%}}
 .gh-proj-underline{text-decoration:underline;text-decoration-color:#bb2e3b;text-decoration-thickness:2px;text-underline-offset:3px}
 </style></head><body><nav class="extra-work-nav" aria-label="페이지 이동"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></nav><main class="wrap"><div id="v-drawer">
   <div class="gh-home-center"><button type="button" class="vback" data-home>← 업무도우미 처음으로</button></div><div class="vbar"><h2 id="dw-h">업무 프로젝트</h2><button type="button" class="tag gh-guide-btn" id="dw-tag" aria-haspopup="dialog" aria-controls="gh-guide-dialog">업무 프로젝트 사용 안내서</button><span class="sp"></span><button type="button" class="btn mini" id="dw-swap">홍보물 프로젝트로 ›</button></div>
@@ -2552,20 +2549,14 @@ function ghAutoLink(url,text,custom){
     info:'올해 숫자·순서',flyer:'일시·장소·연락처',toon:'이번 이야기·장면'
   };
   var name=esc(d[0]),example=esc(d[1]),changed=esc(changes[DWT]);
-  var outputs={plan:'기관 양식에 맞춘 사업계획서 초안',result:'우리 기관 서식 순서에 맞춘 결과보고서 초안',perf:'지표와 근거를 담은 성과보고서 초안',all:'채널별 홍보 문구와 이미지 제작안',card:'장별 문구와 이미지 구성을 담은 카드뉴스 제작안',blog:'블로그·홈페이지 게시글 초안',info:'숫자와 순서를 한눈에 보여 주는 인포그래픽 제작안',flyer:'모집 정보를 담은 전단지·포스터 제작안',toon:'장면별 대사와 그림 구성을 담은 웹툰·이모티콘 제작안'};
-  var asks={plan:'올해 장보기 사업계획서 초안을 써 주세요.',result:'이번 도서관 활동의 결과보고서 초안을 써 주세요.',perf:'이번 지역시설 이용 프로그램의 성과보고서 초안을 써 주세요.',all:'이번 플리마켓 홍보물의 채널별 제작안을 써 주세요.',card:'이번 나들이 모집 카드뉴스 구성을 제안해 주세요.',blog:'이번 요리 활동 후기를 써 주세요.',info:'이번 장보기 순서 안내를 인포그래픽으로 기획해 주세요.',flyer:'이번 음악회 포스터 제작안을 써 주세요.',toon:'이번 공용물건 이용 이야기를 4컷으로 구성해 주세요.'};
   area.innerHTML=(photosOnly?'':'<section class="gh-guide-explainer" aria-labelledby="gh-project-meaning"><h3 id="gh-project-meaning">프로젝트란?</h3>'+
-    '<p class="gh-guide-meaning"><strong>같은 일을 할 때 다시 열어 쓰는 ‘업무서랍’이에요.</strong><br>사업계획서, 결과보고서, 홍보물처럼 매년·매달 반복하는 일이 있나요? 업무마다 서랍을 하나 만들고 <strong>소스(빈 서식·참고자료)</strong>와 <strong>지침(작성 순서·규칙)</strong>을 한 번 넣어 두세요. 다음에는 그 서랍을 열어 이번에 바뀐 자료만 추가하고 짧게 요청하면, AI가 저장된 자료와 지침을 참고해 그 업무에 맞는 초안을 만들어요.</p>'+
-    '<h4>일반 채팅과 프로젝트, 뭐가 달라요?</h4><table class="gh-guide-compare" aria-label="일반 채팅과 프로젝트의 차이"><colgroup><col class="gh-guide-rowcol"><col><col></colgroup>'+
+    '<table class="gh-guide-compare" aria-label="일반 채팅과 프로젝트의 장단점"><colgroup><col class="gh-guide-rowcol"><col><col></colgroup>'+
     '<thead><tr><th scope="col">비교</th><th scope="col">'+sign('chat')+' 일반 채팅</th><th scope="col">'+sign('folder')+' 프로젝트</th></tr></thead>'+
-    '<tbody><tr><th scope="row">언제?</th><td>“안내 문자 한 줄만 다듬어 줘”처럼 그때그때 묻는 일</td><td><strong>매번 같은 양식이나 기준으로 하는 일</strong></td></tr>'+
-    '<tr><th scope="row">어떻게?</th><td>별도로 새 채팅을 열면 필요한 서식과 요청을 다시 알려줘요.</td><td>같은 프로젝트에서 새 채팅을 열면 저장해 둔 서식과 지침을 다시 써요.</td></tr>'+
-    '<tr><th scope="row">예시</th><td>“'+example+'” 자료를 올리고, 필요한 서식과 작성 순서도 함께 알려줘요.</td><td>“'+example+'”의 '+changed+'처럼 <strong>이번에 달라진 자료</strong>를 넣고 요청해요.</td></tr></tbody></table>'+
-    '<h4>업무마다 이렇게 써요</h4><ul class="gh-guide-use"><li><strong>사업계획서</strong> 빈 계획서와 작성 기준은 한 번, 올해 일정·대상·예산은 새로 넣어요.</li><li><strong>결과보고서</strong> 빈 보고서와 항목 순서는 한 번, 이번 활동일지와 실제 참여·집행 내역은 새로 넣어요.</li><li><strong>홍보물</strong> 로고와 디자인·문구 기준은 한 번, 새 행사 정보와 사용 승인된 사진은 매번 바꿔 올려요. 카드뉴스·홍보 이미지용 프롬프트도 같은 기준으로 만들 수 있어요.</li></ul>'+
-    '<div class="gh-guide-example46"><h4>'+name+' 프로젝트, 이렇게 시작해요</h4><p><strong>처음 한 번</strong> <span class="gh-proj-underline">프로젝트 만들기</span> → 소스에 서식·참고자료 추가 → 프로젝트 설정에 지침 붙여넣기</p>'+
-    '<p><strong>다음에 쓸 때</strong> '+changed+' 추가 → 같은 프로젝트에서 새 채팅 → “'+esc(asks[DWT])+'”</p>'+
-    '<p><strong>받는 결과</strong> '+esc(outputs[DWT])+'. 요청해야 작성되고, 제출·게시 전에는 숫자와 서식을 확인해요.</p></div>'+
-    '</section>')+walk(d,name)+
+    '<tbody><tr><th scope="row">언제 쓰나요?</th><td>“안내 문자 한 줄 다듬어 줘”처럼 한 번이면 끝나는 일</td><td>사업계획서·결과보고서·홍보물처럼 매달, 매년 반복하는 일</td></tr>'+
+    '<tr><th scope="row">장점</th><td>별도 설정 없이 바로 물어볼 수 있어요.</td><td><strong>서식·참고자료·작성 규칙을 한곳에 모아 두고</strong> 새 채팅에서도 다시 써요. 업무별로 하나씩 만드는 ‘업무서랍’이에요.</td></tr>'+
+    '<tr><th scope="row">단점</th><td>업무용 새 채팅을 열면 같은 서식과 작성 기준을 다시 알려줘야 할 수 있어요.</td><td>처음에 자료와 지침을 넣어야 하고, 서식이나 기준이 바뀌면 업데이트해야 해요.</td></tr>'+
+    '<tr><th scope="row">실제 예시</th><td>“'+example+'” 자료에 이번 요청과 작성 기준을 함께 알려줘요.</td><td><strong>'+name+' 전용 서랍</strong>에 공통 자료와 지침을 넣어 두고, '+changed+'만 추가해 이번 초안을 요청해요.</td></tr>'+
+    '</tbody><tfoot><tr><th scope="row">어떤 걸 쓸까요?</th><td><strong>한 번이면 일반 채팅</strong><br>지금 필요한 답만 바로 받아요.</td><td><strong>반복 업무라면 프로젝트</strong><br>한 번 세팅하면 매번 같은 설명을 쓰지 않고, 바뀐 자료만 넣어 초안을 요청할 수 있어요.</td></tr></tfoot></table></section>')+walk(d,name)+
     '<p class="gh-guide-note"><a href="https://help.openai.com/ko-kr/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener">ChatGPT 공식 도움말 (한국어) ↗</a></p>';
   modal.showModal();area.scrollTop=0;modal.scrollTop=0;document.getElementById('gh-guide-close').focus();
  }
