@@ -9,7 +9,7 @@ const multiline=s=>String(s??'').replace(/\r\n?/g,'\n');
 const businesses=['일상생활 지원','지역사회 적응훈련','여가·문화 활동','의사소통·자기결정 지원','건강·안전 지원','가족·지역사회 연계','후원·자원봉사'];
 const examples=['일주일 식단 함께 정하기','동네 장보기 연습','동네 공원 산책','내가 원하는 역할 고르기','안전한 이동 길 살펴보기','가족과 함께하는 활동 소식','후원 물품 감사 소식'];
 const tabs=[
- ['사업계획서','project-plan'],['결과보고서','project-result'],['성과보고서','project-impact'],['홍보물','project-promo'],['프로그램 계획서','entry-progplan'],['프로그램 일지','entry-program'],['블로그·인스타·홈페이지 홍보글','channel'],['맞춤형 프롬프트 생성기','generator']
+ ['사업계획서','project-plan'],['결과보고서','project-result'],['성과보고서','project-impact'],['홍보물','project-promo'],['프로그램 계획·일지','entry-progplan'],['블로그·인스타·홈페이지 홍보글','channel'],['맞춤형 프롬프트 생성기','generator']
 ];
 const tools=[['🔥','빡침 번역기','vent'],['💚','마음쉼터','rest'],['📸','나만의 사진관','photo'],['✨','제미나이 비서','gemini'],['🎵','AI 작곡실','music'],['🎨','프롬프트 디자인실','design'],['🪄','맞춤형 프롬프트 생성기','generator']];
 const apps=[['gpt','ChatGPT','이미지·편집·메모→서식'],['gem','제미나이','검색·인포그래픽·영상'],['cla','Claude','문서·슬라이드·한글 서식'],['canva','Canva','AI 발표 자료·매직 레이어','app-3'],['desktop','데스크톱 앱','웹과 차이·설치·활용','app-5']];
@@ -18,7 +18,7 @@ const modes=[
 ];
 function make(tag,html='',cls=''){const e=document.createElement(tag);if(cls)e.className=cls;e.innerHTML=html;return e;}
 const icon=k=>k==='settings'?'<svg class="gh-home-app-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#164454" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10.4 3h3.2l.65 2.45 2.08 1.2 2.43-.65 1.6 2.77-1.78 1.78v2.4l1.78 1.78-1.6 2.77-2.43-.65-2.08 1.2-.65 2.45h-3.2l-.65-2.45-2.08-1.2-2.43.65-1.6-2.77 1.78-1.78v-2.4L3.64 8.77 5.24 6l2.43.65 2.08-1.2z"/></svg>':k==='desktop'?'<svg class="gh-home-app-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#164454" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="4" width="18.8" height="12.4" rx="2"/><path d="M12 16.5v3.3m-4 0h8M6 13h12"/></svg>':k==='canva'?'<img class="gh-canva-logo" alt="" width="22" height="22" src="./canva-icon.svg">':logos[k]?'<img class="gh-logo" alt="" src="'+logos[k]+'">':'';
-const refRoute={'generator':'work-original.html?v=20261130-41#gen','design':'work-original.html?v=20261130-30#room','entry-progplan':'work-original.html?v=20261130-30#plan','entry-program':'work-original.html?v=20261130-30#journal','channel':'work-original.html?v=20261130-42#promo','project-plan':'projects-original.html?v=20261130-40#dw-plan','project-result':'projects-original.html?v=20261130-40#dw-result','project-impact':'projects-original.html?v=20261130-40#dw-perf','project-promo':'projects-original.html?v=20261130-40#dw-all','guide':'ai-apps-original.html?v=20261130-28#guide','app-0':'ai-apps-original.html?v=20261130-28#gpt','app-1':'ai-apps-original.html?v=20261130-28#gem','app-2':'ai-apps-original.html?v=20261130-28#cla','app-3':'ai-apps-original.html?v=20261130-28#canva','app-5':'ai-apps-original.html?v=20261130-28#desktop','vent':'mind-tools-original.html?v=20261130-28#vent','rest':'mind-tools-original.html?v=20261130-28#heart','photo':'mind-tools-original.html?v=20261130-28#studio','gemini':'mind-tools-original.html?v=20261130-28#gbiz','music':'mind-tools-original.html?v=20261130-28#song'};
+const refRoute={'generator':'work-original.html?v=20261130-41#gen','design':'work-original.html?v=20261130-30#room','entry-progplan':'work-original.html?v=20261130-44#plan','entry-program':'work-original.html?v=20261130-44#journal','channel':'work-original.html?v=20261130-42#promo','project-plan':'projects-original.html?v=20261130-40#dw-plan','project-result':'projects-original.html?v=20261130-40#dw-result','project-impact':'projects-original.html?v=20261130-40#dw-perf','project-promo':'projects-original.html?v=20261130-40#dw-all','guide':'ai-apps-original.html?v=20261130-28#guide','app-0':'ai-apps-original.html?v=20261130-28#gpt','app-1':'ai-apps-original.html?v=20261130-28#gem','app-2':'ai-apps-original.html?v=20261130-28#cla','app-3':'ai-apps-original.html?v=20261130-28#canva','app-5':'ai-apps-original.html?v=20261130-28#desktop','vent':'mind-tools-original.html?v=20261130-28#vent','rest':'mind-tools-original.html?v=20261130-28#heart','photo':'mind-tools-original.html?v=20261130-28#studio','gemini':'mind-tools-original.html?v=20261130-28#gbiz','music':'mind-tools-original.html?v=20261130-28#song'};
 const link=(key,label,cl='')=>'<a class="gh-btn '+cl+'" href="'+(refRoute[key]||'#gh-'+key)+'">'+label+'</a>';
 const btn=(act,text,cls='')=>'<button class="gh-btn '+cls+'" type="button" data-gh="'+act+'">'+text+'</button>';
 const tabTone=k=>({ 'entry-progplan':'program','entry-program':'program',channel:'social',generator:'generator' }[k]||'project');
@@ -39,7 +39,7 @@ function home(){
 function categoryLinks(){
  const routes=[
   ['promo',[['channel','블로그·인스타·홈페이지 홍보글'],['project-promo','통합 홍보물 프로젝트']]],
-  ['life',[['entry-progplan','프로그램 계획서'],['entry-program','프로그램 일지']]]
+  ['life',[['entry-progplan','프로그램 계획·일지']]]
  ];
  for(const [cat,links] of routes){
   const page=$('#app > .cat-'+cat);

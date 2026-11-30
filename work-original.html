@@ -1111,8 +1111,8 @@ html.gh-facility-promo-mode body #app .view:has(.gh-generator-primary) .qrow .ch
     pl = pl ? 1 : 0;
     var b = B();
     var h = '<div class="mfx-left">' +
-      '<div class="ptabs"><button class="pt' + (pl ? '' : ' on') + '" onclick="S.pl=0;S.xt=0;save();render()">프로그램 계획서</button>' +
-      '<button class="pt' + (pl ? ' on' : '') + '" onclick="S.pl=1;S.xt=0;save();render()">프로그램 일지</button></div>';
+      '<div class="ptabs" aria-label="만들 서식 선택"><button type="button" aria-pressed="'+(!pl)+'" class="pt' + (pl ? '' : ' on') + '" onclick="S.pl=0;S.xt=0;save();render()">프로그램 계획서</button>' +
+      '<button type="button" aria-pressed="'+(!!pl)+'" class="pt' + (pl ? ' on' : '') + '" onclick="S.pl=1;S.xt=0;save();render()">프로그램 일지</button></div>';
 
     /* 1. 어떤 사업인가요? — 박스 전체 연한 노란색 */
     h += '<div class="mfx-q1">' +
@@ -1226,18 +1226,11 @@ html.gh-facility-promo-mode body #app .view:has(.gh-generator-primary) .qrow .ch
     rows = rowsMod(key, rows);
     DOCB = docB(ttl, rows);
     DOCN = ttl + '_' + p;
-    var pr = '너는 ' + ORG + ' 사회복지사야. 첨부한 우리 공동생활가정 ' + ttl + ' 서식의 칸 이름·순서·표 모양은 그대로 두고, 아래 초안 내용으로 칸을 채워 줘.\n' +
-      '[필수] 진행 내용은 서술형 문장 유지 · 자료에 없는 숫자는 [확인 필요] · 이용자는 가명(이용자A)\n' +
-      '[금지] 서식에 없는 항목 추가 · 실명·연락처\n' +
-      '같은 서식의 한글(.hwpx) 파일로 줘. 파일이 안 되면 "칸 이름 | 내용" 표로 줘.\n\n' +
-      rows.map(function (r) { return '[' + r[0] + '] ' + r[1]; }).join('\n');
-    CUR = function () { return pr; };
+    CUR = null;
 
     var tool = document.getElementById('work-extra');
     if(tool&&!tool.matches(':focus-within'))tool.innerHTML='<details '+(tool.querySelector('details')?.open?'open':'')+'><summary>서식 항목 빼기·추가</summary>'+itemPanel(key,labs)+'</details>';
-    var bar = '<div class="bar"><span class="t">' + ttl + ' 서식</span>' +
-      '<button class="btn" onclick="copyTxt(CUR())">AI용 복사</button>' +
-      Object.entries(workPromptApps).map(function(k){return '<button type="button" class="btn" data-ai-brand="'+k[0]+'" onclick="workCopyLaunch(plain(CUR()),\''+k[0]+'\',true)">'+aimark(k[0],k[1][0])+' 열기</button>'}).join('') + dlBtns() + '</div>';
+    var bar = '<div class="bar"><span class="t">' + ttl + ' 서식</span>' + dlBtns() + '</div>';
     return bar + '<div class="out docv" style="white-space:normal"><div class="dpaper">' + blocksHTML(DOCB) + '</div></div>';
   }
 
