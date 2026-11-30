@@ -1547,6 +1547,16 @@ main,.wrap>section,#v-drawer,#v-vent,#v-heart{background:transparent!important}
 </style><link rel="stylesheet" id="group-home-shared-frame" href="group-home-layout.css?v=20261130-56"><style id="gh-project-soft-underlines">
 html body #dw-body mark.hl {background:none!important;color:inherit!important;font-weight:inherit;padding:0;border-radius:0;text-decoration:none!important}
 html body #dw-body .gh-ins .gh-role-key {background:none;color:inherit;text-decoration-line:underline;text-decoration-color:#f5df86;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-skip-ink:auto}
+</style><style id="gh-guide-clear-colors">
+#gh-guide-dialog #gh-guide-content .gh-guide-two thead th:first-child{background:#e3edf7;color:#274766}
+#gh-guide-dialog #gh-guide-content .gh-guide-two thead th:nth-child(2){background:#ffc891;color:#5f310c;border:0;border-bottom:1px solid #e7c09c;border-left:1px solid #e7c09c}
+#gh-guide-dialog #gh-guide-content .gh-guide-two :is(tbody,tfoot) td:first-child{background:#fff;color:#243d32}
+#gh-guide-dialog #gh-guide-content .gh-guide-two :is(tbody,tfoot) td:nth-child(2){background:#fff6ec;color:#49331f;border-left:1px solid #eedfcc}
+#gh-guide-dialog .gh-guide-tools{display:flex;align-items:center;justify-content:space-between;gap:7px 12px;flex-wrap:wrap;margin-bottom:8px}
+#gh-guide-dialog #gh-guide-content .gh-guide-tools h3{margin:0}
+#gh-guide-dialog .gh-guide-official{display:inline-flex;align-items:center;justify-content:center;min-height:32px;margin-left:auto;padding:4px 10px;border:1px solid #edbdc2;border-radius:7px;background:#fff0f2;color:#a12035;font-size:13px;font-weight:750;text-decoration:underline;text-underline-offset:2px}
+#gh-guide-dialog .gh-guide-official:hover{background:#ffe2e7}
+#gh-guide-dialog .gh-guide-official:focus-visible{outline:2px solid #a12035;outline-offset:2px}
 </style></head><body><nav class="extra-work-nav" aria-label="페이지 이동"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></nav><main class="wrap"><div id="v-drawer">
   <div class="gh-home-center"><button type="button" class="vback" data-home>← 업무도우미 처음으로</button></div><div class="vbar"><h2 id="dw-h">업무 프로젝트</h2><button type="button" class="tag gh-guide-btn" id="dw-tag" aria-haspopup="dialog" aria-controls="gh-guide-dialog">업무 프로젝트 사용 안내서</button><span class="sp"></span><button type="button" class="btn mini" id="dw-swap">홍보물 프로젝트로 ›</button></div>
   <div class="dw-tabs" id="dw-tabs" role="tablist"></div>
@@ -2620,7 +2630,8 @@ function ghAutoLink(url,text,custom){
   var meaning=DWT==='plan'?'<section class="gh-project-drawer-explained" aria-labelledby="gh-plan-meaning"><h3 id="gh-plan-meaning">프로젝트란?</h3><p><strong class="gh-proj-underline">한 가지 일을 할 때 계속 꺼내 쓰는 업무서랍</strong>이에요. <b>사업계획서 프로젝트는 사업계획서만 만드는 작업 공간</b>이에요.</p>'+
    '<div class="gh-project-drawer"><div class="gh-project-drawer-label">'+sign('folder')+' 사업계획서 업무서랍</div><ul><li><b>우리 시설 서식</b> 빈 사업계획서 양식</li><li><b>소스(참고자료)</b> 작년 사업계획서, 올해 사업 안내</li><li><b>지침(작성 규칙)</b> “우리 시설 서식 순서대로 써 주세요.”</li></ul></div>'+
    '<p class="gh-project-drawer-result">'+sign('file')+' 같은 서랍에서 작성해 달라고 하면, AI가 서식과 자료를 보고 <strong class="gh-proj-underline">우리 시설 서식에 맞춘 사업계획서 초안</strong>을 써 줘요. 다음 해에는 새 일정과 예산처럼 바뀐 내용만 추가하면 돼요.</p></section>':'';
-  area.innerHTML=(photosOnly?'':meaning+'<section class="gh-guide-explainer" aria-labelledby="gh-project-meaning"><h3 id="gh-project-meaning">일반 채팅과 프로젝트의 차이</h3>'+
+  var official='<a class="gh-guide-official" href="https://help.openai.com/ko-kr/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener noreferrer">ChatGPT 공식 도움말(한국어) ↗</a>';
+  area.innerHTML=(photosOnly?'<div class="gh-guide-tools">'+official+'</div>':meaning+'<section class="gh-guide-explainer" aria-labelledby="gh-project-meaning"><div class="gh-guide-tools"><h3 id="gh-project-meaning">일반 채팅과 프로젝트의 차이</h3>'+official+'</div>'+
     '<table class="gh-guide-compare gh-guide-two" aria-label="일반 채팅과 프로젝트의 차이">'+
     '<caption>같은 일 해 보기: '+example+' · '+name+'</caption>'+
     '<thead><tr><th scope="col">'+sign('chat')+' 일반 채팅</th><th scope="col">'+sign('folder')+' 프로젝트</th></tr></thead>'+
@@ -2628,8 +2639,7 @@ function ghAutoLink(url,text,custom){
     '<td><strong>'+name+' 서랍을 만들어요.</strong><br>‘'+base+'’ 자료와 “'+rule+'”라는 규칙을 <strong class="gh-proj-underline">한 번 넣어 둬요.</strong></td></tr>'+
     '<tr><td><strong>다음에 또 만들 때</strong><br>새 채팅에는 지난번 양식과 규칙이 들어 있지 않아요. 다시 올리고 설명해요.</td>'+
     '<td><strong>다음에 또 만들 때</strong><br>같은 서랍을 열어 <strong class="gh-proj-underline">'+news+'만 추가</strong>해요.<br>“'+request+'”라고 요청하면, AI가 서랍에 둔 자료와 규칙을 보고 초안을 써 줘요.</td></tr></tbody>'+
-    '<tfoot><tr><td>한 번 질문하고 답을 받을 땐 <strong>일반 채팅</strong>으로 충분해요.</td><td>같은 방식으로 매달·매년 만드는 일은 <strong class="gh-proj-underline">프로젝트에 넣고 다시 쓰면</strong> 편해요.</td></tr></tfoot></table></section>')+walk(d,name)+
-    '<p class="gh-guide-note"><a href="https://help.openai.com/ko-kr/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener">ChatGPT 공식 도움말 (한국어) ↗</a></p>';
+    '<tfoot><tr><td>한 번 질문하고 답을 받을 땐 <strong>일반 채팅</strong>으로 충분해요.</td><td>같은 방식으로 매달·매년 만드는 일은 <strong class="gh-proj-underline">프로젝트에 넣고 다시 쓰면</strong> 편해요.</td></tr></tfoot></table></section>')+walk(d,name);
   modal.showModal();area.scrollTop=0;modal.scrollTop=0;document.getElementById('gh-guide-close').focus();
  }
  button.addEventListener('click',function(){openGuide(false,button);});
