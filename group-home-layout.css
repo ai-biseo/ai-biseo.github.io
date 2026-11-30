@@ -1,0 +1,29 @@
+/* One site frame for the legacy dashboard and the independent tool pages. */
+html:root { zoom:1!important; scrollbar-gutter:stable both-edges; }
+body { margin-inline:0; }
+:root { --gh-page-gutter:24px; --gh-page-width:1440px; }
+@media(max-width:700px){:root{--gh-page-gutter:16px;}}
+body > .wrap,
+body > header.top > .wrap {
+  box-sizing:border-box!important;
+  inline-size:100%!important;
+  min-inline-size:0!important;
+  max-inline-size:var(--gh-page-width)!important;
+  margin-inline:auto!important;
+  padding-inline:var(--gh-page-gutter)!important;
+  padding-left:var(--gh-page-gutter)!important;
+  padding-right:var(--gh-page-gutter)!important;
+}
+body > main.wrap > [id^="v-"] { zoom:1!important; }
+body > .wrap > #app { min-inline-size:0; max-inline-size:none; margin-inline:0; }
+body > main.wrap > [id^="v-"]:not([hidden]) { box-sizing:border-box; min-width:0; }
+
+body :is(
+  .gh-tabs a,.gh-tools a,.gh-apps a,.gh-category-links a,.gh-shortcut a,.gh-b3d,.gnb nav button,.qgrid .qm,.qgrid .qm b,
+  .tabs button,.ptabs button,.rtabs button,.atabs .at,.atabs .at b,.gh-tabs a b,.gh-tools a b,.gh-apps a b,
+  .mfx-rtabs button,.gset-apps button,.gset-options button,.aig-app button,.chip,.choose button,.rgrid button b,
+  #dw-tabs button,.dw-tabs button,.htabs button,.htabs button b,.vbar button,.vbar button b,
+  .ghp-tabs button,.gh-vent-cats button,.gb-tabs button,.st-steps button,.nav-tabs a,.nav-tabs button,
+  .fpage .fnav button,.fpage .fnav button b,.fpage [role="tab"],.tpage [role="tab"],[role="tablist"] > button,[role="tablist"] > button b
+) {font-weight:450!important;}
+body :is(.gh-tabs>b,.qb b,.gl,.gbox-h h2,.pane .hd h2,[role="heading"]) {font-weight:700!important;}

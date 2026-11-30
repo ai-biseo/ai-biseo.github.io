@@ -1340,12 +1340,18 @@ footer{background:#2E3B37!important}
 :is(#v-heart,#v-vent) :is(#h2-tool,#v2-tool,.tool){border:0!important;box-shadow:none!important;padding:0!important}
 
 
+
 /* ===== 2026.11.30 🌟 나 잘했어요! 칭찬하기 — 칭찬 춤 캐릭터 ===== */
-#h2-tool .praise{margin:14px 0 4px;border:1px solid #F2DCC6;border-radius:16px;background:linear-gradient(180deg,#FFF9F1,#FFFDFA);overflow:hidden}
-.pr-hd{display:flex;align-items:center;gap:9px;padding:10px 15px;background:linear-gradient(135deg,#F7A96F,#E07A2E);color:#fff}
+#h2-tool .praise{margin:14px 0 4px;border:1px solid #F2DCC6;border-radius:16px;background:linear-gradient(180deg,#FFFBF4,#FFFDFA);overflow:hidden}
+.pr-hd{display:flex;align-items:center;gap:9px;padding:10px 15px;background:linear-gradient(135deg,#FFE7CB,#FEDDBB);color:#7A4A12;border-bottom:1px solid #F7D9B6}
 .pr-hd .em{font-size:19px;line-height:1}
 .pr-hd b{font-size:16.5px;font-weight:900;letter-spacing:-.6px}
-.pr-hd small{font-size:12px;font-weight:600;opacity:.95;margin-left:2px}
+.pr-hd small{font-size:12px;font-weight:600;color:#9A6B3F;margin-left:2px}
+/* 선택 전: 캐릭터·칭찬 대신 점선 안내 상자 */
+.pr-empty{display:none;margin:12px;border:1.5px dashed #D5E5DA;border-radius:12px;background:#fff;color:#6B7A74;font-size:15.5px;line-height:1.7;text-align:center;min-height:250px;align-items:center;justify-content:center;padding:16px 14px;letter-spacing:-.2px}
+.pr-card[data-empty="1"] .pr-empty{display:flex}
+.pr-card[data-empty="1"] .pr-stage,.pr-card[data-empty="1"] .pr-msg,.pr-card[data-empty="1"] .pr-acts{display:none!important}
+.pr-card[data-empty="1"]{justify-content:stretch}
 .pr-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:13px;padding:12px 15px 15px;align-items:start}
 @media (max-width:900px){.pr-body{grid-template-columns:1fr}}
 .pr-l{font-size:12.5px;font-weight:800;color:#8A4A12;margin:0 0 7px;letter-spacing:-.3px}
@@ -1449,7 +1455,17 @@ footer{background:#2E3B37!important}
 .pr-chips button{font-size:12.5px;padding:5px 10px}
 .pr-stage{height:180px}.pr-fig{width:158px;height:168px}
 .pr-body{padding:10px 12px 12px}.pr-msg{padding:8px 12px 4px}.pr-msg b{font-size:15px}.pr-msg p{font-size:13px}
+.pr-empty{min-height:180px;margin:10px;font-size:14.5px}
 }
+/* ===== 상단 3탭 ===== */
+#h2-tool .htabs button .ht-em{font-style:normal;margin-right:2px}
+#h2-tool.tab-a #pr-wrap{display:none!important}
+#h2-tool.tab-c>:not(.htabs):not(#pr-wrap){display:none!important}
+#h2-tool.tab-c #pr-wrap{margin-top:2px}
+@media (max-width:640px){#h2-tool .htabs{gap:5px!important}
+#h2-tool .htabs button{font-size:13px!important;padding:7px 5px!important;line-height:1.25;border-radius:10px!important;word-break:keep-all;white-space:normal}
+}
+@media (min-width:641px) and (max-width:1024px){#h2-tool .htabs button{font-size:14.5px!important;padding:9px 6px!important;line-height:1.3}}
 
 #v-vent .vbar .hreset{margin-left:auto;flex:none;border:1px solid #CBD9D2;background:#fff;color:#3D5A50;border-radius:999px;padding:5px 13px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
 #v-vent .vbar .hreset:hover{background:#EEF5F1;border-color:#2F6B56;color:#17503E}</style><style>.extra-work-nav{display:flex;gap:10px;justify-content:center;padding:8px 12px}.extra-work-nav a,.extra-work-nav button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 18px;border:1px solid #176450;border-radius:12px;background:#fff;color:#164a3c;font:800 15px inherit;text-decoration:none;cursor:pointer}.extra-work-nav a{font-weight:800}</style><style id="group-home-vent-questions">
@@ -1462,9 +1478,96 @@ footer{background:#2E3B37!important}
 #v2-cats button:nth-child(2n){background:#fbefe6;border-color:#ecd6c6;color:#503428}
 #v2-cats button.on{background:#fcdfc6;border-color:#bd692e;color:#45220e}
 #v2-cats button:focus-visible{outline:2px solid #276f5d;outline-offset:2px}
-#v2-sit .vsg[hidden],#h2-tool.tab-b #pr-wrap{display:none!important}
-#pr-wrap .pr-stage{position:absolute;inset:0;height:auto;min-height:0;pointer-events:none;background:none}
-#pr-wrap .pr-msg,#pr-wrap .pr-acts{position:relative}
+#v2-sit .vsg[hidden]{display:none!important}
+</style><link rel="stylesheet" id="group-home-shared-frame" href="group-home-layout.css?v=20261130-16"><style>#h2-tool .htabs button[data-ht="c"].on{background:#FEF6DC!important;border-color:#E9D69E!important;color:#87680F!important}</style><style id="pink-tabs-bubble">
+/* ===== 2026.11.30 마음 쉼터: 가운데 모인 연핑크 3탭 + 그림 아이콘 ===== */
+#h2-tool .htabs{display:flex;flex-wrap:nowrap;justify-content:center;align-items:stretch;gap:14px;width:min(900px,100%);max-width:900px;margin:2px auto 18px!important;padding:0!important;border:0!important;border-bottom:0!important;box-sizing:border-box}
+#h2-tool .htabs button{flex:1 1 0;min-width:0;max-width:286px;display:flex;align-items:center;justify-content:center;gap:10px;background:#FFF5F7!important;border:1.5px solid #F5D0DC!important;border-radius:16px!important;color:#9C5A72!important;font-weight:800!important;font-size:15.5px!important;line-height:1.25;padding:11px 12px!important;letter-spacing:-.6px;cursor:pointer;box-shadow:0 2px 8px -5px rgba(190,24,93,.35)!important;transition:background .18s,border-color .18s,color .18s,transform .12s}
+#h2-tool .htabs button:hover{background:#FFEBF1!important;border-color:#F7B9CD!important;color:#9D174D!important;transform:translateY(-1px)}
+#h2-tool .htabs button.on,
+#h2-tool .htabs button[data-ht="a"].on,
+#h2-tool .htabs button[data-ht="b"].on,
+#h2-tool .htabs button[data-ht="c"].on{background:#FCE7F3!important;border-color:#EC4899!important;color:#9D174D!important;box-shadow:0 8px 18px -9px rgba(236,72,153,.75)!important}
+#h2-tool .htabs button[data-ht="a"]:not(.on),#h2-tool .htabs button[data-ht="b"]:not(.on),#h2-tool .htabs button[data-ht="c"]:not(.on){background:#FFF5F7!important;border-color:#F5D0DC!important;color:#9C5A72!important}
+#h2-tool .htabs button::after{display:none!important}
+#h2-tool .htabs .htab-ic{width:34px;height:34px;flex:none;display:block;overflow:visible}
+#h2-tool .htabs .htab-t{display:block;word-break:keep-all}
+@media (min-width:641px) and (max-width:1024px){#h2-tool .htabs{gap:10px;max-width:100%}
+#h2-tool .htabs button{font-size:14px!important;padding:10px 8px!important}
+#h2-tool .htabs .htab-ic{width:28px;height:28px}}
+@media (max-width:640px){#h2-tool .htabs{gap:7px;max-width:none;margin:2px 0 14px!important}
+#h2-tool .htabs button{flex-direction:column;gap:5px;font-size:12.5px!important;padding:8px 5px!important;border-radius:13px!important;letter-spacing:-.5px}
+#h2-tool .htabs .htab-ic{width:27px;height:27px}}
+
+/* ===== 칭찬 항목: 흐름별 묶음 ===== */
+.pr-groups{display:grid;gap:10px;margin-bottom:8px}
+.pr-grp{display:grid;gap:5px}
+.pr-gt{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#B37A5C;letter-spacing:-.2px}
+.pr-gt::before{content:'';width:5px;height:5px;border-radius:50%;background:#F9A8C4;flex:none}
+.pr-groups .pr-chips{gap:5px}
+.pr-groups .pr-chips button{font-size:12.5px;padding:5px 10px;letter-spacing:-.5px}
+.pr-groups>.pr-mine{justify-self:start;border:1px dashed #F0B9CC;background:#fff;color:#B04E74;border-radius:999px;padding:6px 13px;font:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.4px;cursor:pointer}
+.pr-groups>.pr-mine:hover{background:#FFF3F7;border-color:#F7B9CD}
+.pr-groups>.pr-mine.on{background:#FCE7F3;border-color:#EC4899;border-style:solid;color:#9D174D}
+
+/* ===== 칭찬 스테이지: 캐릭터 + 말풍선 ===== */
+.pr-stage{height:316px}
+.pr-fig{width:228px;height:239px;bottom:2px}
+.pr-bubble{position:absolute;top:10px;left:50%;transform:translateX(-50%);max-width:min(360px,calc(100% - 26px));box-sizing:border-box;background:#fff;border:2px solid #F472B6;border-radius:16px;padding:9px 19px;font-size:15.5px;font-weight:800;color:#9D174D;letter-spacing:-.5px;line-height:1.32;text-align:center;z-index:4;box-shadow:0 10px 20px -14px rgba(190,24,93,.8);word-break:keep-all}
+.pr-bubble::after{content:'';position:absolute;bottom:-8px;left:50%;margin-left:-7px;width:12px;height:12px;background:#fff;border-right:2px solid #F472B6;border-bottom:2px solid #F472B6;border-bottom-right-radius:2px;transform:rotate(45deg)}
+.pr-bubble.empty{display:none}
+.pr-bubble.pop{animation:prBub .46s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes prBub{0%{opacity:0;transform:translateX(-50%) scale(.55) rotate(-7deg)}55%{opacity:1;transform:translateX(-50%) scale(1.09) rotate(2.5deg)}78%{transform:translateX(-50%) scale(.98) rotate(-1deg)}100%{opacity:1;transform:translateX(-50%) scale(1) rotate(0)}}
+.pf-spin{transform-origin:100px 118px}
+
+/* 새 동작: 만세 · 손 흔들기 · 빙글 · 팔 벌려 훌쩍 */
+@keyframes pfCheerL{0%,100%{transform:rotate(98deg)}50%{transform:rotate(120deg)}}
+@keyframes pfCheerR{0%,100%{transform:rotate(-98deg)}50%{transform:rotate(-120deg)}}
+@keyframes pfWideL{0%,100%{transform:rotate(48deg)}50%{transform:rotate(64deg)}}
+@keyframes pfWideR{0%,100%{transform:rotate(-48deg)}50%{transform:rotate(-64deg)}}
+@keyframes pfWaveR{0%,100%{transform:rotate(-102deg)}50%{transform:rotate(-132deg)}}
+@keyframes pfSpin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+@keyframes pfJumpBig{0%,100%{transform:translateY(0) scaleY(1)}12%{transform:translateY(9px) scaleY(.89)}42%{transform:translateY(-32px) scaleY(1.07)}66%{transform:translateY(-4px) scaleY(.97)}82%{transform:translateY(-15px) scaleY(1.02)}}
+.pr-card[data-m="dance"] .pf-head{animation:pfTilt 1.84s ease-in-out infinite}
+.pr-card[data-m="cheer"] .pf-bodywrap{animation:pfHop .5s ease-in-out infinite}
+.pr-card[data-m="cheer"] .pf-armL{animation:pfCheerL .5s ease-in-out infinite}
+.pr-card[data-m="cheer"] .pf-armR{animation:pfCheerR .5s ease-in-out infinite}
+.pr-card[data-m="cheer"] .pf-legL{animation:pfTap .5s ease-in-out infinite alternate}
+.pr-card[data-m="cheer"] .pf-legR{animation:pfTap2 .5s ease-in-out infinite alternate}
+.pr-card[data-m="cheer"] .pf-sparkles{opacity:1}
+.pr-card[data-m="cheer"] .pf-s1{animation:pfSpark .9s ease-in-out infinite}
+.pr-card[data-m="cheer"] .pf-s2{animation:pfSpark .9s .3s ease-in-out infinite}
+.pr-card[data-m="cheer"] .pf-s3{animation:pfSpark .9s .15s ease-in-out infinite}
+.pr-card[data-m="jump"] .pf-bodywrap{animation:pfJumpBig 1s ease-in-out infinite}
+.pr-card[data-m="jump"] .pf-armL{animation:pfWideL 1s ease-in-out infinite}
+.pr-card[data-m="jump"] .pf-armR{animation:pfWideR 1s ease-in-out infinite}
+.pr-card[data-m="jump"] .pf-sparkles{opacity:1}
+.pr-card[data-m="jump"] .pf-s1{animation:pfSpark .9s ease-in-out infinite}
+.pr-card[data-m="jump"] .pf-s2{animation:pfSpark .9s .3s ease-in-out infinite}
+.pr-card[data-m="wave"] .pf-bodywrap{animation:pfSway 1.7s ease-in-out infinite}
+.pr-card[data-m="wave"] .pf-armR{animation:pfWaveR .62s ease-in-out infinite}
+.pr-card[data-m="wave"] .pf-armL{transform:rotate(24deg)}
+.pr-card[data-m="wave"] .pf-sparkles{opacity:1}
+.pr-card[data-m="wave"] .pf-s2{animation:pfSpark 1.2s ease-in-out infinite}
+.pr-card[data-m="spin"] .pf-spin{animation:pfSpin 2.6s linear infinite}
+.pr-card[data-m="spin"] .pf-bodywrap{animation:pfBob 1.3s ease-in-out infinite}
+.pr-card[data-m="spin"] .pf-armL{transform:rotate(46deg)}
+.pr-card[data-m="spin"] .pf-armR{transform:rotate(-46deg)}
+.pr-card[data-m="spin"] .pf-sparkles{opacity:1}
+.pr-card[data-m="spin"] .pf-s1{animation:pfSpark .8s ease-in-out infinite}
+.pr-card[data-m="spin"] .pf-s2{animation:pfSpark .8s .2s ease-in-out infinite}
+.pr-card[data-m="spin"] .pf-s3{animation:pfSpark .8s .4s ease-in-out infinite}
+.pr-card[data-m="heart"] .pf-s2{animation:pfSpark 1.4s .3s ease-in-out infinite}
+.pr-card[data-m="heart"] .pf-s3{animation:pfSpark 1.4s .6s ease-in-out infinite}
+.pr-card[data-empty="1"] .pr-empty{min-height:421px}
+@media (max-width:640px){.pr-groups{gap:9px}
+.pr-groups .pr-chips{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.pr-groups .pr-chips button{font-size:12px;padding:7px 9px;text-align:left;line-height:1.32;word-break:keep-all}
+.pr-stage{height:280px}.pr-fig{width:172px;height:180px}
+.pr-bubble{font-size:13px;padding:7px 12px;border-width:1.5px}
+.pr-bubble::after{width:10px;height:10px;margin-left:-6px;border-width:1.5px}
+.pr-card[data-empty="1"] .pr-empty{min-height:452px}}
+@media (prefers-reduced-motion:reduce){.pr-bubble{animation:none!important}}
 </style></head><body><nav class="extra-work-nav" aria-label="페이지 이동"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></nav><header class="top"><div class="wrap"><span class="ghb"><i>AI</i> 공동생활가정 AI 업무도우미</span></div></header><main class="wrap"><div id="v-vent" hidden>
   <div class="vbar"><button type="button" class="vback" data-home>← 업무도우미</button><h2><img src="https://dubaero.kr/img/giheung/fire.svg" alt="" style="width:30px;height:auto;vertical-align:-6px;margin-right:6px">빡침 번역기</h2><span class="tag">같이 빡치고, 숨 고르고, 순화까지</span></div>
   <div class="old-tool" style="display:none" aria-hidden="true">
@@ -1526,14 +1629,14 @@ footer{background:#2E3B37!important}
     </div>
   </div>
 </div><div id="v-heart" hidden>
-  <div class="vbar"><button type="button" class="vback" data-home>← 업무도우미</button><h2><svg viewbox="0 0 24 24" width="24" height="24" style="vertical-align:-5px;margin-right:6px"><defs><lineargradient id="hg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8FA3"></stop><stop offset="1" stop-color="#E5395B"></stop></lineargradient></defs><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="url(#hg2)"></path></svg>마음 쉼터</h2><span class="tag">내 마음 지킴이 · 나를 응원하는 엽서</span></div>
+  <div class="vbar"><button type="button" class="vback" data-home>← 업무도우미</button><h2><svg viewBox="0 0 24 24" width="24" height="24" style="vertical-align:-5px;margin-right:6px"><defs><linearGradient id="hg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8FA3"/><stop offset="1" stop-color="#E5395B"/></linearGradient></defs><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="url(#hg2)"/></svg>마음 쉼터</h2><span class="tag">내 마음 지킴이 · 나를 응원하는 엽서</span></div>
   <div class="old-tool" style="display:none" aria-hidden="true">
   <div class="tool heart">
     <p class="sub">오늘 힘들었던 일을 말이나 글로 털어놓아 보세요. 나만을 위한 마음챙김 5줄로 위로해 드려요. 누구에게 보내는 글이 아니라 나를 위한 시간이에요.</p>
     <label class="l">지금 마음에 가까운 것은?</label>
     <div class="moods" id="h-mood"></div>
     <label class="l" for="h-in">오늘 있었던 일</label>
-    <div class="mic-row"><button type="button" class="mic" data-for="h-in"><svg class="i" viewbox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg><span>눌러서 말하기</span></button><span class="mic-st" id="st-h-in"></span></div>
+    <div class="mic-row"><button type="button" class="mic" data-for="h-in"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>눌러서 말하기</span></button><span class="mic-st" id="st-h-in"></span></div>
     <textarea class="f" id="h-in" placeholder="예) 오늘 위기가정 방문하고 와서 마음이 무거워요. 보고서는 밀려 있고, 잘하고 있는 건지 모르겠어요."></textarea>
     <label class="l" for="h-want">어떤 위로가 필요해요?</label>
     <select class="f" id="h-want"><option>그냥 들어 주고 공감해 주기</option><option>지금 할 수 있는 작은 회복 방법</option><option>내일 업무를 가볍게 정리하기</option><option>오늘의 나에게 짧은 편지</option></select>
@@ -1543,11 +1646,15 @@ footer{background:#2E3B37!important}
   </div>
   </div>
   <div class="tool heart tab-a" id="h2-tool">
-    <div class="htabs" role="tablist"><button type="button" class="on" data-ht="a" role="tab">내 마음 지킴이</button><button type="button" data-ht="b" role="tab">나를 응원하는 엽서</button></div>
+    <div class="htabs" role="tablist">
+      <button type="button" class="on" data-ht="a" role="tab" aria-selected="true"><svg class="htab-ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31.6c-5.9-3.8-10.4-7.1-10.4-11.6 0-3.5 2.7-5.9 5.9-5.9 1.8 0 3.4.9 4.5 2.4 1.1-1.5 2.7-2.4 4.5-2.4 3.2 0 5.9 2.4 5.9 5.9 0 4.5-4.5 7.8-10.4 11.6z" fill="#F472B6" stroke="#C2416B" stroke-width="2" stroke-linejoin="round"/><g transform="rotate(-18 8 33)"><rect x="0.6" y="26.6" width="14.4" height="10" rx="5" fill="#FFC9A9" stroke="#B96B45" stroke-width="1.5"/><circle cx="3.4" cy="26.6" r="2.1" fill="#FFC9A9" stroke="#B96B45" stroke-width="1.5"/><circle cx="7.3" cy="25.8" r="2.2" fill="#FFC9A9" stroke="#B96B45" stroke-width="1.5"/><circle cx="11.2" cy="26.6" r="2.1" fill="#FFC9A9" stroke="#B96B45" stroke-width="1.5"/></g><g transform="rotate(18 32 33)"><rect x="25" y="26.6" width="14.4" height="10" rx="5" fill="#FFC9A9" stroke="#B96B45" stroke-width="1.5"/><circle cx="28.8" cy="26.6" r="2.1" fill="#FFC9A9" stroke="#B96B45" stroke-width="1.5"/><circle cx="32.7" cy="25.8" r="2.2" fill="#FFC9A9" stroke="#B96B45" stroke-width="1.5"/><circle cx="36.6" cy="26.6" r="2.1" fill="#FFC9A9" stroke="#B96B45" stroke-width="1.5"/></g></svg><span class="htab-t">내 마음 지킴이</span></button>
+      <button type="button" data-ht="b" role="tab" aria-selected="false"><svg class="htab-ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="3.5" y="9" width="33" height="23" rx="3.4" fill="#FFF7FA" stroke="#C2416B" stroke-width="2"/><rect x="26.4" y="12" width="7.6" height="7.6" rx="1" fill="#FBD5E4" stroke="#D65C82" stroke-width="1.5" stroke-dasharray="1.7 1.4"/><path d="M30.2 14.1l.75 1.7 1.85.2-1.4 1.3.42 1.85-1.62-.95-1.62.95.42-1.85-1.4-1.3 1.85-.2z" fill="#C2416B"/><path d="M8 15h11M8 19h9.5M8 23h7.5" stroke="#E58AA8" stroke-width="1.7" stroke-linecap="round"/><path d="M12.9 30.8c-2-1.4-3.5-2.4-3.5-4.1 0-1.2 1-2 2.1-2 .65 0 1.1.3 1.4.75.3-.45.75-.75 1.4-.75 1.1 0 2.1.8 2.1 2 0 1.7-1.5 2.7-3.5 4.1z" fill="#F472B6"/></svg><span class="htab-t">나를 응원하는 엽서</span></button>
+      <button type="button" data-ht="c" role="tab" aria-selected="false"><svg class="htab-ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="13.6" fill="#FFE1EB" stroke="#E0235A" stroke-width="2.6"/><circle cx="20" cy="21" r="9.6" fill="none" stroke="#E0235A" stroke-width="1.8"/><path d="M20 13.2l2.3 4.9 5.3.7-3.9 3.7 1 5.2-4.7-2.6-4.7 2.6 1-5.2-3.9-3.7 5.3-.7z" fill="#F0356B"/><circle cx="4.6" cy="30.2" r="1.7" fill="#F0356B"/><circle cx="35.6" cy="10.6" r="1.5" fill="#F0356B"/></svg><span class="htab-t">나 참 잘했어요!</span></button>
+    </div>
     <h3 class="hk">내 마음 지킴이</h3>
     <p class="hk-s">나답게, 지금도 충분히</p>
     <p class="sub">오늘 있었던 일을 말이나 글로 털어놓으면, 바로 아래에 지금 내 마음에 맞는 위로가 떠요. 누구에게 보내는 글이 아니라 나를 위한 시간이에요.</p>
-    <div class="mic-row"><button type="button" class="mic" data-for="h2-in"><svg class="i" viewbox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg><span>눌러서 말하기</span></button><span class="mic-st" id="st-h2-in"></span></div>
+    <div class="mic-row"><button type="button" class="mic" data-for="h2-in"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>눌러서 말하기</span></button><span class="mic-st" id="st-h2-in"></span></div>
     <textarea class="f" id="h2-in" placeholder="오늘 있었던 일을 편하게 말하거나 적어 보세요."></textarea>
     <p class="hk-m">말하기 어려우면 마음을 골라도 돼요 (3개까지)</p>
     <div class="moods" id="h2-mood"></div>
@@ -1567,7 +1674,8 @@ footer{background:#2E3B37!important}
     </div>
     <div class="help"><b>AI는 잠깐 숨 돌리는 곳이에요.</b> 힘든 마음이 오래가거나 위험한 상황이 있다면 가까운 지인이나 옆 사람에게 꼭 말해 주세요. 정신건강 위기상담 <a href="tel:15770199">1577-0199</a></div>
   </div>
-</div><div id="v-studio" hidden><div class="vbar"><button type="button" class="vback" data-home>← 업무도우미</button><h2>나만의 사진관</h2><span class="tag">증명사진 · 지금의 나 · 10년 후 나의 모습</span></div><div id="fam-studio-host"></div></div><div id="v-gbiz" hidden><div class="vbar"><button type="button" class="vback" data-home>← 업무도우미</button><h2>제미나이 비서</h2><span class="tag">말하고 · 비추고 · 화면 보여 주며 묻기</span></div><div id="fam-gbiz-host"></div></div><div id="v-song" hidden>
+</div>
+<div id="v-studio" hidden><div class="vbar"><button type="button" class="vback" data-home>← 업무도우미</button><h2>나만의 사진관</h2><span class="tag">증명사진 · 지금의 나 · 10년 후 나의 모습</span></div><div id="fam-studio-host"></div></div><div id="v-gbiz" hidden><div class="vbar"><button type="button" class="vback" data-home>← 업무도우미</button><h2>제미나이 비서</h2><span class="tag">말하고 · 비추고 · 화면 보여 주며 묻기</span></div><div id="fam-gbiz-host"></div></div><div id="v-song" hidden>
   <div class="vbar"><button type="button" class="vback" data-home>← 업무도우미</button><h2>나만의 노래 만들기</h2><span class="tag">작사가 AI와 우리 센터 노래 · 앨범 표지</span></div>
   <div class="tool song">
     <p class="sub">질문을 톡톡 누르면 작사가 AI 프롬프트가 한 번에 완성돼요. 답변을 복사해 제미나이 <b>음악 만들기</b>에 붙여 넣으면 노래와 표지가 함께 나와요.</p>
@@ -2484,7 +2592,7 @@ $('#bx-go').onclick=function(){stop();var my=run,b=BR[cur],i=0,k=0,e=$('#bx-e'),
   nx();};
 set(0);
 })();
-</script><script>(function(){var t=document.getElementById('h2-tool');if(!t)return;t.querySelector('.htabs').addEventListener('click',function(e){var b=e.target.closest('[data-ht]');if(!b)return;t.classList.toggle('tab-a',b.dataset.ht==='a');t.classList.toggle('tab-b',b.dataset.ht==='b');t.querySelectorAll('.htabs button').forEach(function(x){x.classList.toggle('on',x===b)});window.scrollTo(0,0)});})();</script><script>
+</script><script>(function(){var t=document.getElementById('h2-tool');if(!t)return;t.querySelector('.htabs').addEventListener('click',function(e){var b=e.target.closest('[data-ht]');if(!b)return;t.classList.toggle('tab-a',b.dataset.ht==='a');t.classList.toggle('tab-b',b.dataset.ht==='b');t.classList.toggle('tab-c',b.dataset.ht==='c');t.querySelectorAll('.htabs button').forEach(function(x){x.classList.toggle('on',x===b)});window.scrollTo(0,0)});})();</script><script>
 (function(){
  function $q(s,r){return (r||document).querySelector(s)}
  /* 노래: 왼쪽 위저드 + 짧은 따라 하기 / 오른쪽 프롬프트 */
@@ -2909,48 +3017,124 @@ document.head.insertAdjacentHTML('beforeend','<style id="zz-css">'
   var T=document.getElementById('h2-tool');
   if(!T||document.getElementById('pr-wrap'))return;
 
+  var FIG='<svg viewBox="0 0 200 210" aria-hidden="true">'+
+   '<defs><radialGradient id="pfH" cx="38%" cy="30%" r="72%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".62" stop-color="#FFF8EE"/><stop offset="1" stop-color="#F0DAC0"/></radialGradient></defs>'+
+   '<ellipse class="pf-shadow" cx="100" cy="201" rx="40" ry="5.5" fill="#000" opacity=".09"/>'+
+   '<g class="pf-spin"><g class="pf-bodywrap">'+
+    '<g class="pf-legL"><path d="M86 142 L82 190" stroke="#4C5A54" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse cx="77" cy="192" rx="9.5" ry="5" fill="#4C5A54"/></g>'+
+    '<g class="pf-legR"><path d="M114 142 L118 190" stroke="#4C5A54" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse cx="123" cy="192" rx="9.5" ry="5" fill="#4C5A54"/></g>'+
+    '<g class="pf-armL"><path d="M78 104 L54 132" stroke="#4C5A54" stroke-width="7.4" stroke-linecap="round" fill="none"/><circle cx="54" cy="132" r="8.6" fill="#FFEFDC" stroke="#4C5A54" stroke-width="3"/></g>'+
+    '<g class="pf-armR"><path d="M122 104 L146 132" stroke="#4C5A54" stroke-width="7.4" stroke-linecap="round" fill="none"/><circle cx="146" cy="132" r="8.6" fill="#FFEFDC" stroke="#4C5A54" stroke-width="3"/></g>'+
+    '<path class="pf-torso" d="M100 92 C118 92 127 108 127 127 C127 145 115 153 100 153 C85 153 73 145 73 127 C73 108 82 92 100 92Z" fill="#FFEFDC" stroke="#4C5A54" stroke-width="3"/>'+
+    '<path d="M100 118 c-6 0 -9 4 -9 8 c0 5 6 8 9 8 c3 0 9 -3 9 -8 c0 -4 -3 -8 -9 -8z" fill="#FFE9D2" opacity=".85"/>'+
+    '<g class="pf-head">'+
+     '<path d="M100 30 q-2 -9 5 -12 q-1 8 -5 12z" fill="#7BC67E" stroke="#3E8E4A" stroke-width="1.4"/>'+
+     '<path d="M100 33 q5 -8 12 -7 q-4 7 -12 7z" fill="#9BD89A" stroke="#3E8E4A" stroke-width="1.4"/>'+
+     '<circle cx="100" cy="67" r="40" fill="url(#pfH)" stroke="#3E4E48" stroke-width="3.4"/>'+
+     '<ellipse cx="84" cy="48" rx="10" ry="5.4" fill="#fff" opacity=".95"/>'+
+     '<circle cx="85.5" cy="67" r="6.2" fill="#3A2A20"/><circle cx="114.5" cy="67" r="6.2" fill="#3A2A20"/>'+
+     '<circle cx="87.6" cy="64.4" r="2.1" fill="#fff"/><circle cx="116.6" cy="64.4" r="2.1" fill="#fff"/>'+
+     '<ellipse cx="72" cy="82" rx="7.4" ry="4.4" fill="#FF9EAE" opacity=".78"/><ellipse cx="128" cy="82" rx="7.4" ry="4.4" fill="#FF9EAE" opacity=".78"/>'+
+     '<path class="pf-mouth" d="M90 84 q10 13 20 0z" fill="#E8697D" stroke="#C24A5A" stroke-width="1.6" stroke-linejoin="round"/>'+
+    '</g>'+
+   '</g>'+
+   '</g>'+
+   '<g class="pf-sparkles" fill="#F7C873" stroke="#DFA331" stroke-width="1.2">'+
+    '<path class="pf-s1" d="M36 42 l3.4 7.6 7.6 1 -5.6 5.4 1.4 7.6 -6.8 -3.6 -6.8 3.6 1.4 -7.6 -5.6 -5.4 7.6 -1z"/>'+
+    '<path class="pf-s2" d="M166 58 l2.8 6.4 6.4 1 -4.6 4.4 1 6.4 -5.6 -3 -5.6 3 1 -6.4 -4.6 -4.4 6.4 -1z"/>'+
+    '<path class="pf-s3" d="M54 122 l2.2 5 5 .9 -3.6 3.5 .8 5 -4.4 -2.4 -4.4 2.4 .8 -5 -3.6 -3.5 5 -.9z"/>'+
+   '</g>'+
+   '<g class="pf-rays" stroke="#F2A93B" stroke-width="3.4" stroke-linecap="round" opacity="0"><path d="M100 4 v9"/><path d="M44 20 l6 8"/><path d="M156 20 l-6 8"/></g>'+
+  '</svg>';
+
+  var GROUPS=[
+   {id:'a',t:'내가 잘 참았던 이야기'},
+   {id:'b',t:'동료와 잘 지낸 · 풀어낸 이야기'},
+   {id:'c',t:'내가 해낸 이야기'},
+   {id:'d',t:'잘 끌어낸 · 해결한 이야기'},
+   {id:'e',t:'나를 챙긴 이야기'}
+  ];
   var ITEMS=[
-   {t:'민원을 차분히 넘겼어요',m:'thumb',
+   {g:'a',t:'화나는 순간을 한 번 참았어요',m:'thumb',b:'그래, 너 진짜 잘했어!!',
+    h:'그 한 번의 참음, 정말 어른다워요',
+    L:['화가 올라오는 그 순간에 한 발 물러선 나, 정말 대단해요.','바로 쏟아내지 않은 덕분에 오늘 하루가 무너지지 않았어요.','참는 건 약한 게 아니라, 관계를 지키는 힘이에요.']},
+   {g:'a',t:'민원을 끝까지 차분히 넘겼어요',m:'clap',b:'역시! 그러니까 너인 거야~!',
     h:'차분함이 진짜 실력이에요!',
     L:['날 선 말에도 목소리를 낮추고 끝까지 해낸 나, 정말 대단해요.','그 자리에서 감정 대신 일을 택한 건 어른의 힘이에요.','오늘 그 자리, 내가 지켜 냈어요. 최고!']},
-   {t:'미루던 서류를 끝냈어요',m:'dance',
-    h:'미뤄 둔 일을 해낸 나!',
-    L:['며칠 동안 마음에 걸렸던 그 일, 오늘 드디어 끝냈어요!','무겁게 앉아 있던 일 하나가 사라진 기분, 시원하죠?','오늘의 나는 미루기를 이긴 사람이에요. 춤춰도 돼요!']},
-   {t:'동료를 먼저 도와줬어요',m:'heart',
+   {g:'a',t:'속상한 말을 듣고도 꾹 참았어요',m:'heart',b:'와, 그걸 참아내다니 대단해!',
+    h:'꾹 참아낸 마음, 내가 다 알아요',
+    L:['듣고 나서 마음이 아팠을 텐데, 끝까지 말을 골라 낸 나를 안아 줘요.','그 말은 나에 대한 정의가 아니에요. 오늘 그걸 잘 견뎠어요.','속상함은 여기 두고, 저녁엔 내 편만 생각해요.']},
+   {g:'a',t:'감정적으로 안 쏟고 넘겼어요',m:'sway',b:'속상했을 텐데… 정말 잘했어!',
+    h:'감정을 다스린 나, 정말 멋져요',
+    L:['울컥하는 마음을 잠깐 내려놓고 상황을 본 나, 대단해요.','그 한 번의 숨 고르기가 오늘의 나를 지켜 줬어요.','마음은 그대로 두고, 말만 다듬은 거예요. 훌륭해요.']},
+   {g:'b',t:'동료를 먼저 도와줬어요',m:'heart',b:'누가 너 같은 동료를 바라겠어!',
     h:'먼저 손 내민 나, 참 따뜻해요',
     L:['바쁜 와중에도 옆 사람을 먼저 살핀 마음, 정말 예뻐요.','도움은 결국 나에게도 돌아와요. 오늘 그 씨앗을 심었어요.','누군가의 하루가 내 손끝에서 조금 가벼워졌어요.']},
-   {t:'이용자와 눈 맞추며 웃었어요',m:'clap',
+   {g:'b',t:'동료와 오해를 잘 풀었어요',m:'cheer',b:'그게 용기라는 거야! 짱!',
+    h:'오해를 풀어낸 그 용기, 최고예요',
+    L:['어색함을 피하지 않고 먼저 말을 꺼낸 나, 정말 용감했어요.','오해는 풀면 사라져요. 오늘 그걸 몸으로 해냈어요.','관계는 이렇게 한 번씩 손보면 더 단단해져요.']},
+   {g:'b',t:'힘든 동료 이야기를 들어줬어요',m:'sway',b:'네가 있어서 다행이야~',
+    h:'들어 주는 것만으로도 큰 힘이에요',
+    L:['해결해 주지 못해도, 끝까지 들어 준 나는 좋은 동료예요.','그 시간 누군가는 혼자가 아니었어요. 그게 제일 큰 일이에요.','오늘 내 귀가 누군가의 쉼터가 됐어요.']},
+   {g:'b',t:'먼저 웃으며 인사했어요',m:'wave',b:'오늘도 미소 장인! 😄',
+    h:'먼저 웃은 나, 하루를 밝혔어요',
+    L:['분위기는 먼저 웃는 사람이 만들어요. 오늘 내가 그랬어요.','작은 인사 하나가 하루의 온도를 바꿔요.','그 미소, 분명 누군가에게 하루의 시작이 되었어요.']},
+   {g:'c',t:'미루던 서류를 끝냈어요',m:'dance',b:'오늘의 MVP는 바로 너!!',
+    h:'미뤄 둔 일을 해낸 나!',
+    L:['며칠 동안 마음에 걸렸던 그 일, 오늘 드디어 끝냈어요!','무겁게 앉아 있던 일 하나가 사라진 기분, 시원하죠?','오늘의 나는 미루기를 이긴 사람이에요. 춤춰도 돼요!']},
+   {g:'c',t:'어려운 보고서를 완성했어요',m:'jump',b:'이건 진짜 100점짜리야 👏',
+    h:'어려운 걸 끝까지 해냈어요!',
+    L:['쓰다 만 보고서를 몇 번이나 다시 연 나, 정말 끈질겼어요.','완성은 재능이 아니라 끝까지 앉아 있는 힘이에요.','오늘 그 힘, 내가 증명했어요. 훌쩍 뛰어도 돼요!']},
+   {g:'c',t:'밀린 업무를 다 처리했어요',m:'clap',b:'내가 다 뿌듯하다 뿌듯해!',
+    h:'밀린 일을 다 털어냈어요, 짝짝짝!',
+    L:['쌓여 있던 일을 하나씩 지워 낸 오늘, 정말 장했어요.','책상 위가 가벼워진 만큼 마음도 가벼워졌죠?','이 정도로 해낸 나에게 오늘은 박수를!']},
+   {g:'c',t:'회의에서 내 의견을 말했어요',m:'cheer',b:'네 말, 제일 멋졌어!!',
+    h:'내 의견을 꺼낸 그 한마디, 멋졌어요',
+    L:['말할까 망설였을 텐데, 결국 꺼내 놓은 나를 칭찬해요.','의견은 내가 말해야 존재해요. 오늘 그걸 해냈어요.','틀려도 괜찮아요. 말한 사람이 더 많이 자라니까요.']},
+   {g:'d',t:'이용자분의 마음을 열었어요',m:'heart',b:'마음 연 그 순간, 최고였어!',
+    h:'마음을 연 그 순간, 참 좋은 일이에요',
+    L:['마음의 문은 말이 아니라 태도로 열려요. 오늘 내가 그 열쇠였어요.','조급해하지 않고 기다려 준 그 시간이 통했어요.','이 일의 보람은 이런 순간에 있죠. 오늘 그걸 만났어요.']},
+   {g:'d',t:'어려운 상황을 잘 풀어냈어요',m:'thumb',b:'해결사 등장! 짜잔~!',
+    h:'막힌 상황을 뚫어낸 나, 대단해요',
+    L:['정답이 없는 상황에서 길을 찾아낸 건 정말 큰 일이에요.','오늘 머리와 마음을 같이 쓴 나, 정말 잘했어요.','문제를 피하지 않은 사람만이 이 자리에 올 수 있어요.']},
+   {g:'d',t:'이용자와 눈 맞추며 웃었어요',m:'clap',b:'그 웃음, 반칙이야~ 😍',
     h:'그 웃음, 오래 기억될 거예요',
     L:['눈을 맞추고 웃어 주는 것, 그게 가장 좋은 돌봄이에요.','잠깐의 웃음 하나가 하루의 온도를 바꿔요.','오늘 그 미소는 분명히 누군가의 하루를 밝혔어요. 짝짝짝!']},
-   {t:'오늘 제시간에 퇴근했어요',m:'jump',
+   {g:'d',t:'분위기를 좋게 이끌었어요',m:'spin',b:'분위기 메이커 등장! 빙글빙글~',
+    h:'분위기를 바꾼 나, 빙글빙글 신나요!',
+    L:['어색한 공기를 부드럽게 돌려 놓은 건 큰 능력이에요.','같은 자리도 누가 있느냐로 달라져요. 오늘 그 사람이 나였어요.','오늘 회의실의 온도, 내가 올렸어요. 빙글 돌아도 돼요!']},
+   {g:'e',t:'오늘 제시간에 퇴근했어요',m:'jump',b:'칼퇴 성공! 오늘은 네 날이야!',
     h:'제시간 퇴근, 그것도 실력이에요!',
     L:['일을 끝내고 나를 위해 문을 닫은 나, 정말 잘했어요!','퇴근을 지키는 건 게으름이 아니라 오래 일하기 위한 준비예요.','오늘 저녁은 온전히 내 것이에요. 신나게 쉬어요!']},
-   {t:'나를 위해 잠깐 쉬었어요',m:'sway',
+   {g:'e',t:'나를 위해 잠깐 쉬었어요',m:'sway',b:'쉬는 것도 잘하는 너, 멋져!',
     h:'쉬는 것도 잘하는 일이에요',
     L:['숨 한 번 크게 쉬고 나를 챙긴 그 시간, 아주 잘했어요.','멈추는 순간에도 나는 나를 돌보고 있었어요.','쉬어야 다시 잘 걸을 수 있어요. 오늘 그걸 해냈네요.']}
   ];
+  var MOTIONS=['dance','cheer','clap','thumb','jump','sway','heart','spin','wave'];
+  var BUBBLES=['그래, 너 진짜 잘했어!!','역시! 그러니까 너인 거야~!','와, 그걸 참아내다니 대단해!','오늘의 MVP는 바로 너!!','이건 진짜 100점짜리야 👏','내가 다 뿌듯하다 뿌듯해!','이 정도면 전설이다~!','박수! 짝짝짝!','너는 이미 잘하고 있어!','오늘 너, 반짝반짝 빛났어 ✨'];
   var EXTRA=['오늘의 나, 정말 수고했어요. 이 한마디는 누가 아니라 내가 해 주는 거예요.',
    '잘한 일은 크게 기억하고, 못한 일은 오늘까지만 기억해요.',
    '이 정도면 충분히 잘하고 있어요. 아니, 생각보다 훨씬요.',
    '오늘 버틴 나에게 박수! 짝짝짝!',
    '누가 알아주지 않아도, 나는 내가 제일 잘 알아요. 최고!',
    '작은 성공 하나가 내일의 나를 만들어요. 오늘 하나 해냈잖아요.'];
-  var MINE={t:'직접 쓴 그 일',m:'dance',h:'내가 적은 그 일, 정말 잘했어요!',
+  var MINE={g:'c',t:'직접 쓴 그 일',m:'dance',b:'내가 쓴 그 일, 최고야!!',h:'내가 적은 그 일, 정말 잘했어요!',
    L:['내가 스스로 인정한 그 일, 오늘의 나를 한 뼘 더 자라게 했어요.','해놓고도 대수롭지 않게 넘기지 않은 게 더 멋져요.']};
 
   var sel=[], extra=0, showMine=false;
 
   var wrap=document.createElement('div');
   wrap.className='praise';wrap.id='pr-wrap';
-  wrap.innerHTML='<div class="pr-hd"><span class="em">🌟</span><b>나 잘했어요! 칭찬하기</b><small>오늘 해낸 일을 고르면 나를 위한 칭찬이 나와요</small></div>'+
+  wrap.innerHTML='<div class="pr-hd"><span class="em">🌟</span><b>오늘의 나, 칭찬하는 시간</b><small>오늘 해낸 일을 고르면 칭찬이 춤추며 나와요</small></div>'+
    '<div class="pr-body"><div class="pr-left">'+
     '<div class="pr-l">오늘 내가 해낸 일 <small>여러 개 골라도 좋아요</small></div>'+
-    '<div class="pr-chips" id="pr-chips"></div>'+
+    '<div class="pr-groups" id="pr-groups"></div>'+
     '<input class="pr-in" id="pr-mine" placeholder="직접 쓰기 (예: 웃으면서 하루를 마무리했어요)">'+
     '<p class="pr-note">칭찬은 나만 보는 거예요. 누구에게도 보내지 않아요.</p>'+
-   '</div><div class="pr-card" id="pr-card" data-m="idle">'+
-    '<div class="pr-stage"><div class="pr-hearts" id="pr-hearts"></div></div>'+
-    '<div class="pr-msg" id="pr-msg"><b>오늘의 나, 먼저 안아 주기</b><p class="ph">왼쪽에서 오늘 해낸 일을 골라 보세요.<br>나를 위한 칭찬이 나와요 💛</p></div>'+
+   '</div><div class="pr-card" id="pr-card" data-m="idle" data-empty="1">'+
+    '<div class="pr-empty" id="pr-empty">왼쪽에서 오늘 잘한 일을 고르거나 적으면<br>여기에 칭찬과 캐릭터가 나타나요.</div>'+
+    '<div class="pr-stage"><div class="pr-bubble empty" id="pr-bubble"><span id="pr-bubble-t"></span></div><div class="pr-hearts" id="pr-hearts"></div><div class="pr-fig" id="pr-fig">'+FIG+'</div></div>'+
+    '<div class="pr-msg" id="pr-msg"><b>오늘의 나, 먼저 안아 주기</b><p class="ph">왼쪽에서 오늘 해낸 일을 골라 보세요.<br>칭찬이 춤추며 나와요 💛</p></div>'+
     '<div class="pr-acts"><button type="button" id="pr-more" class="hide">칭찬 한마디 더</button><button type="button" id="pr-copy" class="hide">칭찬 복사</button></div>'+
    '</div></div>';
   var hcols=T.querySelector('.hcols'), post=T.querySelector(':scope>.post');
@@ -2958,23 +3142,31 @@ document.head.insertAdjacentHTML('beforeend','<style id="zz-css">'
   else if(post)T.insertBefore(wrap,post);
   else T.appendChild(wrap);
 
-  var chips=wrap.querySelector('#pr-chips');
+  var chips=wrap.querySelector('#pr-groups');
+  GROUPS.forEach(function(g){
+    var gd=document.createElement('div');gd.className='pr-grp';
+    var gt=document.createElement('span');gt.className='pr-gt';gt.textContent=g.t;gd.appendChild(gt);
+    var cd=document.createElement('div');cd.className='pr-chips';gd.appendChild(cd);
+    chips.appendChild(gd);g.box=cd;
+  });
   ITEMS.forEach(function(it,i){
     var b=document.createElement('button');b.type='button';b.textContent=it.t;b.dataset.i=i;
-    chips.appendChild(b);
+    GROUPS.filter(function(g){return g.id===it.g})[0].box.appendChild(b);
   });
-  var mb=document.createElement('button');mb.type='button';mb.textContent='+ 직접 입력';mb.dataset.mine='1';chips.appendChild(mb);
+  var mb=document.createElement('button');mb.type='button';mb.textContent='+ 직접 입력';mb.dataset.mine='1';mb.className='pr-mine';
+  chips.appendChild(mb);
 
   var card=wrap.querySelector('#pr-card'), msg=wrap.querySelector('#pr-msg');
   var hearts=wrap.querySelector('#pr-hearts'), mineIn=wrap.querySelector('#pr-mine');
   var moreBtn=wrap.querySelector('#pr-more'), cpBtn=wrap.querySelector('#pr-copy');
-  var hTimer=null;
+  var bub=wrap.querySelector('#pr-bubble'), bubT=wrap.querySelector('#pr-bubble-t');
+  var hTimer=null, bubStep=-1, motionOverride=null;
 
   function spawn(){
     if(!hearts||hearts.childElementCount>9)return;
     var s=document.createElement('span');s.className='pr-h';
     s.textContent=['💛','💗','⭐','✨','💚','🧡'][Math.floor(Math.random()*6)];
-    s.style.left=(10+Math.random()*76)+'%';
+    s.style.left=(33+Math.random()*34)+'%';
     s.style.fontSize=(15+Math.random()*12).toFixed(0)+'px';
     s.style.animationDuration=(1.7+Math.random()*1.1).toFixed(2)+'s';
     s.style.animationDelay=(Math.random()*.25).toFixed(2)+'s';
@@ -2987,13 +3179,21 @@ document.head.insertAdjacentHTML('beforeend','<style id="zz-css">'
 
   function current(){var a=sel.slice();if(showMine&&mineIn.value.trim())a.push(MINE);return a;}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function setBubble(t){
+    if(!bubT)return;
+    if(t&&bubT.textContent===t)return;
+    bubT.textContent=t||'';
+    bub.classList.toggle('empty',!t);
+    bub.classList.remove('pop');void bub.offsetWidth;if(t)bub.classList.add('pop');
+  }
   function render(){
     var a=current();
-    var motion=a.length?a[a.length-1].m:'idle';
-    card.dataset.m=motion;
+    var motion=a.length?(motionOverride||a[a.length-1].m):'idle';
+    card.dataset.empty=a.length?'':'1';
+    card.dataset.m='none';void card.offsetWidth;card.dataset.m=motion;
     if(!a.length){
-      msg.innerHTML='<b>오늘의 나, 먼저 안아 주기</b><p class="ph">왼쪽에서 오늘 해낸 일을 골라 보세요.<br>나를 위한 칭찬이 나와요 💛</p>';
-      moreBtn.classList.add('hide');cpBtn.classList.add('hide');stopLoop();return;
+      msg.innerHTML='<b>오늘의 나, 먼저 안아 주기</b><p class="ph">왼쪽에서 오늘 해낸 일을 골라 보세요.<br>칭찬이 춤추며 나와요 💛</p>';
+      moreBtn.classList.add('hide');cpBtn.classList.add('hide');stopLoop();setBubble('');return;
     }
     var head=a.length>1?'오늘의 나, '+a.length+'가지나 해냈어요!':a[0].h;
     var lines=[];
@@ -3003,13 +3203,14 @@ document.head.insertAdjacentHTML('beforeend','<style id="zz-css">'
     if(myTxt)lines.push('내가 적은 "'+myTxt+'" — 이건 나만이 아는 오늘의 성취예요.');
     msg.innerHTML='<b>🌟 '+esc(head)+'</b>'+lines.map(function(x){return '<p>'+esc(x)+'</p>'}).join('');
     moreBtn.classList.remove('hide');cpBtn.classList.remove('hide');
+    setBubble(bubStep>=0?BUBBLES[bubStep%BUBBLES.length]:a[a.length-1].b);
     loop();
   }
   function toggle(i){
     var j=sel.indexOf(ITEMS[i]);
     if(j>-1)sel.splice(j,1);else{if(sel.length>=3)sel.shift();sel.push(ITEMS[i]);}
     chips.querySelectorAll('button[data-i]').forEach(function(b){b.classList.toggle('on',sel.indexOf(ITEMS[+b.dataset.i])>-1)});
-    extra=0;render();burst(4);
+    extra=0;bubStep=-1;motionOverride=null;render();burst(6);
   }
   chips.addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;
@@ -3017,13 +3218,18 @@ document.head.insertAdjacentHTML('beforeend','<style id="zz-css">'
     toggle(+b.dataset.i);
   });
   mineIn.addEventListener('input',function(){if(mineIn.value.trim()&&!showMine){showMine=true;mb.classList.add('on')}render()});
-  moreBtn.addEventListener('click',function(){extra++;render()});
+  moreBtn.addEventListener('click',function(){
+    extra++;bubStep=(bubStep<0?0:bubStep+1);
+    var idx=MOTIONS.indexOf(card.dataset.m);
+    motionOverride=MOTIONS[(idx<0?0:idx+1)%MOTIONS.length];
+    render();burst(5);
+  });
   cpBtn.addEventListener('click',function(){
     var a=current();if(!a.length)return;
     var t='🌟 오늘의 나 칭찬\n'+(a.length>1?'오늘 '+a.length+'가지나 해냈어요!':a[0].h)+'\n'+a.map(function(x){return '- '+x.L[0]}).join('\n');
     if(extra)t+='\n- '+EXTRA[extra%EXTRA.length];
     var s=String(mineIn.value).trim();if(s)t+='\n- 내가 적은 "'+s+'"';
-    try{navigator.clipboard.writeText(t);}catch(e){}
+    try{var cp=navigator.clipboard.writeText(t);if(cp&&cp.catch)cp.catch(function(){});}catch(e){}
     cpBtn.textContent='복사했어요 ✓';setTimeout(function(){cpBtn.textContent='칭찬 복사'},1600);
   });
 
@@ -3033,7 +3239,7 @@ document.head.insertAdjacentHTML('beforeend','<style id="zz-css">'
     var ta=document.getElementById('h2-in');if(ta){ta.value='';ta.dispatchEvent(new Event('input'))}
     clickOff('#h2-mood button.on');
     var out=document.getElementById('h2-out');if(out){out.hidden=true;out.innerHTML=''}
-    sel=[];extra=0;showMine=false;mineIn.value='';
+    sel=[];extra=0;showMine=false;bubStep=-1;motionOverride=null;mineIn.value='';
     chips.querySelectorAll('button').forEach(function(b){b.classList.remove('on')});
     stopLoop();hearts.innerHTML='';render();stopLoop();
     ['#pc-hard-in','#pc-pr-in','#pc-to','#pc-date'].forEach(function(q){var e=document.querySelector(q);if(e)e.value=''});
@@ -3084,4 +3290,9 @@ function toolHash(){
 }
 document.addEventListener('click',function(e){if(e.target.closest('[data-home]')){e.preventDefault();location.assign('./');}});
 window.addEventListener('hashchange',toolHash);toolHash();
+</script><script>
+/* 2026.11.30 3탭 aria-selected 동기화 */
+(function(){var t=document.getElementById('h2-tool');if(!t)return;
+t.addEventListener('click',function(e){var b=e.target.closest('.htabs [data-ht]');if(!b)return;
+t.querySelectorAll('.htabs [role="tab"]').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});});})();
 </script></body></html>
