@@ -519,8 +519,8 @@ function fpShortcuts(){
   const id=$('[data-form]',slot)?.dataset.form;
   if(id!=='yesan')return;
   const li=slot.closest('li'),title=$('.bd-t',li),a=make('a','우리 시설 홍보물 만들기','bd-t gh-fp-title');
-  a.href=fpRoot+'facility-promo';title.replaceWith(a);
-  slot.innerHTML=fpLink('facility-promo-guide','사용법')+'<a class="bd-btn pri gh-fp-entry" href="'+fpRoot+'facility-promo">작성</a>';
+  a.href='work-original.html?v=20261130-33&mode=facility-promo#gen';title.replaceWith(a);
+  slot.innerHTML=fpLink('facility-promo-guide','사용법')+'<a class="bd-btn pri gh-fp-entry" href="'+'work-original.html?v=20261130-33&mode=facility-promo#gen">작성</a>';
   slot.classList.add('gh-promo-actions');
  });
  const id=location.hash.startsWith('#form-')?location.hash.slice(6):'';
@@ -590,6 +590,7 @@ function fpControls(rows){
  return {out,bar,setPrompt};
 }
 function fpPage(id){
+ if(id==='facility-promo'||id==='facility-promo-guide'){location.replace('work-original.html?v=20261130-33&mode=facility-promo'+(id.endsWith('-guide')?'&guide=1':'')+'#gen');return true;}
  if(id!=='facility-promo'&&id!=='facility-promo-guide'&&B.form(id)){location.replace('#form-'+id);return true;}
  const promo=id==='facility-promo'||id==='facility-promo-guide',f=promo?null:B.form(id);
  if(!promo&&!f)return false;

@@ -729,7 +729,7 @@ mark,.out mark,.pbox mark,.docv mark,.jxpv mark,.bb mark,.d-table mark,.pane mar
 body #app .view:has(.gh-generator-primary) .qrow .qb{background:#ffeddd!important;border-color:#e9be9c!important;color:#512e1b!important}
 body #app .view:has(.gh-generator-primary) .qrow .qb :is(b,small,em){color:#512e1b!important}
 body #app .view:has(.gh-generator-primary) .qrow .qb i{background:#a65227!important;color:#fff!important}
-</style></head><body><div class="wrap"><header class="work-nav"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></header><main id="app"></main></div><div class="toast" id="toast"></div><script>/* 2026.11.29 기흥 v2 · 엔터 한 칸 입력 개편 (v2: 오른쪽 입력칸에 왼쪽 항목 줄과 맞춘 연한 가로줄)
+</style><style>.fac-help{margin-bottom:7px;padding:5px 9px;border:1px solid #e1ccc0;border-radius:8px;background:#fff8ee;color:#62432f}.fac-help summary{cursor:pointer;font-size:13px;font-weight:700}.fac-help p{margin:5px 0;font-size:13px;line-height:1.55}</style></head><body><div class="wrap"><header class="work-nav"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></header><main id="app"></main></div><div class="toast" id="toast"></div><script>/* 2026.11.29 기흥 v2 · 엔터 한 칸 입력 개편 (v2: 오른쪽 입력칸에 왼쪽 항목 줄과 맞춘 연한 가로줄)
    - 왼쪽 항목 라벨 + 오른쪽 하나의 큰 textarea(엔터로 줄바꿈) + 가상 예시 넣기
    - 계획서·일지 공통 구조, 오른쪽 상단 서식 보기 / 결재란·서명란 / 항목 빼기·추가
    - dubaero.kr/giheung/v2/ 전용 (홈·/lectures/·/giheung/ v1은 건드리지 않음) */
@@ -1384,9 +1384,11 @@ return {html:html,bind:bind};})();
 </script><script>const WORK_LOGOS={"gpt": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIj4KICAgIDxwYXRoIGZpbGw9IiMxNDdiNjYiIGQ9Ik0yMi4yODE5IDkuODIxMWE1Ljk4NDcgNS45ODQ3IDAgMCAwLS41MTU3LTQuOTEwOCA2LjA0NjIgNi4wNDYyIDAgMCAwLTYuNTA5OC0yLjlBNi4wNjUxIDYuMDY1MSAwIDAgMCA0Ljk4MDcgNC4xODE4YTUuOTg0NyA1Ljk4NDcgMCAwIDAtMy45OTc3IDIuOSA2LjA0NjIgNi4wNDYyIDAgMCAwIC43NDI3IDcuMDk2NiA1Ljk4IDUuOTggMCAwIDAgLjUxMSA0LjkxMDcgNi4wNTEgNi4wNTEgMCAwIDAgNi41MTQ2IDIuOTAwMUE1Ljk4NDcgNS45ODQ3IDAgMCAwIDEzLjI1OTkgMjRhNi4wNTU3IDYuMDU1NyAwIDAgMCA1Ljc3MTgtNC4yMDU4IDUuOTg5NCA1Ljk4OTQgMCAwIDAgMy45OTc3LTIuOTAwMSA2LjA1NTcgNi4wNTU3IDAgMCAwLS43NDc1LTcuMDczem0tOS4wMjIgMTIuNjA4MWE0LjQ3NTUgNC40NzU1IDAgMCAxLTIuODc2NC0xLjA0MDhsLjE0MTktLjA4MDQgNC43NzgzLTIuNzU4MmEuNzk0OC43OTQ4IDAgMCAwIC4zOTI3LS42ODEzdi02LjczNjlsMi4wMiAxLjE2ODZhLjA3MS4wNzEgMCAwIDEgLjAzOC4wNTJ2NS41ODI2YTQuNTA0IDQuNTA0IDAgMCAxLTQuNDk0NSA0LjQ5NDR6bS05LjY2MDctNC4xMjU0YTQuNDcwOCA0LjQ3MDggMCAwIDEtLjUzNDYtMy4wMTM3bC4xNDIuMDg1MiA0Ljc4MyAyLjc1ODJhLjc3MTIuNzcxMiAwIDAgMCAuNzgwNiAwbDUuODQyOC0zLjM2ODV2Mi4zMzI0YS4wODA0LjA4MDQgMCAwIDEtLjAzMzIuMDYxNUw5Ljc0IDE5Ljk1MDJhNC40OTkyIDQuNDk5MiAwIDAgMS02LjE0MDgtMS42NDY0ek0yLjM0MDggNy44OTU2YTQuNDg1IDQuNDg1IDAgMCAxIDIuMzY1NS0xLjk3MjhWMTEuNmEuNzY2NC43NjY0IDAgMCAwIC4zODc5LjY3NjVsNS44MTQ0IDMuMzU0My0yLjAyMDEgMS4xNjg1YS4wNzU3LjA3NTcgMCAwIDEtLjA3MSAwbC00LjgzMDMtMi43ODY1QTQuNTA0IDQuNTA0IDAgMCAxIDIuMzQwOCA3Ljg3MnptMTYuNTk2MyAzLjg1NThMMTMuMTAzOCA4LjM2NCAxNS4xMTkyIDcuMmEuMDc1Ny4wNzU3IDAgMCAxIC4wNzEgMGw0LjgzMDMgMi43OTEzYTQuNDk0NCA0LjQ5NDQgMCAwIDEtLjY3NjUgOC4xMDQydi01LjY3NzJhLjc5Ljc5IDAgMCAwLS40MDctLjY2N3ptMi4wMTA3LTMuMDIzMWwtLjE0Mi0uMDg1Mi00Ljc3MzUtMi43ODE4YS43NzU5Ljc3NTkgMCAwIDAtLjc4NTQgMEw5LjQwOSA5LjIyOTdWNi44OTc0YS4wNjYyLjA2NjIgMCAwIDEgLjAyODQtLjA2MTVsNC44MzAzLTIuNzg2NmE0LjQ5OTIgNC40OTkyIDAgMCAxIDYuNjgwMiA0LjY2ek04LjMwNjUgMTIuODYzbC0yLjAyLTEuMTYzOGEuMDgwNC4wODA0IDAgMCAxLS4wMzgtLjA1NjdWNi4wNzQyYTQuNDk5MiA0LjQ5OTIgMCAwIDEgNy4zNzU3LTMuNDUzN2wtLjE0Mi4wODA1TDguNzA0IDUuNDU5YS43OTQ4Ljc5NDggMCAwIDAtLjM5MjcuNjgxM3ptMS4wOTc2LTIuMzY1NGwyLjYwMi0xLjQ5OTggMi42MDY5IDEuNDk5OHYyLjk5OTRsLTIuNTk3NCAxLjQ5OTctMi42MDY3LTEuNDk5N1oiLz4KICA8L3N2Zz4=", "gem": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiPgogICAgPGRlZnM+CiAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZHVHdWlkZUdlbUdyYWQiIHgxPSIxMiIgeTE9Ijg4IiB4Mj0iODgiIHkyPSIxMiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRDOTdGRiIvPgogICAgICAgIDxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiM0Mjg1RjQiLz4KICAgICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5Qjg0QzQiLz4KICAgICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDwvZGVmcz4KICAgIDxwYXRoIGZpbGw9InVybCgjZHVHdWlkZUdlbUdyYWQpIiBkPSJNNTAgNWMyLjcgMjQuNCAxNy45IDM5LjYgNDIuMyA0Mi4zdjUuNEM2Ny45IDU1LjQgNTIuNyA3MC42IDUwIDk1Yy0yLjctMjQuNC0xNy45LTM5LjYtNDIuMy00Mi4zdi01LjRDMzIuMSA0NC42IDQ3LjMgMjkuNCA1MCA1WiIvPgogIDwvc3ZnPg==", "cla": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiPgogICAgPGcgc3Ryb2tlPSIjQjg1NzM2IiBzdHJva2Utd2lkdGg9IjkuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNCIgeDI9IjUwIiB5Mj0iMzIiLz4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNCIgeDI9IjUwIiB5Mj0iMzIiIHRyYW5zZm9ybT0icm90YXRlKDMwIDUwIDUwKSIvPgogICAgICA8bGluZSB4MT0iNTAiIHkxPSI0IiB4Mj0iNTAiIHkyPSIzMiIgdHJhbnNmb3JtPSJyb3RhdGUoNjAgNTAgNTApIi8+CiAgICAgIDxsaW5lIHgxPSI1MCIgeTE9IjQiIHgyPSI1MCIgeTI9IjMyIiB0cmFuc2Zvcm09InJvdGF0ZSg5MCA1MCA1MCkiLz4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNCIgeDI9IjUwIiB5Mj0iMzIiIHRyYW5zZm9ybT0icm90YXRlKDEyMCA1MCA1MCkiLz4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNCIgeDI9IjUwIiB5Mj0iMzIiIHRyYW5zZm9ybT0icm90YXRlKDE1MCA1MCA1MCkiLz4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNCIgeDI9IjUwIiB5Mj0iMzIiIHRyYW5zZm9ybT0icm90YXRlKDE4MCA1MCA1MCkiLz4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNCIgeDI9IjUwIiB5Mj0iMzIiIHRyYW5zZm9ybT0icm90YXRlKDIxMCA1MCA1MCkiLz4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNCIgeDI9IjUwIiB5Mj0iMzIiIHRyYW5zZm9ybT0icm90YXRlKDI0MCA1MCA1MCkiLz4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNCIgeDI9IjUwIiB5Mj0iMzIiIHRyYW5zZm9ybT0icm90YXRlKDI3MCA1MCA1MCkiLz4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNCIgeDI9IjUwIiB5Mj0iMzIiIHRyYW5zZm9ybT0icm90YXRlKDMwMCA1MCA1MCkiLz4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNCIgeDI9IjUwIiB5Mj0iMzIiIHRyYW5zZm9ybT0icm90YXRlKDMzMCA1MCA1MCkiLz4KICAgIDwvZz4KICA8L3N2Zz4="};const ORG='우리 공동생활가정';
 const BIZ=[{"n": "일상생활·가사 지원", "p": ["식단 회의와 함께 요리", "그림 목록으로 장보기", "세탁과 옷 정리", "개인위생과 정리정돈", "떡볶이 만들기", "김밥 싸기", "간식 만들기", "아침 식사 준비", "밥 짓고 상 차리기", "냉장고 정리", "분리배출 연습", "집안일 역할 나누기"], "t": ["입주자", "신규 입주자"], "g": ["스스로 할 수 있는 생활 단계 늘리기", "원하는 방식 고르기"]}, {"n": "지역사회 적응·이동", "p": ["버스 타고 목적지 찾기", "도서관·주민센터 이용", "마트에서 물건 고르고 계산하기", "공공시설 찾아가기", "동네 나들이", "지하철 타고 이동하기", "카페에서 주문하기", "전통시장 장보기", "주민체육시설 이용", "은행·우체국 이용", "외식 메뉴 고르기", "박물관·전시 나들이"], "t": ["입주자", "지역 이웃"], "g": ["이동 경로 익히기", "지역시설 스스로 이용하기"]}, {"n": "개별지원·자기결정", "p": ["개인별 지원 목표 점검", "입주자 자치회의", "그림카드로 원하는 활동 고르기", "생활 약속 함께 정하기", "입주자 생활회의", "그림카드로 일과 만들기", "방 정리 방법 고르기", "쉬고 싶다고 말하기", "내가 직접 고른 주말 계획", "의사소통 그림판 활용"], "t": ["입주자", "생활지원 담당자"], "g": ["입주자 선택 존중", "필요한 지원 단계 확인"]}, {"n": "건강·안전·인권", "p": ["가정 내 위험요소 점검", "화재 대피 연습", "건강생활 습관 점검", "인권과 고충처리 방법 알기", "소화기 위치 찾기", "폭염·한파 대비", "외출 중 비상 연락 연습", "재난 대피 동선 확인", "식품 알레르기 표시 확인", "손 씻기와 개인위생", "입주자 인권·고충 안내"], "t": ["입주자", "종사자"], "g": ["안전하게 도움 요청하기", "권리와 의사 표현하기"]}, {"n": "여가·문화·이웃 교류", "p": ["동네 공원 산책", "영화·공연 관람", "텃밭 가꾸기", "이웃과 명절 행사", "입주자 장기자랑", "보드게임 만들기", "노래·악기 활동", "지역 축제 나들이", "사진으로 추억 앨범 만들기", "주말 체육·산책", "공동생활가정 영화의 날", "그림 그리기와 전시"], "t": ["입주자", "지역주민"], "g": ["여가를 직접 선택하기", "지역 관계 넓히기"]}, {"n": "직업·자립 준비", "p": ["출근 준비와 시간 확인", "직업재활기관 연계", "용돈 사용계획 세우기", "독립생활 준비 점검", "출퇴근 동선 연습", "직업 체험기관 방문", "일상 용돈 계획 세우기", "개인 물품 구매 계획", "독립생활 준비 요리", "자립생활 체험 주거 방문"], "t": ["입주자", "협력기관"], "g": ["자립에 필요한 기술 연습", "일상 역할 수행하기"]}, {"n": "가족·지역자원 연계", "p": ["보호자 상담과 간담회", "지역기관과 지원 점검", "입주·퇴거 전환 지원", "지역자원 연결", "가족·보호자와 함께 요리", "보호자 초청 간담회", "가족과 명절 차례·놀이", "보호자와 함께 나들이", "이웃 초대 행사", "지역 자원봉사기관과 교류"], "t": ["입주자", "가족·보호자", "협력기관"], "g": ["지원 방향 함께 정하기", "지역자원과 연결하기"]}, {"n": "시설 운영·후원", "p": ["지출과 증빙 점검", "후원 사용 및 감사 소식", "종사자 인수인계", "운영회의와 안전 점검", "시설장·종사자 사례회의", "연간 운영계획 점검", "프로그램 결과와 증빙 정리", "운영위원회 준비", "후원자 감사 편지", "자원봉사자 오리엔테이션"], "t": ["시설장·종사자", "후원자"], "g": ["기록과 증빙 정리", "보완할 점 확인"]}, {"n": "기타", "p": ["직접 입력"], "t": ["직접 입력"], "g": ["직접 입력"]}];
 const FIELDS={name:'행사명',place:'장소',date:'일시',recruit:'모집 기간',people:'대상·인원',prep:'준비물',apply:'신청 방법',staff:'담당자',tel:'전화번호'};
-let S={};try{S=JSON.parse(localStorage.getItem('group-home-work-original-v1')||'{}')}catch(e){}
+const GH_FACILITY=new URLSearchParams(location.search).get('mode')==='facility-promo';
+const GH_WORK_STORAGE=GH_FACILITY?'group-home-facility-promo-v1':'group-home-work-original-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(GH_WORK_STORAGE)||'{}')}catch(e){}
 S.b=S.b??0;S.p=S.p??0;
-function save(){try{localStorage.setItem('group-home-work-original-v1',JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem(GH_WORK_STORAGE,JSON.stringify(S))}catch(e){}}
 const B=()=>BIZ[S.b]||BIZ[0];
 const P=()=>String(S.pname||'').trim()||(B().n==='기타'?'[프로그램명]':(B().p[S.p]||B().p[0]||'[프로그램명]'));
 const BN=()=>B().n==='기타'?(String(S.workBiz||'').trim()||'[사업명]'):B().n;
@@ -1487,6 +1489,7 @@ const RSTKEYS={
  room:[]
 };
 function v2reset(){
+ if(VIEW==='gen'&&GH_FACILITY){workPrompts.clear();S={b:0,p:0};save();render();toast('홍보물 선택과 입력을 지웠어요');return;}
  if(VIEW==='month'){delete S.month28;save();render();toast('이달의 추천 선택과 입력을 지웠어요');return;}
  if(VIEW==='gen'||VIEW==='room'){workPrompts.delete(workPromptKey());delete S.reason;delete S.evidence;delete S.nextAct;}
  const ks=(RSTKEYS[VIEW]||[]).concat(/^(plan|promo|gen)$/.test(VIEW)?['workBiz','workBizOpen','pnameOpen','manualKind','observed','prepNote','support','staff','tel','more','actualEval','b','p','custom','name']:[]);
@@ -1537,7 +1540,7 @@ function workPromptInput(el){workPromptState(workPromptKey()).edited=el.value;do
 function workPromptRestore(){const st=workPromptState(workPromptKey());if(st.edited!==undefined&&!window.confirm('직접 수정한 내용을 지우고 자동 작성 내용으로 되돌릴까요?'))return;st.edited=undefined;RIGHT();document.getElementById('work-prompt-edit')?.focus();}
 async function workPromptUse(which){
  const st=workPromptState(workPromptKey());
- return workCopyLaunch(st.edited??st.auto,which,st.edited!==undefined || (window._FL||[]).some(([k])=>V(k)) || !!(V('pname')||V('workBiz')));
+ return workCopyLaunch(st.edited??st.auto,which,st.edited!==undefined || (window._FL||[]).some(([k])=>V(k)) || !!(V('pname')||V('workBiz')) || (GH_FACILITY&&Object.keys(S).some(k=>k.endsWith('X')&&S[k.slice(0,-1)+'O']&&String(S[k]).trim())));
 }
 function ghAutoLink(url,text,custom){
  if(!/^https:\/\/(chatgpt\.com\/|claude\.ai\/new)$/.test(url))return '';
@@ -2191,21 +2194,52 @@ const GEN=[
   steps:['고른 종류에 맞춰 제목·본문·사진 자리·다음 행동을 먼저 정리해 줘. 통합 홍보물은 공통 내용과 매체별 바꾸는 부분을 나눠 줘.','색과 배치가 다른 시안 2개를 제안한 뒤 선택을 기다려 줘.','선택한 안에 일시·장소·문의와 글자 대비를 검토해 줘. 실명이나 확인되지 않은 성과는 넣지 마.']}
 
 ];
+const FACILITY_KINDS=[2,3,4,5,6,7,8,9,10,11];
+if(GH_FACILITY){
+ GEN.push(
+  {t:'블로그 썸네일',role:'장애인공동생활가정 블로그 썸네일 디자이너',size:1,sty:1,
+   opt:[['구도',['사진 한 장 중심','두 장 나란히','배경 + 짧은 제목','그림·아이콘 중심']],['글자',['제목만','제목과 시설명','글자 없이 이미지']]], f:[['name','글 제목'],['act','핵심 키워드'],['date','활동 일시']],
+   q:['글에서 가장 기억하게 할 한 가지는 무엇인가요?','공개 동의를 확인한 대표 사진 또는 비식별 사진이 있나요?'],
+   steps:['짧고 읽기 쉬운 제목 3안과 대표 이미지 배치를 제안해 줘.','작은 화면과 가장자리 잘림을 확인하고 한글을 검토해 줘.']},
+  {t:'현장 사진 재디자인',role:'장애인공동생활가정 현장 사진 편집 디자이너',size:1,sty:1,
+   opt:[['구도',['원본 한 장 중심','사진 2장 콜라주','사진 3장 모음','사진 옆에 제목']],['편집 범위',['제목·여백만','배치와 색감','포스터처럼 정돈','사진은 그대로, 테두리만']],['용도',['블로그','홈페이지','인스타그램','시설 게시판']]],
+   f:[['name','행사명·사진 제목'],['act','사진 설명·넣을 문구'],['date','활동 일시']],
+   q:['공개 동의를 확인한 사진이나 얼굴·명찰을 가린 사진을 첨부해 주세요.','바꾸지 말아야 할 부분이나 센터 로고·색이 있나요?'],
+   steps:['원본 인물의 얼굴·표정·체형과 실제 활동을 바꾸지 마. 실제 없는 사람이나 장면을 추가하지 마.','고른 구도와 편집 범위로 문구·배치 2안을 제시해 줘. 이미지 편집이 안 되면 따라 할 수 있는 배치안을 줘.']}
+ );FACILITY_KINDS.push(GEN.length-2,GEN.length-1);
+ GEN[3].opt[0][1]=['4장','6장','8장','10장','장수 미정'];
+ GEN[3].steps.unshift('장수는 표지와 마지막 장을 포함해 내가 고른 수로 정확히 맞춰. 장수가 미정이면 먼저 물어보고, 1장이면 한 장에 제목·본문·마무리를 담아 줘.');
+}
+function facilityChoose(_,idx){S.gt=FACILITY_KINDS[idx]??3;save();render();}
+if(GH_FACILITY){window.facilityChoose=facilityChoose;QMAP['편집 범위']='어디까지 다듬을까요?';}
+function facilityCustom(key){
+ const t=S[key+'O']?String(S[key+'X']||'').trim():'';
+ if(key==='go3_0'&&t&&/^\d+$/.test(t))return t+'장';
+ return t;
+}
+const FACILITY_MOODS=['따뜻하고 편안하게','밝고 신나게','차분하고 믿음직하게','산뜻하고 경쾌하게','AI가 제안'];
 function gopt(i,j,o,multi){const k='go'+i+'_'+j;return multi?mchips(k,o):chips(k,o)}
-VIEWS.gen=()=>{_qn=0;S.gt=S.gt??0;if(S.gt>=GEN.length)S.gt=0;const G=GEN[S.gt],i=S.gt;
+VIEWS.gen=()=>{_qn=0;S.gt=S.gt??(GH_FACILITY?3:0);if(GH_FACILITY&&!FACILITY_KINDS.includes(S.gt))S.gt=3;if(S.gt>=GEN.length)S.gt=0;const G=GEN[S.gt],i=S.gt;
  S.gp=S.gp??0;S.gr=S.gr??0;S.gs=S.gs??0;S.gn=S.gn??0;S.sy=S.sy??0;S.sz=S.sz??0;
- const left=QR('만들 것',v2chips('gt',GEN.map(x=>x.t)))+(G.desc?`<div class="gdesc">${G.desc}</div>`:'')+bizPick()
+ S.facMood=S.facMood??0;
+ const pick=()=>QR('만들 것',GH_FACILITY?v2chips('facGt',FACILITY_KINDS.map(j=>GEN[j].t),{set:'facilityChoose'}):v2chips('gt',GEN.map(x=>x.t)));
+ if(GH_FACILITY)S.facGt=FACILITY_KINDS.indexOf(i);
+ const facilityHelp=GH_FACILITY?'<details class="fac-help" '+(new URLSearchParams(location.search).has('guide')?'open':'')+'><summary>사용법</summary><p>왼쪽에서 홍보물과 조건을 고르면 오른쪽 프롬프트가 바뀝니다. 아는 내용만 표에 적으세요. ChatGPT는 열 때 바로 전송하고, 제미나이는 복사해 붙여넣습니다. Claude는 로그인 후 내용을 확인하세요. 실제 사진은 공개 동의가 있거나 개인정보를 가린 것만 첨부하세요.</p></details>':'';
+ const left=facilityHelp+pick()+(G.desc?`<div class="gdesc">${G.desc}</div>`:'')+bizPick()
   +`<div class="work-purpose">${QR('목적',v2chips('gp',G_PURP))}</div>`+QR('읽는 사람',v2chips('gr',G_READ))+QR('시기',v2chips('gs',G_SEA))
   +G.opt.map((o,j)=>QR(o[0],v2chips('go'+i+'_'+j,o[1],{multi:(G.multi||[]).includes(j),label:o[0]}),(G.multi||[]).includes(j))).join('')
-  +(G.sty?QR('그림 느낌',v2chips('sy',G_STY)):'')+(G.size?QR('크기',v2chips('sz',G_SIZE)):'')+QR('말투',v2chips('gn',G_TONE))
+  +(G.sty?QR('그림 느낌',v2chips('sy',G_STY)):'')+(G.size?QR('크기',v2chips('sz',G_SIZE)):'')+(GH_FACILITY?QR('어떤 분위기가 좋을까요?',v2chips('facMood',FACILITY_MOODS)):'')+QR('말투',v2chips('gn',G_TONE))
   +v2table('gen',G.f.map(f=>[f[1],f[0]]),{title:'내가 아는 정보',sub:'모르면 비워 두세요'});
- return view('맞춤형 프롬프트 생성기',left,()=>{
-  const bn=BN(),p=P(),opts=G.opt.map((o,j)=>{const k='go'+i+'_'+j,mu=(G.multi||[]).includes(j);const v=mu?(S[k]||[]).map(x=>o[1][x]).filter(Boolean).join(', ')||'[AI가 제안]':o[1][S[k]??0];return '- '+o[0]+': '+M(v)});
-  if(G.sty)opts.push('- 그림 느낌: '+M(G_STY[S.sy]));if(G.size)opts.push('- 크기: '+M(G_SIZE[S.sz]));opts.push('- 말투: '+M(G_TONE[S.gn]));
+ return view(GH_FACILITY?'우리 시설 홍보물 만들기':'맞춤형 프롬프트 생성기',left,()=>{
+  const bn=BN(),p=P(),opts=G.opt.map((o,j)=>{const k='go'+i+'_'+j,mu=(G.multi||[]).includes(j);const v=mu?(S[k]||[]).map(x=>o[1][x]).filter(Boolean).join(', ')||'[AI가 제안]':o[1][S[k]??0];return '- '+o[0]+': '+M((GH_FACILITY?facilityCustom(k):'')||v)});
+  const val=(k,x)=>(GH_FACILITY?facilityCustom(k):'')||x;
+  if(G.sty)opts.push('- 그림 느낌: '+M(val('sy',G_STY[S.sy])));if(G.size)opts.push('- 크기: '+M(val('sz',G_SIZE[S.sz])));
+  if(GH_FACILITY)opts.push('- 분위기: '+M(val('facMood',FACILITY_MOODS[S.facMood])));
+  opts.push('- 말투: '+M(val('gn',G_TONE[S.gn])));
   const info=G.f.map(f=>f[1]+': '+F(f[0],f[1])).join(' / ');
   const t=`너는 ${M(G.role)}야.
-[목표] ${ORG} ${M(bn)} · ${M(p)}의 ${M(G.t)}을(를) 만든다.
-- 목적: ${M(G_PURP[S.gp])} / 읽는 사람: ${M(G_READ[S.gr])} / 시기: ${M(G_SEA[S.gs])}
+[목표] ${ORG} ${M(bn)} · ${M(p)}의 ${M(val('facGt',G.t))}을(를) 만든다.
+- 목적: ${M(val('gp',G_PURP[S.gp]))} / 읽는 사람: ${M(val('gr',G_READ[S.gr]))} / 시기: ${M(val('gs',G_SEA[S.gs]))}
 [내가 고른 조건]
 ${opts.join('\n')}
 [내가 아는 정보] ${info}
@@ -2215,7 +2249,7 @@ ${opts.join('\n')}
 ${G.q.map((x,n)=>'  '+(n+1)+') '+x).join('\n')}
 ${G.steps.map((x,n)=>(n+2)+'단계. '+x).join('\n')}
 
-[필수] 장애인을 도움받는 사람이 아니라 ${M('활동의 주인공')}으로 · 큰 글씨·고대비·쉬운 말 · 모르는 칸은 [확인 필요]로 표시 · 시기(${G_SEA[S.gs]})에 맞는 색·소재
+[필수] 장애인을 도움받는 사람이 아니라 ${M('활동의 주인공')}으로 · 큰 글씨·고대비·쉬운 말 · 모르는 칸은 [확인 필요]로 표시 · 시기(${val('gs',G_SEA[S.gs])})에 맞는 색·소재
 [금지] 지어낸 숫자·날짜·이름 · 동정·시혜적 표현 · 실제 이용자 얼굴·실명·연락처 · 다른 기관 로고·캐릭터 베끼기
 진행 중 확인이 필요한 수치·자료는 나에게 확인한 뒤 진행해.`;
   return workPromptPanel('gen:'+i,G.t+' 프롬프트',t,fmt(tight(t)))})};
