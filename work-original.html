@@ -2231,12 +2231,16 @@ if(GH_FACILITY){
    opt:[['구도',['원본 한 장 중심','사진 2장 콜라주','사진 3장 모음','사진 옆에 제목']],['편집 범위',['제목·여백만','배치와 색감','포스터처럼 정돈','사진은 그대로, 테두리만']],['용도',['블로그','홈페이지','인스타그램','시설 게시판']]],
    f:[['name','행사명·사진 제목'],['act','사진 설명·넣을 문구'],['date','활동 일시']],
    q:['공개 동의를 확인한 사진이나 얼굴·명찰을 가린 사진을 첨부해 주세요.','바꾸지 말아야 할 부분이나 센터 로고·색이 있나요?'],
-   steps:['원본사진 모드에서는 인물·표정·체형·현장을 유지해. 캐릭터 모드나 활동 그림은 실제 기록과 구분해.','고른 구도와 편집 범위로 문구·배치 2안을 제시해 줘. 이미지 편집이 안 되면 따라 할 수 있는 배치안을 줘.']}
- );FACILITY_KINDS.push(GEN.length-2,GEN.length-1);
+   steps:['원본사진 모드에서는 인물·표정·체형·현장을 유지해. 캐릭터 모드나 활동 그림은 실제 기록과 구분해.','고른 구도와 편집 범위로 문구·배치 2안을 제시해 줘. 이미지 편집이 안 되면 따라 할 수 있는 배치안을 줘.']},
+  {t:'프로그램 후기',role:'장애인공동생활가정 프로그램 후기 편집자',size:0,sty:0,
+   opt:[['올리는 곳',['네이버 블로그','시설 홈페이지','인스타그램','소식지']],['후기 형식',['사진과 짧은 설명','사진 없이 글만','활동 과정 중심 후기']]],
+   f:[['name','프로그램명'],['date','활동 일시'],['place','장소'],['act','실제로 진행한 활동·장면']],
+   q:[],steps:['실제 기록으로 제목, 도입, 활동 과정, 마무리를 써 줘. 사진이 있으면 각 사진에 짧은 설명을 붙여 줘.','확인되지 않은 참여자 반응·발언·성과는 쓰지 마. 사진이 없다면 실제 사진처럼 보이는 이미지를 만들지 말고 글만 써 줘.']}
+ );FACILITY_KINDS.push(GEN.length-3,GEN.length-2,GEN.length-1);
  GEN[3].opt[0][1]=['1장','2장','3장','4장'];
  GEN[3].steps.unshift('장수는 표지와 마지막 장을 포함해 내가 고른 수로 정확히 맞춰. 1장이면 한 장에 제목·본문·마무리를 담아 줘.');
 }
-function facilityChoose(_,idx){S.gt=FACILITY_KINDS[idx]??3;save();render();}
+function facilityChoose(_,idx){S.gt=FACILITY_KINDS[idx]??3;if(GEN[S.gt].t==='프로그램 후기')S.gp=G_PURP.indexOf('활동 후기');save();render();}
 if(GH_FACILITY){window.facilityChoose=facilityChoose;QMAP['편집 범위']='어디까지 다듬을까요?';}
 function facilityCustom(key){
  if(key==='go3_0'||key==='go3_1'||key==='gn')return '';
@@ -2245,10 +2249,18 @@ function facilityCustom(key){
 }
 const FACILITY_STYLES=G_STY.concat(['한국 웹툰형','손그림 일러스트','펜 드로잉','색연필 그림','종이 오리기','플랫 벡터','픽토그램','레트로 포스터','미니멀 라인아트']);
 function facilityQuestions(G,i,purpose){
- const review=purpose.includes('후기');
+ const report=G.t==='프로그램 후기';
+ const review=report||purpose.includes('후기');
  const photoOnly=G.t==='현장 사진 재디자인';
  const stickers=G.t==='이모티콘';
- const photoQuestion=stickers
+ const textOnly=G.t==='모집 안내';
+ const video=G.t==='짧은 영상';
+ if(textOnly&&!review)return G.q;
+ const photoQuestion=report
+  ? '공개해도 되는 활동 후기 사진이 있나요? 있으면 이 채팅에 첨부해 주세요. 원본사진과 설명을 함께 쓸지, 사진 없이 글만 쓸지 알려 주세요.'
+  : video
+   ? '첨부할 현장 사진이나 영상이 있나요? ① 실제 사진·영상 그대로 배치 ② 인물 캐릭터화 ③ 사진 없이 활동 장면으로 구성 중 골라 주세요.'
+  : stickers
   ? '이모티콘에 본인이 나오나요? ① 본인 사진을 캐릭터로(사진 첨부·닮게 할 정도) ② 사진 없이 내 특징으로 캐릭터 만들기 ③ 가상 캐릭터 중 골라 주세요.'
   : photoOnly
    ? '첨부할 현장 사진이 있나요? ① 원본사진을 살려 배치 ② 사진 속 인물을 캐릭터로 ③ 사진 없이 활동 장면을 그림으로 중 골라 주세요.'
@@ -2256,7 +2268,7 @@ function facilityQuestions(G,i,purpose){
  const specific=stickers
   ? '원하는 표정·동작과 넣을 짧은 말을 알려 주세요.'
   : review
-   ? '실제 한 활동과 꼭 보여 주고 싶은 장면·문구를 알려 주세요.'
+   ? '실제로 진행한 활동과 꼭 보여 주고 싶은 장면·문구를 알려 주세요.'
    : (G.q.find(x=>!/(사진|그림|이미지|첨부한|이용자 이야기|캐릭터 성격|읽는 사람|받는 사람)/.test(x))||'꼭 넣을 핵심 내용이나 문구를 알려 주세요.');
  return [photoQuestion,specific];
 }
