@@ -149,3 +149,7 @@ body.home-mode .ghome:has(.gh-tools) .gcols>section:nth-child(2) .gh-tools>.gh-b
 .gh-icon-tile{display:grid;place-items:center;width:34px;height:34px;border:1px solid #bcd6c6;border-radius:7px}
 .gh-icon-tile .gh-stepicon{width:24px;height:24px}
 @media(min-width:1000px){.gh-tabs>div>.gh-btn{padding-inline:6px;font-size:clamp(10px,.9vw,13px);flex:1 1 auto}}
+.gh-project-guide-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:6px}
+.gh-guide-jump{margin-top:5px;background:#fff;min-height:28px;font-size:12px}
+.gh-branded-link>.gh-logo,.gh-branded-link>b>.gh-logo{margin-inline-end:5px;vertical-align:-4px}
+.gh-tip>summary>.gh-logo{vertical-align:-4px}

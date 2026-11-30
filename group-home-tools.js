@@ -39,9 +39,13 @@ function home(){
 }
 function adapter(){
  if($('.gh-new',app))return;
- for(const a of app.querySelectorAll('a[href]')){
-  const k=modes.find(([k,n,u])=>a.href.startsWith(new URL(u).origin+'/'))?.[0];
-  if(k&&!a.querySelector('img,svg')&&(a.id||a.classList.contains('ai-link')))a.insertAdjacentHTML('afterbegin',icon(k));
+ for(const a of app.querySelectorAll('a[href],button[data-ai],button[data-recai],button[data-myfai]')){
+  const k=a.dataset.ai||a.dataset.recai||a.dataset.myfai||modes.find(([k,n,u])=>a.href?.startsWith(new URL(u).origin+'/'))?.[0];
+  if(k&&logos[k]&&!a.querySelector('img,svg')){
+   const label=a.querySelector('b');
+   (label||a).insertAdjacentHTML('afterbegin',icon(k));
+   a.classList.add('gh-branded-link');
+  }
  }
  const candidates=[
   ['#fpreview','서식'],['#myf-pv','내 서식'],['#ad-paper','보고서'],['#ad-prompt','AI 요청문'],
@@ -209,7 +213,7 @@ function generator(key,onlyPromo=false){
    q(Q.season,chips('season',data.G_SEA,st))+q(Q.tone,chips('tone',data.G_TONE,st))+
    g.opt.map(([k,o],i)=>q(k,chips('opt'+i,o,st,(g.multi||[]).includes(i)))).join('')+
    (g.sty?q('그림 느낌',chips('style',data.G_STY,st)):'')+(g.size?q('크기',chips('size',data.G_SIZE,st)):'');
- if(onlyPromo)left.insertAdjacentHTML('beforeend','<details class="gh-tip"><summary>프로젝트 만들기·지침·소스 추가</summary><p>ChatGPT에서 새 프로젝트를 만드세요. 프로젝트 지침에는 아래 제작 순서와 검수 규칙을 붙여 넣고, 빈 행사 안내문과 게시 동의를 받은 자료만 소스로 추가하세요. 첫 대화에는 오른쪽 프롬프트를 붙여 넣으세요.</p></details>');
+ if(onlyPromo)left.insertAdjacentHTML('beforeend','<details class="gh-tip"><summary>'+icon('gpt')+' 홍보물 프로젝트를 처음 만드는 분만 보기</summary>'+projectWalk('홍보물 제작','빈 행사 안내문 / 공개 가능한 시설 정보 / 게시 동의를 받은 사진',false).replace('이 페이지 오른쪽에서 ‘지침’ 탭과 ‘복사’를 차례로 누르세요.','오른쪽 프롬프트의 제작 순서와 검수 기준을 복사하세요.').replace('‘첨부 자료’를 보면서 필요한 파일을 준비하세요:','필요한 파일을 준비하세요:').replace('오른쪽 ‘첫 대화’를 복사한 다음,','이 페이지 오른쪽 프롬프트 전체를 복사한 다음,')+'</details>');
  const box=formMap(labels,st);
  const out=make('pre','','gh-output');out.setAttribute('aria-live','polite');
  function update(){
@@ -273,21 +277,32 @@ const docs={
  result:['결과보고서','계획 대비 실적, 추진 과정, 예산 집행, 참여 모습, 아쉬운 점과 다음 계획을 나눠 작성한다. 참여 인원과 연인원을 구분한다.','승인된 계획서 / 입력할 결과보고서 빈 서식 / 횟수·인원 집계 / 예산 정산표','계획과 실적을 표로 먼저 비교하고 목표·실적·달성률의 출처를 표시한 뒤 결과보고서 초안을 작성해 줘.'],
  impact:['성과보고서','산출(횟수·인원)과 결과(관찰된 변화)를 구분한다. 변화의 근거, 대상과 측정 시점, 분모와 계산식을 보여 준다.','성과보고서 빈 양식 / 사업목표 / 비식별 전후 집계 / 확인된 관찰 요약','집계와 관찰 근거를 먼저 나눠 표로 보여 주고, 확인 가능한 변화만 성과로 정리해 줘.']
 };
+function projectWalk(title,sources,canSelect=true){
+ const steps=[
+ ['plus','왼쪽 프로젝트 옆 + 누르기','ChatGPT를 연 뒤 왼쪽에서 ‘프로젝트’를 찾으세요. 옆의 +를 눌러 ‘'+title+'’라는 이름을 쓰고 ‘프로젝트 만들기’를 선택하세요. 메뉴가 안 보이면 먼저 사이드바를 펼치세요.',''],
+ ['gear','오른쪽 위 ··· → 프로젝트 설정','이 페이지 오른쪽에서 ‘지침’ 탭과 ‘복사’를 차례로 누르세요. ChatGPT의 프로젝트 설정에서 ‘지침’ 칸에 붙여 넣으세요. Windows는 Ctrl+V, Mac은 ⌘+V예요.','instr'],
+ ['attach','프로젝트의 소스 추가','‘첨부 자료’를 보면서 필요한 파일을 준비하세요: '+sources.split(' / ').join(', ')+'. 이용자 이름이나 연락처가 들어 있는 원본은 첨부하지 마세요.','sources'],
+ ['write','프로젝트 안의 새 채팅에 붙여 넣기','오른쪽 ‘첫 대화’를 복사한 다음, 방금 만든 프로젝트 안에서 새 채팅을 열고 메시지 칸에 붙여 넣으세요. 내용 확인 후 전송 화살표를 누르세요.','first']
+ ];
+ return '<div class="gh-project-walk"><div class="gh-project-guide-head"><a class="gh-btn gh-ai" href="https://chatgpt.com/" target="_blank" rel="noopener">'+icon('gpt')+'ChatGPT 열기 ↗</a><a class="gh-guide-source" href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener">공식 화면 예시 ↗</a></div><ol class="gh-guide-steps">'+steps.map(([k,s,t,target],i)=>'<li><span class="gh-stepnum">'+(i+1)+'</span><span class="gh-icon-tile" aria-hidden="true">'+gico(k)+'</span><div><b>'+esc(s)+'</b><p>'+esc(t)+'</p>'+(canSelect&&target?'<button type="button" class="gh-btn gh-guide-jump" data-gh-project="'+target+'">'+({instr:'지침',sources:'첨부 자료',first:'첫 대화'}[target])+' 보여주기 →</button>':'')+'</div></li>').join('')+'</ol></div>';
+}
 function project(key){
  const d=docs[key.slice(8)],st=state(key),labels=['사업명','사업 기간','대상·인원','작업에 필요한 내용'];
  const [left,right]=split(key,d[0]+' 프로젝트','프로젝트 한 곳에 지침과 빈 서식을 등록한 뒤 첫 대화를 시작하세요.');
- left.innerHTML='<ol class="gh-steps"><li><b>새 프로젝트 만들기</b><p>ChatGPT의 프로젝트에서 기관·업무가 드러나는 이름을 붙이세요.</p></li><li><b>프로젝트 설정에 지침 붙여 넣기</b><p>오른쪽의 ‘지침’을 복사해 프로젝트 설정에 저장하세요.</p></li><li><b>소스 추가</b><p>'+esc(d[2])+'</p></li><li><b>프로젝트 안에서 새 대화</b><p>오른쪽의 ‘첫 대화’를 복사해서 입력하세요.</p></li></ol>';
+ left.innerHTML=projectWalk(d[0],d[2]);
  const box=formMap(labels,st);left.append(box);
  right.firstElementChild.textContent='프로젝트에 넣을 자료';
  const bar=make('div',btn('instr','지침','gh-mint')+btn('first','첫 대화')+btn('sources','첨부 자료'),'gh-headrow');
  const out=make('pre','','gh-output');
- right.append(bar,actions(true,()=>out.textContent),out);
+ right.append(bar,actions(true,()=>out.textContent),make('p','위의 AI 버튼은 새 채팅을 열어요. 만든 프로젝트에 넣으려면 복사 버튼을 누른 다음, 해당 프로젝트를 직접 열어 붙여 넣으세요.','gh-guide-note'),out);
  let mode='instr';
  function update(){const list=readLines(labels,st);const scope= list.length?'\n\n[이번 사업 정보]\n'+list.join('\n'):'';
   out.textContent=mode==='sources'?'첨부할 자료 · '+d[0]+'\n\n'+d[2].split(' / ').map((x,i)=>(i+1)+'. '+x).join('\n')+'\n\n실명, 주민번호, 진단명, 상담일지 원본이나 동의 없는 사진은 첨부하지 않는다.':mode==='first'?'공동생활가정의 '+d[0]+'를 만들려고 해.\n저장된 프로젝트 지침과 첨부한 빈 서식을 먼저 읽어 줘.\n'+d[3]+'\n이미 전달한 것은 다시 묻지 말고 비어 있는 부분만 [확인 필요]로 표시해 줘.'+scope:
   '# 공동생활가정 '+d[0]+' 작성 지침\n\n## 서식과 역할\n너는 공동생활가정의 실무 문서를 작성하는 보조자다. 해당 문서만 작성하고, 첨부한 기관 빈 서식의 항목·순서·표를 그대로 따른다.\n\n## 작성 기준\n'+d[1]+'\n\n## 작업 순서\n1. 첨부 자료에서 확정 정보와 빠진 정보를 구분한다.\n2. 확인이 필요한 날짜·수치·근거만 묻는다.\n3. 본문 초안을 작성하고 근거 자료를 명시한다.\n4. 숫자·계산식·기관명·오탈자를 확인할 항목으로 나눈다.\n\n## 보호 원칙\n확인되지 않은 숫자나 활동을 꾸며내지 않는다. 실명, 연락처, 진단명, 건강정보를 사용하지 않는다.'+scope;
  }
- bar.addEventListener('click',e=>{const b=e.target.closest('[data-gh]');if(!b)return;mode=b.dataset.gh;for(const p of bar.children)p.classList.toggle('gh-mint',p===b);update();});
+ function setMode(target){mode=target;for(const p of bar.children){const active=p.dataset.gh===target;p.classList.toggle('gh-mint',active);p.setAttribute('aria-pressed',String(active));}update();}
+ bar.addEventListener('click',e=>{const b=e.target.closest('[data-gh]');if(b)setMode(b.dataset.gh);});
+ left.addEventListener('click',e=>{const b=e.target.closest('[data-gh-project]');if(b){setMode(b.dataset.ghProject);bar.querySelector('[data-gh="'+b.dataset.ghProject+'"]')?.focus({preventScroll:true});if(innerWidth<=770)right.scrollIntoView({block:'start'});}});
  setupInputs(box,labels,st,()=>['동네 장보기 연습 (가상 예시)','10월 중 1회 (가상)','이용자 4명 (가상)','이용자가 원하는 역할을 고르는 활동'],update);update();
 }
 const quick={
