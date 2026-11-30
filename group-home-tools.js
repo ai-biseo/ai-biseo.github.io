@@ -12,13 +12,13 @@ const tabs=[
  ['사업계획서','project-plan'],['결과보고서','project-result'],['성과보고서','project-impact'],['홍보물','project-promo'],['프로그램 계획서','entry-progplan'],['프로그램 일지','entry-program'],['블로그·인스타·홈페이지 홍보글','channel'],['맞춤형 프롬프트 생성기','generator']
 ];
 const tools=[['🔥','빡침 번역기','vent'],['💚','마음쉼터','rest'],['📸','나만의 사진관','photo'],['✨','제미나이 비서','gemini'],['🎵','AI 작곡실','music'],['🎨','프롬프트 디자인실','design'],['🪄','맞춤형 프롬프트 생성기','generator']];
-const apps=[['gpt','ChatGPT','이미지·편집·메모→서식'],['gem','제미나이','검색·인포그래픽·영상'],['cla','Claude','문서·슬라이드·한글 서식'],['','Canva','AI 발표 자료·매직 레이어'],['','활용 꿀팁','한글 파일·빈 서식 활용'],['','데스크톱 앱','웹과 차이·설치·활용']];
+const apps=[['gpt','ChatGPT','이미지·편집·메모→서식'],['gem','제미나이','검색·인포그래픽·영상'],['cla','Claude','문서·슬라이드·한글 서식'],['canva','Canva','AI 발표 자료·매직 레이어','app-3'],['','데스크톱 앱','웹과 차이·설치·활용','app-5']];
 const modes=[
  ['gpt','ChatGPT','https://chatgpt.com/'],['gem','Gemini','https://gemini.google.com/app'],['cla','Claude','https://claude.ai/new']
 ];
 function make(tag,html='',cls=''){const e=document.createElement(tag);if(cls)e.className=cls;e.innerHTML=html;return e;}
-const icon=k=>logos[k]?'<img class="gh-logo" alt="" src="'+logos[k]+'">':'';
-const refRoute={'generator':'work-original.html?v=20261130-18#gen','design':'work-original.html?v=20261130-18#room','entry-progplan':'work-original.html?v=20261130-18#plan','entry-program':'work-original.html?v=20261130-18#journal','channel':'work-original.html?v=20261130-18#promo','project-plan':'projects-original.html?v=20261130-23#dw-plan','project-result':'projects-original.html?v=20261130-23#dw-result','project-impact':'projects-original.html?v=20261130-23#dw-perf','project-promo':'projects-original.html?v=20261130-23#dw-all','guide':'ai-apps-original.html?v=20261130-22#guide','app-0':'ai-apps-original.html?v=20261130-23#gpt','app-1':'ai-apps-original.html?v=20261130-23#gem','app-2':'ai-apps-original.html?v=20261130-22#cla','app-3':'ai-apps-original.html?v=20261130-22#canva','app-5':'ai-apps-original.html?v=20261130-22#desktop','vent':'mind-tools-original.html?v=20261130-18#vent','rest':'mind-tools-original.html?v=20261130-18#heart','photo':'mind-tools-original.html?v=20261130-18#studio','gemini':'mind-tools-original.html?v=20261130-18#gbiz','music':'mind-tools-original.html?v=20261130-18#song'};
+const icon=k=>k==='canva'?'<img class="gh-canva-logo" alt="" width="22" height="22" src="./canva-icon.svg">':logos[k]?'<img class="gh-logo" alt="" src="'+logos[k]+'">':'';
+const refRoute={'generator':'work-original.html?v=20261130-24#gen','design':'work-original.html?v=20261130-24#room','entry-progplan':'work-original.html?v=20261130-24#plan','entry-program':'work-original.html?v=20261130-24#journal','channel':'work-original.html?v=20261130-24#promo','project-plan':'projects-original.html?v=20261130-24#dw-plan','project-result':'projects-original.html?v=20261130-24#dw-result','project-impact':'projects-original.html?v=20261130-24#dw-perf','project-promo':'projects-original.html?v=20261130-24#dw-all','guide':'ai-apps-original.html?v=20261130-24#guide','app-0':'ai-apps-original.html?v=20261130-24#gpt','app-1':'ai-apps-original.html?v=20261130-24#gem','app-2':'ai-apps-original.html?v=20261130-24#cla','app-3':'ai-apps-original.html?v=20261130-24#canva','app-5':'ai-apps-original.html?v=20261130-24#desktop','vent':'mind-tools-original.html?v=20261130-24#vent','rest':'mind-tools-original.html?v=20261130-24#heart','photo':'mind-tools-original.html?v=20261130-24#studio','gemini':'mind-tools-original.html?v=20261130-24#gbiz','music':'mind-tools-original.html?v=20261130-24#song'};
 const link=(key,label,cl='')=>'<a class="gh-btn '+cl+'" href="'+(refRoute[key]||'#gh-'+key)+'">'+label+'</a>';
 const btn=(act,text,cls='')=>'<button class="gh-btn '+cls+'" type="button" data-gh="'+act+'">'+text+'</button>';
 function tabbar(key){return make('nav','<b>업무별 프로젝트</b><div>'+tabs.map(([n,k])=>link(k,n,key===k?'gh-sel':'')).join('')+'</div>','gh-tabs');}
@@ -32,7 +32,7 @@ function home(){
  $('.qgrid',mid)?.after(make('div',tools.filter(([, ,k])=>k!=='generator').map(([ic,n,k])=>link(k,'<span class="gh-emoji" aria-hidden="true" data-icon="'+ic+'"></span>'+n,k==='generator'?'gh-accent':'')).join(''),'gh-tools'));
  if(right){
   for(const node of [...right.children])node.hidden=true;
-  right.append(make('div','<h2>AI 앱 활용법</h2>'+link('guide','AI 맞춤 설정 가이드','gh-red')+apps.map(([k,n,d],i)=>link('app-'+i,icon(k)+'<b>'+n+'</b><small>'+d+'</small><span aria-hidden="true">›</span>')).join(''),'gh-apps'));
+  right.append(make('div','<h2>AI 앱 활용법</h2>'+link('guide','AI 맞춤 설정 가이드','gh-red')+apps.map(([k,n,d,r],i)=>link(r||'app-'+i,icon(k)+'<b>'+n+'</b><small>'+d+'</small><span aria-hidden="true">›</span>')).join(''),'gh-apps'));
  }
 }
 function categoryLinks(){

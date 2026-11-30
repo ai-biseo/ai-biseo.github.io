@@ -61,3 +61,21 @@ body :is(button,a):is([data-ai-brand="cla"],[data-ai="cla"],[data-recai="cla"],[
 .gh-generator-primary .chip {background:#F2FAF6!important;color:#21483A!important;border-color:#B9D6C9!important;}
 .gh-generator-primary .chip.on {background:#D1EDE1!important;border-color:#287158!important;color:#173F32!important;box-shadow:inset 0 -2px 0 #287158;}
 
+
+
+/* Common typeface on every screen. Do not restyle lettering inside logos or screenshots. */
+@font-face{font-family:"Pretendard Variable";src:url("./PretendardVariable.woff2") format("woff2");font-weight:45 920;font-style:normal;font-display:swap;}
+:root{--gh-ui-font:"Pretendard Variable","Malgun Gothic","Apple SD Gothic Neo",sans-serif;}
+html body,html body :not(svg,svg *){font-family:var(--gh-ui-font)!important;}
+.gh-apps a .gh-canva-logo,.atabs .at .gh-canva-logo{width:22px;height:22px;flex:none;display:inline-block;object-fit:contain;margin-inline:2px;}
+
+/* Prompt generator only: pale question bars use navy ink; active choices use white. */
+#app .view:has(.gh-generator-primary) .qrow .qb {
+ background:#e4f4ef!important;color:#122d4d!important;border:1px solid #b5d6cb!important;box-shadow:none!important;flex-wrap:wrap;
+}
+#app .view:has(.gh-generator-primary) .qrow .qb :is(b,small,em) {color:#122d4d!important;}
+#app .view:has(.gh-generator-primary) .qrow .qb i {color:#fff!important;background:#24536a!important;}
+#app .view:has(.gh-generator-primary) .qrow .chip:not(.on) {background:#f6fcfa!important;color:#122d4d!important;border-color:#b6d2cc!important;}
+#app .view:has(.gh-generator-primary) .qrow .chip.on {background:#24536a!important;color:#fff!important;border-color:#24536a!important;box-shadow:none!important;font-weight:650!important;}
+#app .view:has(.gh-generator-primary) .qrow .chip.on :is(b,span,small) {color:inherit!important;}
+#app .view:has(.gh-generator-primary) .qrow .chip:focus-visible {outline:2px solid #122d4d;outline-offset:2px;}
