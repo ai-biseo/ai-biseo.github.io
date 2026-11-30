@@ -706,6 +706,11 @@ mark,.out mark,.pbox mark,.docv mark,.jxpv mark,.bb mark,.d-table mark,.pane mar
 .work-settings{border:1px solid #dce8e1;border-radius:9px;padding:6px 9px;margin:6px 0;background:#f7faf8}
 .work-settings .dt-r{margin:3px 0}.work-settings summary{cursor:pointer;font-weight:700}.work-settings .dlab{display:flex;flex-wrap:wrap}.work-settings .dlab input{width:68px;max-width:100%}
 .view .pane .bd{min-width:0}.mfx-left .mfx-info{margin-block:4px}.mfx-it th{width:99px}
+</style><style id="group-home-prompt-edit">
+.work-pbar{gap:5px;flex-wrap:wrap}.work-pbar .btn{min-height:32px;padding:4px 8px}.work-phelp{margin:0;padding:5px 12px 7px;color:#496556;font-size:12px}
+.work-pedit{padding:5px 12px 12px;display:grid;gap:5px}.work-pedit label{font-size:13px;font-weight:700;color:#315143}.work-pedit textarea{display:block;width:100%;min-height:220px;height:clamp(220px,43vh,430px);resize:vertical;padding:9px 10px;border:1px solid #a5c3b5;border-radius:8px;font:inherit;font-size:14px;line-height:1.55;color:#1d352b}.work-pedit button{justify-self:start}.work-pedit textarea:focus-visible{outline:2px solid #358667;outline-offset:2px}
+.work-pout{overflow-wrap:anywhere}.mfx-left .mfx-info{margin-top:7px!important}.mfx-left .mfx-mini{margin-block:3px}.mfx-left .qb{margin-bottom:3px}.mfx-left .mfx-settings{margin-top:4px}
+#R .work-pout mark,#R .docv mark{text-decoration:underline solid #ba4037 1px;text-underline-offset:2px;background:transparent!important;font-weight:650!important}
 </style></head><body><div class="wrap"><header class="work-nav"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></header><main id="app"></main></div><div class="toast" id="toast"></div><script>/* 2026.11.29 기흥 v2 · 엔터 한 칸 입력 개편 (v2: 오른쪽 입력칸에 왼쪽 항목 줄과 맞춘 연한 가로줄)
    - 왼쪽 항목 라벨 + 오른쪽 하나의 큰 textarea(엔터로 줄바꿈) + 가상 예시 넣기
    - 계획서·일지 공통 구조, 오른쪽 상단 서식 보기 / 결재란·서명란 / 항목 빼기·추가
@@ -1064,8 +1069,7 @@ mark,.out mark,.pbox mark,.docv mark,.jxpv mark,.bb mark,.d-table mark,.pane mar
     var b = B();
     var h = '<div class="mfx-left">' +
       '<div class="ptabs"><button class="pt' + (pl ? '' : ' on') + '" onclick="S.pl=0;S.xt=0;save();render()">프로그램 계획서</button>' +
-      '<button class="pt' + (pl ? ' on' : '') + '" onclick="S.pl=1;S.xt=0;save();render()">프로그램 일지</button></div>' +
-      v2table('plan');
+      '<button class="pt' + (pl ? ' on' : '') + '" onclick="S.pl=1;S.xt=0;save();render()">프로그램 일지</button></div>';
 
     /* 1. 어떤 사업인가요? — 박스 전체 연한 노란색 */
     h += '<div class="mfx-q1">' +
@@ -1097,6 +1101,7 @@ mark,.out mark,.pbox mark,.docv mark,.jxpv mark,.bb mark,.d-table mark,.pane mar
       '<div class="mfx-mini"><b>활동 종류</b><select onchange="v2kd(this.value)" aria-label="활동 종류">' +
       KN.map(function (k, i) { return '<option value="' + i + '"' + ((S.manualKind?S.kd:workKind()) === i ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('') +
       '</select></div></div></div>';
+    h += v2table('plan');
     var cc=sgc(), pk='pl'+pl;
     h += '<div class="work-settings"><b>서식 설정</b>' + apprPanel() + '</div>' +
       '<div class="work-settings" id="work-extra"></div>';
@@ -1463,6 +1468,7 @@ const RSTKEYS={
  room:[]
 };
 function v2reset(){
+ if(VIEW==='gen'||VIEW==='room'){workPrompts.delete(workPromptKey());delete S.reason;delete S.evidence;delete S.nextAct;}
  const ks=(RSTKEYS[VIEW]||[]).concat(/^(plan|promo|gen)$/.test(VIEW)?['workBiz','workBizOpen','pnameOpen','manualKind','observed','prepNote','support','staff','tel','more','actualEval','b','p','custom','name']:[]);
  ks.forEach(k=>{delete S[k];delete S[k+'O'];delete S[k+'X']});
  if(VIEW==='gen')Object.keys(S).forEach(k=>{if(/^go\d+_\d+/.test(k))delete S[k]});
@@ -1487,6 +1493,40 @@ function view(title,leftBody,rightFn){leftBody=leftBody.replace('%%IBOX%%',ibox(
 
 /* ================= 홈 ================= */
 const SV={mail:'<path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/>',mega:'<path d="M3 11v2l13 5V6L3 11z"/><path d="M16 9a3 3 0 0 1 0 6"/><path d="M6 13v4h3"/>',heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',fire:'<path d="M12 21c4 0 6-3 6-6 0-4-3-6-4-9-1 3-3 4-3 4s-1-2-1-4c-3 2-4 6-4 9 0 3 2 6 6 6z"/>',leaf:'<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19 13 11"/>',link:'<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v6H4V6h6"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',sprout:'<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 14c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'};
+const workPrompts = new Map();
+const workPromptApps={gpt:['ChatGPT','https://chatgpt.com/'],gem:['제미나이','https://gemini.google.com/app'],cla:['Claude','https://claude.ai/new']};
+function workPromptState(k){
+  if(!workPrompts.has(k))workPrompts.set(k,{open:false,edited:undefined,auto:''});
+  return workPrompts.get(k);
+}
+function workPromptKey(){return VIEW==='gen'?'gen:'+S.gt:VIEW==='room'?'room:'+S.p3.k:'';}
+function workPromptPanel(k,title,src,preview){
+  const st=workPromptState(k);st.auto=plain(src);
+  const altered=st.edited!==undefined, labels=Object.entries(workPromptApps);
+  return '<div class="bar work-pbar"><span class="t">'+esc(title)+'</span>'+
+    '<button type="button" class="btn" aria-expanded="'+st.open+'" onclick="workPromptEdit()">'+(st.open?'수정 닫기':'직접 수정')+'</button>'+
+    '<button type="button" class="btn p" onclick="workPromptUse()">복사</button>'+
+    labels.map(([id,[name]])=>'<button type="button" class="btn" onclick="workPromptUse(\''+id+'\')">'+aimark(id,name)+' <span>열기</span></button>').join('')+'</div>'+
+    '<p class="work-phelp" aria-live="polite" id="work-phelp">'+(altered?'내가 수정한 문구가 복사돼요. 선택값을 바꿔도 수정본이 유지됩니다.':'프롬프트를 먼저 확인하세요. AI를 열면 복사한 내용을 Ctrl+V로 붙여넣으세요.')+'</p>'+
+    (st.open?'<div class="work-pedit"><label for="work-prompt-edit">프롬프트 수정</label><textarea spellcheck="false" id="work-prompt-edit" oninput="workPromptInput(this)">'+esc(altered?st.edited:st.auto)+'</textarea>'+
+    '<button type="button" class="btn" onclick="workPromptRestore()">자동 작성 내용으로 되돌리기</button></div>':
+    '<div class="out work-pout">'+(altered?esc(st.edited):preview)+'</div>');
+}
+function workPromptEdit(){const st=workPromptState(workPromptKey());st.open=!st.open;RIGHT();if(st.open)document.getElementById('work-prompt-edit')?.focus();}
+function workPromptInput(el){workPromptState(workPromptKey()).edited=el.value;document.getElementById('work-phelp').textContent='내가 수정한 문구가 복사돼요. 선택값을 바꿔도 수정본이 유지됩니다.';}
+function workPromptRestore(){const st=workPromptState(workPromptKey());if(st.edited!==undefined&&!window.confirm('직접 수정한 내용을 지우고 자동 작성 내용으로 되돌릴까요?'))return;st.edited=undefined;RIGHT();document.getElementById('work-prompt-edit')?.focus();}
+async function workPromptUse(which){
+ const st=workPromptState(workPromptKey()), t=st.edited??st.auto, dest=workPromptApps[which];
+ if(!t.trim()){toast('복사할 문구를 입력해 주세요.');return;}
+ let okay=false;
+ try{const a=document.createElement('textarea');a.style.cssText='position:fixed;left:-20000px;top:0';a.value=t;document.body.append(a);a.select();okay=document.execCommand('copy');a.remove();}catch(e){}
+ if(!okay){
+    try{await navigator.clipboard.writeText(t);okay=true;}catch(e){}
+ }
+ if(!okay){toast('복사할 수 없어요. 직접 수정 창에서 문구를 선택해 복사해 주세요.');return;}
+ if(dest){toast('복사했어요. '+dest[0]+'에서 Ctrl+V로 붙여넣으세요.');window.open(dest[1],'_blank','noopener,noreferrer');}
+ else toast('복사했어요.');
+}
 const xe = s => String(s).replace(/[⟦⟧]/g,'').replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function wRun(text,{bold,size}={}){
   const rpr=`<w:rPr><w:rFonts w:ascii="맑은 고딕" w:eastAsia="맑은 고딕" w:hAnsi="맑은 고딕"/>${bold?"<w:b/>":""}${size?`<w:sz w:val="${size}"/><w:szCs w:val="${size}"/>`:""}</w:rPr>`;
@@ -2020,11 +2060,11 @@ VIEWS.room=()=>{const P=S.p3;if(!DTASKS[P.k])P.k=0;const t=DTASKS[P.k],sv=pSel(P
   `<div class="chips">${g.o.map((o,i)=>`<button class="chip${(g.m?sv[g.k].includes(i):sv[g.k]===i)?' on':''}" onclick="pPick('${g.k}',${i})">${E(o)}</button>`).join('')}</div>`+
   `<input class="pgx" value="${E(sv['x'+g.k]||'')}" placeholder="${FR&&g.k==='b'?'기타 재료 직접 입력 (예: 오징어, 부추, 스팸)':'목록에 없으면 직접 입력 (비워 둬도 돼요)'}" oninput="pX('${g.k}',this.value)">`}).join('');
  return view('프롬프트 디자인실',
- `<div class="qb qb-pick"><i>✦</i><b>무엇을 해 볼까요?</b><small>하나를 고르면 아래 질문이 바뀌어요</small></div><div class="rgrid">${DTASKS.map((x,i)=>`<button class="${P.k==i?'on':''}" onclick="S.p3.k=${i};save();render()"><b>${E(x.t)}</b><span>${E(x.s)}</span></button>`).join('')}</div>
+ `<div class="qb qb-pick"><i>✦</i><b>무엇을 해 볼까요?</b><small>하나를 고르면 아래 질문이 바뀌어요</small></div><div class="rgrid gh-room-choices" role="group" aria-label="프롬프트 종류">${DTASKS.map((x,i)=>`<button class="${P.k==i?'on':''}" type="button" aria-pressed="${P.k==i}" onclick="S.p3.k=${i};save();render()"><b>${E(x.t)}</b></button>`).join('')}</div>
  ${grp}
  ${FR?'':qbar(++n,'더 알려 주실 것이 있나요?',0)+`<textarea class="pgta" placeholder="${E(t.ph)}" oninput="S.p3.text=this.value;save();RIGHT()">${E(P.text||'')}</textarea>`}`, 
  ()=>{if(FR)return `<div class="bar"><span class="t">추천 메뉴</span><span class="sub2">＋를 누르면 레시피가 나와요 · 기타 재료도 반영돼요</span></div><div class="out" style="white-space:normal"><div class="fr-list">${fHtml()}</div></div>`;
-  const tx=pText();return aiBar(t.t+' 프롬프트',()=>tx)+`<div class="out jxpv">${pHtml().replace(/\n\n/g,'\n')}</div>`})};
+  const tx=pText();return workPromptPanel('room:'+P.k,t.t+' 프롬프트',tx,pHtml().replace(/\n\n/g,'\n'))}).replace('<div class="view">','<div class="view gh-room-view"><style>.view.gh-room-view {gap:11px} .view.gh-room-view .gh-room-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-block:1px 7px} .view.gh-room-view .gh-room-choices button{min-height:37px;min-width:0;padding:5px 7px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;border-radius:8px} .view.gh-room-view .gh-room-choices button b{font-size:15px;font-weight:750;overflow-wrap:anywhere} .view.gh-room-view .gh-room-choices button:focus-visible{outline:2px solid #1b765e;outline-offset:2px} .view.gh-room-view .qb-pick{margin-block:3px 4px;padding-block:5px} @media(min-width:901px){.view.gh-room-view{grid-template-columns:minmax(350px,44%) minmax(0,1fr)}} @media(max-width:460px){.view.gh-room-view .gh-room-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>')};
 </script><script>/* 2026.11.26 맞춤형 프롬프트 생성 개편: 종류별 선택 → 사용자 의도 질문 → 구성안 → 시안 2개 → 완성 */
 (function(){
 let _qn=0;
@@ -2097,6 +2137,22 @@ const GEN=[
   f:[['name','행사명'],['date','일시'],['place','장소'],['tel','전화번호']],
   q:['첨부한 레퍼런스에서 특히 마음에 드는 부분은 어디인가요?','바꾸고 싶은 점(색·분위기)이 있나요?','꼭 들어가야 할 글자는 무엇인가요?'],
   steps:['첨부한 이미지는 고른 "참고할 것"만 참고하고, 그림·글자·로고·인물은 새로 만들어. 베끼기 금지.','참고한 점과 새로 바꾼 점을 표로 먼저 보여 주고, 서로 다른 시안 2개를 만들어 줘.','고른 시안으로 완성하고 한글 오타·날짜·전화번호를 확인해 줘.']}
+ ,{t:'사업계획서',role:'장애인 공동생활가정 사업기획 실무자',
+  opt:[['계획 범위',['연간 사업','신규 사업','단기 사업']],['제출처',['내부 결재','지자체','후원·공모 기관']]],
+  f:[['name','사업명'],['date','사업 기간'],['people','대상·인원'],['place','장소'],['pbud','예산'],['reason','필요성·근거'],['act','추진할 활동']],
+  q:['입주자가 직접 선택한 내용과 필요한 지원은 무엇인가요?','기존 사업과 달라지는 내용이나 확인할 기관 기준은 무엇인가요?','계획 수치·예산·평가 자료의 근거를 알려 주세요.'],
+  steps:['기관 서식이 있으면 항목·순서·표를 유지하고, 없으면 필요성 → 목적·목표 → 대상·기간 → 세부 운영 → 예산 → 안전·접근성 → 평가 순서로 작성해 줘.','일정표와 예산표를 만들고, 입주자 선택과 지원 인력을 구분해 줘.','확정값과 제안값을 구분하고, 비어 있는 부분은 [확인 필요]로 표시해 줘.']},
+ {t:'결과보고서',role:'장애인 공동생활가정 사업 결과보고서 작성 실무자',
+  opt:[['보고 범위',['단일 활동','회기별 프로그램','연간 사업']],['근거 자료',['참여 기록','지출·증빙','관찰·소감','성과 지표']],['제출처',['내부 결재','지자체','후원·공모 기관']]],multi:[1],
+  f:[['name','사업명'],['date','실제 운영 기간'],['people','실제 참여 인원'],['act','실제 진행 내용'],['pbud','예산·실제 지출'],['evidence','관찰·성과 근거'],['nextAct','보완할 점']],
+  q:['계획 대비 실제 진행 횟수와 참여 인원을 확인할 자료가 있나요?','예산과 실제 지출을 비교할 수 있나요?','참여 소감·변화 중 실제로 기록된 사실과 전달 동의가 있는 자료는 무엇인가요?'],
+  steps:['기관 서식이 있으면 그대로 쓰고, 없으면 개요 → 운영 실적 → 예산 집행 → 확인된 결과 → 보완점 → 증빙 순서로 작성해 줘.','계획과 실적 및 차이를 비교표로 정리해 줘. 수치가 없으면 달성률을 임의로 계산하지 마.','실제 관찰과 해석을 구분하고, 증빙 없는 반응은 [확인 필요]로 표시해 줘.']},
+ {t:'홍보물',role:'장애인 공동생활가정 홍보물 기획자',
+  opt:[['홍보물 종류',['통합 홍보물','카드뉴스','포스터·전단지','인포그래픽','소식지']],['올리는 곳',['홈페이지','네이버 블로그','인스타그램','카카오톡·문자','시설 게시판']],['가장 크게',['행사명','일시·장소','신청 방법','핵심 성과']]],size:1,sty:1,
+  f:[['name','행사명·제목'],['date','일시'],['place','장소'],['people','대상·인원'],['apply','신청 방법'],['tel','문의'],['act','전할 내용']],
+  q:['독자가 가장 먼저 알아야 할 내용은 무엇인가요?','사용 가능한 사진·로고와 공개 동의 범위를 알려 주세요.','어떤 채널에 올릴지와 신청 마감이 정해졌나요?'],
+  steps:['고른 종류에 맞춰 제목·본문·사진 자리·다음 행동을 먼저 정리해 줘. 통합 홍보물은 공통 내용과 매체별 바꾸는 부분을 나눠 줘.','색과 배치가 다른 시안 2개를 제안한 뒤 선택을 기다려 줘.','선택한 안에 일시·장소·문의와 글자 대비를 검토해 줘. 실명이나 확인되지 않은 성과는 넣지 마.']}
+
 ];
 function gopt(i,j,o,multi){const k='go'+i+'_'+j;return multi?mchips(k,o):chips(k,o)}
 VIEWS.gen=()=>{_qn=0;S.gt=S.gt??0;if(S.gt>=GEN.length)S.gt=0;const G=GEN[S.gt],i=S.gt;
@@ -2125,7 +2181,7 @@ ${G.steps.map((x,n)=>(n+2)+'단계. '+x).join('\n')}
 [필수] 장애인을 도움받는 사람이 아니라 ${M('활동의 주인공')}으로 · 큰 글씨·고대비·쉬운 말 · 모르는 칸은 [확인 필요]로 표시 · 시기(${G_SEA[S.gs]})에 맞는 색·소재
 [금지] 지어낸 숫자·날짜·이름 · 동정·시혜적 표현 · 실제 이용자 얼굴·실명·연락처 · 다른 기관 로고·캐릭터 베끼기
 진행 중 확인이 필요한 수치·자료는 나에게 확인한 뒤 진행해.`;
-  return outBox(G.t+' 프롬프트',t)})};
+  return workPromptPanel('gen:'+i,G.t+' 프롬프트',t,fmt(tight(t)))})};
 if(typeof VIEW!=='undefined'&&VIEW==='gen')render();
 })();
 </script><script>/* 2026.11.26 홍보·안내: 블로그 길게+오른쪽 3칸, 이미지류는 맞춤형 프롬프트로 */

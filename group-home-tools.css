@@ -158,3 +158,36 @@ body.home-mode .ghome:has(.gh-tools) .gcols>section:nth-child(2) .gh-tools>.gh-b
 .gh-category-links>b{font-size:13px;color:#245648}
 .gh-category-links>div{display:flex;flex-wrap:wrap;gap:5px}
 .gh-category-links .gh-btn{min-height:31px;font-size:12px}
+
+/* Compact chrome for native minutes and logs; document exports use their own styles. */
+.gh-legacy-doc{gap:6px}
+.gh-legacy-doc .fbar,.gh-legacy-doc .fbar-btns{gap:4px 6px}
+.gh-legacy-doc .fbar h2{font-size:1.12rem;min-width:6em}
+.gh-legacy-doc .fbar .back,.gh-legacy-doc .fbar-btns .pill{min-height:34px;padding-inline:8px;border-width:1px;font-size:.84rem}
+.gh-legacy-doc .fstat{font-size:.81rem;line-height:1.38}
+.gh-legacy-doc .fsplit{gap:8px}
+.gh-legacy-doc #fin,.gh-legacy-doc #fpv{min-width:0;padding:8px;border-radius:11px}
+.gh-legacy-doc #fin{gap:6px}
+.gh-legacy-doc .fgrid{gap:5px 7px}
+.gh-legacy-doc #fin .field label{font-size:.86rem}
+.gh-legacy-doc #fin .field input:not([type=checkbox]):not([type=radio]),.gh-legacy-doc .fgrid .mic{min-height:36px;height:36px;padding-block:4px}
+.gh-legacy-doc .fgrid .mic{width:34px}
+.gh-legacy-doc #fin textarea[data-fk],.gh-legacy-doc #fin textarea.wz-area{block-size:42px;min-height:42px;padding:4px 8px;font-size:max(.9rem,14px);line-height:1.45;box-sizing:border-box;overflow-y:hidden;resize:none}
+.gh-legacy-doc .fmemo-box,.gh-legacy-doc .wiz,.gh-legacy-doc .wiz-more{padding:6px 8px;margin-bottom:3px;gap:6px}
+.gh-legacy-doc .wiz-more summary{padding:3px 0}
+.gh-legacy-doc .wiz-more-in,.gh-legacy-doc .wz-step{gap:5px;margin-top:5px;padding-bottom:5px}
+.gh-legacy-doc .ftabs{gap:4px}
+.gh-legacy-doc .ftabs button{min-height:36px;border-width:1px;border-radius:8px;font-size:.86rem}
+.gh-legacy-doc #fpreview{padding:10px;line-height:1.45}
+.gh-legacy-doc #fpreview .d-title{margin:0 0 7px;padding-bottom:4px;border-bottom:1px solid #bd655d}
+.gh-legacy-doc #fpreview .d-table th,.gh-legacy-doc #fpreview .d-table td{padding:3px 5px;border-width:1px;white-space:pre-wrap;overflow-wrap:anywhere}
+.gh-legacy-doc #fpreview .d-table th{min-width:3.6em}
+.gh-legacy-doc #fpreview .d-gap{height:.42em}
+.gh-legacy-doc .gh-export{margin:0 0 4px;padding:3px;gap:4px}
+.gh-legacy-doc .gh-export .gh-btn{min-height:32px}
+@media(min-width:900px){.gh-legacy-doc .fsplit{grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr)}}
+@media(max-width:520px){
+ .gh-legacy-doc #fin textarea[data-fk],.gh-legacy-doc #fin textarea.wz-area{font-size:16px}
+ .gh-legacy-doc #fpreview{padding:7px}
+ .gh-legacy-doc #fpreview .d-table td,.gh-legacy-doc #fpreview .d-table th{padding:3px 4px}
+}

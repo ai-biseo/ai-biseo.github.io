@@ -18,7 +18,7 @@ const modes=[
 ];
 function make(tag,html='',cls=''){const e=document.createElement(tag);if(cls)e.className=cls;e.innerHTML=html;return e;}
 const icon=k=>logos[k]?'<img class="gh-logo" alt="" src="'+logos[k]+'">':'';
-const refRoute={'generator':'work-original.html?v=20261130-11#gen','design':'work-original.html?v=20261130-11#room','entry-progplan':'work-original.html?v=20261130-11#plan','entry-program':'work-original.html?v=20261130-11#journal','channel':'work-original.html?v=20261130-11#promo','project-plan':'projects-original.html?v=20261130-11#dw-plan','project-result':'projects-original.html?v=20261130-11#dw-result','project-impact':'projects-original.html?v=20261130-11#dw-perf','project-promo':'projects-original.html?v=20261130-11#dw-all','guide':'ai-apps-original.html?v=20261130-13#guide','app-0':'ai-apps-original.html?v=20261130-13#gpt','app-1':'ai-apps-original.html?v=20261130-13#gem','app-2':'ai-apps-original.html?v=20261130-13#cla','app-3':'ai-apps-original.html?v=20261130-13#canva','app-5':'ai-apps-original.html?v=20261130-13#desktop','vent':'mind-tools-original.html?v=20261130-11#vent','rest':'mind-tools-original.html?v=20261130-11#heart','photo':'mind-tools-original.html?v=20261130-11#studio','gemini':'mind-tools-original.html?v=20261130-11#gbiz','music':'mind-tools-original.html?v=20261130-11#song'};
+const refRoute={'generator':'work-original.html?v=20261130-14#gen','design':'work-original.html?v=20261130-14#room','entry-progplan':'work-original.html?v=20261130-14#plan','entry-program':'work-original.html?v=20261130-14#journal','channel':'work-original.html?v=20261130-14#promo','project-plan':'projects-original.html?v=20261130-14#dw-plan','project-result':'projects-original.html?v=20261130-14#dw-result','project-impact':'projects-original.html?v=20261130-14#dw-perf','project-promo':'projects-original.html?v=20261130-14#dw-all','guide':'ai-apps-original.html?v=20261130-14#guide','app-0':'ai-apps-original.html?v=20261130-14#gpt','app-1':'ai-apps-original.html?v=20261130-14#gem','app-2':'ai-apps-original.html?v=20261130-14#cla','app-3':'ai-apps-original.html?v=20261130-14#canva','app-5':'ai-apps-original.html?v=20261130-14#desktop','vent':'mind-tools-original.html?v=20261130-11#vent','rest':'mind-tools-original.html?v=20261130-11#heart','photo':'mind-tools-original.html?v=20261130-11#studio','gemini':'mind-tools-original.html?v=20261130-11#gbiz','music':'mind-tools-original.html?v=20261130-11#song'};
 const link=(key,label,cl='')=>'<a class="gh-btn '+cl+'" href="'+(refRoute[key]||'#gh-'+key)+'">'+label+'</a>';
 const btn=(act,text,cls='')=>'<button class="gh-btn '+cls+'" type="button" data-gh="'+act+'">'+text+'</button>';
 function tabbar(key){return make('nav','<b>업무별 프로젝트</b><div>'+tabs.map(([n,k])=>link(k,n,key===k?'gh-sel':'')).join('')+'</div>','gh-tabs');}
@@ -59,9 +59,41 @@ function signatureSettings(){
  if(heading?.matches('.ad-h')&&heading.textContent.includes('결재란·서명란'))left.append(heading,wrapper);
  else left.append(wrapper);
 }
+/* Only native meeting/record forms; never resize AI prompt editors or exported files. */
+const compactRecordForms=new Set(['hoeui','program','gwanchal','sangdam','gyoyuk']);
+const growRecordSelector='#fin textarea[data-fk], #fin textarea.wz-area';
+const recordWidths=new WeakMap();
+function resizeRecordMemo(el){
+ if(!el.matches(growRecordSelector)||!el.closest('.gh-legacy-doc')||!el.getClientRects().length)return;
+ el.style.height='auto';
+ if(!el.value){el.style.removeProperty('height');return;}
+ const styles=getComputedStyle(el), edges=parseFloat(styles.borderTopWidth)+parseFloat(styles.borderBottomWidth);
+ el.style.height=Math.ceil(el.scrollHeight+edges)+'px';
+}
+const recordLayout=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{
+ for(const {target,contentRect} of entries){
+  const w=contentRect.width;
+  if(w===recordWidths.get(target))continue;
+  recordWidths.set(target,w);
+  target.querySelectorAll(growRecordSelector).forEach(resizeRecordMemo);
+ }
+}):null;
+function compactLegacyRecords(){
+ const id=location.hash.slice(6), page=app.querySelector(':scope > .fpage');
+ if(!location.hash.startsWith('#form-')||!compactRecordForms.has(id)||!page||!page.querySelector('#fpreview'))return;
+ if(!page.classList.contains('gh-legacy-doc')){
+  page.classList.add('gh-legacy-doc');
+  if(recordLayout){recordLayout.disconnect();const input=page.querySelector('#fin');if(input)recordLayout.observe(input);}
+ }
+ page.querySelectorAll(growRecordSelector).forEach(resizeRecordMemo);
+}
+app.addEventListener('input',e=>{if(e.target instanceof HTMLTextAreaElement)resizeRecordMemo(e.target);});
+app.addEventListener('toggle',e=>{if(e.target.open&&e.target.closest('.gh-legacy-doc'))e.target.querySelectorAll(growRecordSelector).forEach(resizeRecordMemo);},true);
+window.addEventListener('resize',()=>app.querySelectorAll(growRecordSelector).forEach(resizeRecordMemo));
 function adapter(){
  if($('.gh-new',app))return;
  signatureSettings();
+ compactLegacyRecords();
  for(const a of app.querySelectorAll('a[href],button[data-ai],button[data-recai],button[data-myfai]')){
   const k=a.dataset.ai||a.dataset.recai||a.dataset.myfai||modes.find(([k,n,u])=>a.href?.startsWith(new URL(u).origin+'/'))?.[0];
   if(k&&logos[k]&&!a.querySelector('img,svg')){
