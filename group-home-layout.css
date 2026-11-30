@@ -79,3 +79,56 @@ html body,html body :not(svg,svg *){font-family:var(--gh-ui-font)!important;}
 #app .view:has(.gh-generator-primary) .qrow .chip.on {background:#24536a!important;color:#fff!important;border-color:#24536a!important;box-shadow:none!important;font-weight:650!important;}
 #app .view:has(.gh-generator-primary) .qrow .chip.on :is(b,span,small) {color:inherit!important;}
 #app .view:has(.gh-generator-primary) .qrow .chip:focus-visible {outline:2px solid #122d4d;outline-offset:2px;}
+
+
+/* Home-only hierarchy: destination names stand out; ordinary copy stays light. */
+body #app .ghome :is(.gh-tabs a,.gh-tabs a b,.gboard .bd-btn,.gboard .bd-btn b,.qgrid button,.qgrid a,.qgrid button b,.qgrid a b,.gh-tools a,.gh-apps a,.gh-apps a b,.gh-tools a b,.bd-up button) {font-weight:750!important;}
+body #app .ghome .gh-apps small{font-weight:500!important;}
+body #app .ghome .gboard .bd-btn{color:#183a30!important;}
+.gh-home-app-icon,.atabs .at .gh-home-app-icon{display:inline-block;width:21px;height:21px;flex:none;color:#164454;vertical-align:middle;}
+.gh-apps :is(.gh-logo,.gh-canva-logo){width:22px!important;height:22px!important;flex:none}
+.atabs .at .gh-home-app-icon{width:24px;height:24px}
+
+/* Marker backgrounds only, not panel, button, badge, or comparison table colors. */
+body mark:not(:is(#R .work-pout mark,#R .docv mark)),
+body #dw-body mark.hl,
+body .jx :is(.jx-pv,.jx-msg pre) .o,body #jx-p-pv .o,body .jx .jx-legend .lo {
+ background:linear-gradient(transparent 49%,#ffe35e 49%)!important;color:#192d2a!important;
+}
+
+/* Compact controls, with whitespace where the reassurance and action are read. */
+#v-heart #h2-tool{padding:10px 12px!important;}
+#v-heart #h2-tool .htabs{margin:0 auto 8px!important;gap:8px!important;}
+#v-heart #h2-tool .htabs button{min-height:35px!important;padding:4px 7px!important;gap:5px!important;font-size:13px!important;line-height:1.2!important;border-radius:10px!important;}
+#v-heart #h2-tool .htabs .htab-t{font-size:13px!important;}
+#v-heart #h2-tool .htabs .htab-ic{width:24px!important;height:24px!important;}
+#v-heart #h2-tool .hk{margin:3px 0!important;}
+#v-heart #h2-tool .hcols{gap:14px;align-items:start;min-height:0;}
+#v-heart #h2-tool .hcols #h2-in{min-height:60px!important;height:65px!important;font-size:13px!important;padding:7px 9px!important;resize:vertical;}
+#v-heart #h2-tool .hcols .hk-m{margin:4px 0!important;font-size:13px!important;}
+#v-heart #h2-tool #h2-mood{gap:4px!important;}
+#v-heart #h2-tool #h2-mood button,#v-heart #h2-tool .hcols .mic{padding:3px 8px!important;font-size:12.5px!important;min-height:26px!important;margin:0!important;line-height:1.3!important;}
+#v-heart #h2-tool .hcols .warn{font-size:12px!important;margin-block:5px!important;}
+#v-heart #h2-out.five{padding:10px 12px!important;}
+#v-heart #h2-out.five h4{margin:0 0 9px!important;}
+#v-heart #h2-out.five>p{margin:0 0 8px!important;font-size:13.5px!important;line-height:1.5!important;white-space:normal;}
+#v-heart #h2-out .rest-row{margin:10px 0 6px!important;padding:8px 0 0;gap:9px!important;border-top:1px solid #e1d6c8;}
+#v-heart #h2-out .rest-row svg.zz{width:75px!important;height:80px!important;}
+#v-heart #h2-out .rest-row p.rest{flex:1 1 142px;min-width:0;font-size:13px!important;line-height:1.5!important;border-radius:10px;}
+#v-heart #h2-out .rest-next{font-size:12px!important;}
+#v2-tool .sgrid>div:first-child :is(.lvbtns,#v2-cats,.vsg){gap:4px!important;}
+#v2-tool .sgrid>div:first-child :is(.lvbtns,#v2-cats,.vsg) button {font-size:12.5px!important;line-height:1.3!important;padding:4px 7px!important;min-height:25px!important;}
+#v2-tool #v2-emp .v3 {white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:14px!important;line-height:1.55!important;padding:7px 9px!important;margin:0 0 7px!important;}
+#v2-tool #v2-emp p {font-size:13.5px!important;line-height:1.55!important;margin:8px 0 0!important;}
+#v2-tool .zzv{gap:7px!important;}
+#v2-tool .zzv-f{width:120px!important;height:131px!important;}
+#v2-tool .zzv-f svg{width:121px!important;height:132px!important;}
+@media(min-width:900px){
+ #v-heart #h2-tool .hcols{grid-template-columns:minmax(0,0.83fr) minmax(0,1.17fr)!important;}
+ #v2-tool.fitbox>.sgrid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;}
+}
+@media(max-width:640px){
+ #v-heart #h2-tool .htabs button{flex-direction:row!important;min-height:39px!important;padding:4px 5px!important;gap:4px!important;}
+ #v-heart #h2-tool .htabs .htab-ic{width:17px!important;height:17px!important;}
+ #v-heart #h2-tool .htabs .htab-t{font-size:12px!important;line-height:1.18;word-break:keep-all;overflow-wrap:anywhere;}
+}
