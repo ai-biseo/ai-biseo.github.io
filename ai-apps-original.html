@@ -2571,7 +2571,7 @@ const current=render;render=function(){const result=current.apply(this,arguments
 </style>
 <style id="gh-official-source-style">
 #R .gh-source-hint{margin:0;font-size:13px;color:#41554c}
-#R .gh-overview-source{position:relative;display:flex;flex-direction:column;border:1px solid #EADFCF;border-radius:13px;background:#fff;min-width:0}
+#R .gh-overview-source{position:relative;display:flex;flex-direction:column;border:1px solid #EADFCF;border-radius:13px;background:#fff;min-width:0;padding-bottom:7px}
 #R .gh-overview-source:hover{border-color:#d7ad85}
 #R .gh-overview-head{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:7px 8px;border-radius:12px 12px 0 0;background:#F3F9F5;border-bottom:1px solid #E4EEE7;min-width:0}
 #R .gh-overview-head>.ovc{display:inline-flex;align-items:center;gap:5px;flex:1 1 92px;min-width:0;max-width:100%;border:0;border-radius:5px;background:transparent}
@@ -2581,12 +2581,17 @@ const current=render;render=function(){const result=current.apply(this,arguments
 #R .gh-overview-head>.ovc .ovi svg{width:15px;height:15px}
 #R .gh-overview-head>.ovc b{font-size:14px;color:#1d2826;overflow-wrap:anywhere}
 #R .gh-overview-head>.badge{flex:none}
-#R .gh-overview-source>.gh-overview-link{position:relative;z-index:2;display:inline-block;align-self:flex-end;max-width:calc(100% - 20px);min-height:24px;padding:2px 0;margin:6px 10px 7px;border:0;border-radius:0;background:transparent;color:#ab2525;font-size:12px;font-weight:750;text-align:right;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;line-height:1.45;overflow-wrap:anywhere}
+#R .gh-overview-source>.gh-overview-link{position:relative;z-index:2;display:inline-block;align-self:flex-end;max-width:calc(100% - 20px);min-height:24px;padding:2px 0;margin: auto 10px 0;border:0;border-radius:0;background:transparent;color:#ab2525;font-size:12px;font-weight:750;text-align:right;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;line-height:1.45;overflow-wrap:anywhere}
 #R .gh-overview-source>.gh-overview-link:hover{color:#831b1b;background:transparent}
 #R .gh-source-link:focus-visible{outline:2px solid #92562d;outline-offset:2px}
-#R .gh-overview-source table{width:100%;border-collapse:collapse;font-size:13.5px}
-#R .gh-overview-source th{width:54px;background:#FFF4EA;color:#B5541E;font-weight:800;text-align:center;padding:6px 4px;border-top:1px solid #F3E6D6;vertical-align:top}
-#R .gh-overview-source td{padding:6px 8px;border-top:1px solid #F3E6D6;line-height:1.45;color:#263331;vertical-align:top}
+#R .ovg{align-items:stretch}
+#R .gh-overview-source table,#R .gh-overview-source tbody,#R .gh-overview-source tr{display:block;width:100%;min-width:0}
+#R .gh-overview-source table{font-size:13.5px;margin:0 0 5px}
+#R .gh-overview-source tr{padding:6px 10px}
+#R .gh-overview-source tr+tr{border-top:1px solid #ecf0ee}
+#R .gh-overview-source th,#R .gh-overview-source td{display:block;width:auto;padding:0;border:0;text-align:left;background:none;overflow-wrap:anywhere}
+#R .gh-overview-source th{color:#35534a;font-size:12px;line-height:1.4;font-weight:750;margin-bottom:2px}
+#R .gh-overview-source td{line-height:1.45;color:#263331}
 #R a.gh-source-link:not(.gh-overview-link){font-weight:600;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;color:#412e22}
 @media(max-width:520px){#R .ovg{grid-template-columns:1fr}}
 </style>
