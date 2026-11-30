@@ -1385,11 +1385,20 @@ main,.wrap>section,#v-drawer,#v-vent,#v-heart{background:transparent!important}
 #dw-body .src tr.req{border-left-color:#D93025!important;background:#FFF3F1!important}
 #dw-body .reqck{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:4px;background:#D93025;color:#fff;font-size:12px;font-weight:900;margin-right:6px;vertical-align:-3px}
 #dw-body .note,#dw-body .gh-l #dw-in p{font-size:12.5px!important}
-</style></head><body><main class="wrap"><div id="v-drawer">
-  <div class="vbar"><button type="button" class="vback" data-home>← 업무도우미</button><h2 id="dw-h">업무 프로젝트</h2><span class="tag" id="dw-tag">ChatGPT 프로젝트로 따라 만들기</span><span class="sp"></span><button type="button" class="btn mini" id="dw-swap">홍보물 프로젝트로 ›</button></div>
+
+/* Group-home project input only: preserve the reference workflow and output panels. */
+#v-drawer .gh-home-center{display:flex;justify-content:center;margin:4px 0 8px}
+#v-drawer .gh-home-center .vback{border:1px solid #24584a;background:#24584a;color:#fff;font-weight:800;border-radius:22px;padding:7px 16px;min-height:36px}
+#v-drawer .gh-home-center .vback:focus-visible{outline:3px solid #e79f43;outline-offset:3px}
+#dw-in .gh-project-program{display:grid;gap:5px;min-width:0;width:100%;margin:0}
+#dw-in .gh-project-program select{width:100%;height:auto;min-height:33px;padding:4px 6px}
+#dw-in .gh-project-program .gh-source-links{margin:0;line-height:1.4;overflow-wrap:anywhere}
+#dw-in .gh-project-program .gh-source-links a{color:#17614b;text-decoration:underline}
+</style><style>.extra-work-nav{display:flex;gap:10px;justify-content:center;padding:8px 12px}.extra-work-nav a,.extra-work-nav button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 18px;border:1px solid #176450;border-radius:12px;background:#fff;color:#164a3c;font:800 15px inherit;text-decoration:none;cursor:pointer}.extra-work-nav a{font-weight:800}</style></head><body><nav class="extra-work-nav" aria-label="페이지 이동"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></nav><main class="wrap"><div id="v-drawer">
+  <div class="gh-home-center"><button type="button" class="vback" data-home>← 업무도우미 처음으로</button></div><div class="vbar"><h2 id="dw-h">업무 프로젝트</h2><span class="tag" id="dw-tag">ChatGPT 프로젝트로 따라 만들기</span><span class="sp"></span><button type="button" class="btn mini" id="dw-swap">홍보물 프로젝트로 ›</button></div>
   <div class="dw-tabs" id="dw-tabs" role="tablist"></div>
   <div class="dw-in" id="dw-in">
-    <label>사업명<input class="f1" id="dw-biz" value="일상생활 지원"></label>
+    <label id="gh-project-biz-label">사업명<input class="f1" id="dw-biz" value="일상생활 지원"></label>
     <label>대상<input class="f1" id="dw-who" value="공동생활가정 이용자"></label>
     <label id="dw-seas-w">계절<select class="f1" id="dw-seas"><option>봄</option><option>여름</option><option>가을</option><option>겨울</option></select></label>
     <p>바꾸면 아래 지침과 프롬프트가 모두 같이 바뀌어요.</p>
@@ -1449,7 +1458,7 @@ var DW=[
   ctx:'올해 {사업} 사업계획서를 써',
   base:'지침 기본 항목(사업개요·세부추진계획·추진 일정·예산)',q:5,
   rules:['목표치는 전년도 실적과 지역 여건에서 근거를 찾아 제안하고, [제안값]이라고 표시해.','예산은 승인액이 자료에 없으면 산출식(수량×단가×횟수)만 쓰고 금액은 [확인 필요]로 둬.','문체는 개조식 공문체(~함, ~임)로 써.'],
-  src:[['우리 기관 올해 사업계획서 서식','항목과 순서를 그대로 맞춰 줘서 제출용에 가까워져요'],['올해 사업지침 (2026 가족사업안내 해당 장)','올해 바뀐 기준을 반영해요'],['평가지침·평가지표','평가에서 점수 받는 항목을 빠뜨리지 않아요'],['전년도 사업계획서','우리 시설 말투와 구성을 이어받아요'],['전년도 결과보고서·평가 결과','성과와 지적사항을 올해 계획에 반영해요'],['실적 집계·만족도 결과','목표치를 근거 있게 잡아요'],['지역 현황 자료 (인구·이용 가구 등)','왜 필요한 사업인지 설득력이 생겨요']],
+  src:[['우리 기관 올해 사업계획서 서식','항목과 순서를 그대로 맞춰 줘서 제출용에 가까워져요'],['올해 사업지침 (2026 장애인복지시설 사업안내 제Ⅲ권 공동생활가정 해당 장)','올해 바뀐 기준을 반영해요'],['평가지침·평가지표','평가에서 점수 받는 항목을 빠뜨리지 않아요'],['전년도 사업계획서','우리 시설 말투와 구성을 이어받아요'],['전년도 결과보고서·평가 결과','성과와 지적사항을 올해 계획에 반영해요'],['실적 집계·만족도 결과','목표치를 근거 있게 잡아요'],['지역 현황 자료 (인구·이용 가구 등)','왜 필요한 사업인지 설득력이 생겨요']],
   no:'이름·연락처가 담긴 명단, 상담 기록 원본, 주민번호, 계좌번호 → 집계표나 이름 뺀 요약으로 대신해요.',
   ask:'소스에서 사업계획서 서식, 전년도 결과보고서를 확인했어요. 평가지침이 있으면 성과지표를 더 정확히 잡을 수 있어요(없어도 진행할게요).\n\n1. 사업개요부터 시작할게요. 질문 3가지만 드릴게요.\n① 올해 운영 기간은 언제인가요?\n② 신규 사업인가요, 계속 사업인가요?\n③ 올해 특히 바꾸고 싶은 점이 있나요?',
   more:[['목표 점검','목표와 성과지표만 평가지침 기준으로 다시 점검해 줘. 근거가 약한 목표는 표시해 줘.'],['예산 검산','예산 표의 합계와 산출식을 다시 계산해서 맞지 않는 곳을 표로 알려 줘.']],
@@ -1879,7 +1888,7 @@ dwRender=function(){_dwRender1109();var w=$('#dw-who');if(w&&w.parentNode)w.pare
 
 /* ===== 2026.11.09 수정 4: 우리 시설 서식을 소스 1순위로, 나만의 프롬프트에 역프롬프트 4가지(서식·우수사례·홍보지·프로젝트 자료) ===== */
 (function(){
- var S={plan:['우리 시설 사업계획서 서식','항목·순서·표를 그대로 맞춰요. 없으면 2026 지침 기본 서식(서식2-1 등)을 넣어요 (꼭 넣기)'],
+ var S={plan:['우리 시설 사업계획서 서식','항목·순서·표를 그대로 맞춰요. 없으면 관할 지자체·공모기관의 해당 공고 첨부양식을 확인해요 (꼭 넣기)'],
   result:['우리 시설 결과보고서 서식','항목·순서·표를 그대로 맞춰요. 없으면 2026 지침 기본 서식(서식3-1 등)을 넣어요 (꼭 넣기)'],
   perf:['우리 시설 성과보고서 서식','항목과 순서를 그대로 맞춰요. 없으면 지침 기본 서식을 넣어요 (꼭 넣기)'],
   oper:['우리 시설 운영보고서 서식','항목과 순서를 그대로 맞춰요. 없으면 지침 월별 실적 서식을 넣어요 (꼭 넣기)'],
@@ -2225,4 +2234,42 @@ dwInstr=function(d){var h=_dwInstr1109b(d);if(!d.fullT&&!d.full)return h;return 
  var hh=location.hash.slice(1);
  if(hh==='doc'||hh==='pr'||/^dw-/.test(hh)){try{go(hh);}catch(e){}}else if(drawer&&!drawer.hidden)try{dwRender();}catch(e){}
 })();
-</script><script>document.addEventListener('click',function(e){if(e.target.closest('[data-home]')){e.preventDefault();go('home');}});if(!location.hash)go('dw-plan');window.addEventListener('hashchange',()=>go(location.hash.slice(1)||'dw-plan'));</script></body></html>
+</script><script>document.addEventListener('click',function(e){if(e.target.closest('[data-home]')){e.preventDefault();go('home');}});if(!location.hash)go('dw-plan');window.addEventListener('hashchange',()=>go(location.hash.slice(1)||'dw-plan'));</script>
+<script>
+(function(){
+ var choices=[
+ ['일상생활 지원',['일상생활 지원','개인위생 관리','식생활 관리(장보기·요리)','의생활 관리(세탁·옷 정리)','가사 관리(청소·정리)','건강 관리']],
+ ['사회적응·지역사회 이용',['사회적응활동 지원','대중교통 이용(버스·지하철)','편의시설 이용(마트·카페)','공공기관 이용','금융기관 이용']],
+ ['직업생활 지원',['직업생활 적응 지원','직업상담 및 직업교육','출퇴근 연습','직장생활 및 대인관계 지원']],
+ ['자립생활·개인별 지원',['금전관리(용돈·지출기록)','기초학습 지원(읽기·쓰기·수계산)','안전관리 교육','생활 목표 및 개인별 지원']],
+ ['여가·문화 활동',['여가활동 참여','영화관·박물관 이용','체육·걷기 활동','지역사회 체험·문화 나들이']]
+ ];
+ var panel=document.createElement('div');panel.className='gh-project-program';
+ var input=document.getElementById('dw-biz'),manual=document.getElementById('gh-project-biz-label');
+ panel.innerHTML='<label for="gh-project-program">공동생활가정 사업·프로그램</label><select id="gh-project-program" class="f1">'+choices.map(function(g){return '<optgroup label="'+esc(g[0])+'">'+g[1].map(function(x){return '<option value="'+esc(x)+'">'+esc(x)+'</option>';}).join('')+'</optgroup>';}).join('')+'<option value="">직접 입력</option></select>'+
+ '<p class="gh-source-links">운영 사례: <a href="https://ycsupport.or.kr/business04" target="_blank" rel="noopener">양천해누리복지관</a> · <a href="https://www.myongdo.or.kr/business/business10.php" target="_blank" rel="noopener">명도복지관</a><br>공동생활가정 기준: <a href="https://www.law.go.kr/법령/장애인복지법시행규칙" target="_blank" rel="noopener">장애인복지법 시행규칙 별표 5</a> · <a href="https://www.jwkkps.or.kr/m/bbs/board.php?bo_table=4_5_1_1&amp;wr_id=222" target="_blank" rel="noopener">2026 장애인복지시설 사업안내</a></p>';
+ manual.before(panel);
+ var sel=panel.querySelector('select'),chosen='일상생활 지원',written='',other=input.value,wasScoped=false;
+ var old=dwRender;
+ dwRender=function(){
+  var scoped=DWT==='plan'||DWT==='result';
+  if(scoped!==wasScoped){
+   if(scoped){other=input.value;input.value=chosen||written;}
+   else {if(!chosen)written=input.value;input.value=other;}
+   wasScoped=scoped;
+  }
+  panel.hidden=!scoped;panel.style.display=scoped?'grid':'none';
+  manual.hidden=scoped&&!!chosen;manual.style.display=manual.hidden?'none':'';
+  return old.apply(this,arguments);
+ };
+ sel.value=chosen;
+ sel.addEventListener('change',function(){
+  if(!chosen)written=input.value;
+  chosen=sel.value;input.value=chosen||written;
+  dwRender();
+  if(!chosen)input.focus();
+ });
+ dwRender();
+})();
+</script>
+</body></html>

@@ -153,3 +153,5 @@ body.home-mode .ghome:has(.gh-tools) .gcols>section:nth-child(2) .gh-tools>.gh-b
 .gh-guide-jump{margin-top:5px;background:#fff;min-height:28px;font-size:12px}
 .gh-branded-link>.gh-logo,.gh-branded-link>b>.gh-logo{margin-inline-end:5px;vertical-align:-4px}
 .gh-tip>summary>.gh-logo{vertical-align:-4px}
+#sgbox.sgbox:has(+.gh-export){margin:0 0 8px;font-size:.9rem}
+#sgbox.sgbox:has(+.gh-export) .sg-head{margin-bottom:4px}
