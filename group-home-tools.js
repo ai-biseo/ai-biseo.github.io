@@ -35,8 +35,33 @@ function home(){
   right.append(make('div','<h2>AI 앱 활용법</h2>'+link('guide','AI 맞춤 설정 가이드','gh-red')+apps.map(([k,n,d],i)=>link('app-'+i,icon(k)+'<b>'+n+'</b><small>'+d+'</small><span aria-hidden="true">›</span>')).join(''),'gh-apps'));
  }
 }
+function categoryLinks(){
+ const routes=[
+  ['promo',[['channel','블로그·인스타·홈페이지 홍보글'],['project-promo','통합 홍보물 프로젝트']]],
+  ['life',[['entry-progplan','프로그램 계획서'],['entry-program','프로그램 일지']]]
+ ];
+ for(const [cat,links] of routes){
+  const page=$('#app > .cat-'+cat);
+  if(!page||!page.classList.contains('fade')||page.classList.contains('tpage')||$('.gh-category-links',page))continue;
+  const head=$(':scope > .page-head',page), list=$(':scope > .list',page);
+  if(!head||!list)continue;
+  const nav=make('nav','<b>업무 서식·프로젝트 바로가기</b><div>'+links.map(([key,label])=>link(key,label)).join('')+'</div>','gh-category-links');
+  nav.setAttribute('aria-label','업무 서식·프로젝트 바로가기');
+  head.after(nav);
+ }
+}
+function signatureSettings(){
+ const box=$('#sgbox',app), left=$('#fin, .tsplit > .tin',app);
+ if(!box||!left||!left.contains(box))return;
+ const wrapper=box.closest('.tin > div:not(.sgbox)')||box;
+ if(wrapper===left.lastElementChild)return;
+ const heading=wrapper.previousElementSibling;
+ if(heading?.matches('.ad-h')&&heading.textContent.includes('결재란·서명란'))left.append(heading,wrapper);
+ else left.append(wrapper);
+}
 function adapter(){
  if($('.gh-new',app))return;
+ signatureSettings();
  for(const a of app.querySelectorAll('a[href],button[data-ai],button[data-recai],button[data-myfai]')){
   const k=a.dataset.ai||a.dataset.recai||a.dataset.myfai||modes.find(([k,n,u])=>a.href?.startsWith(new URL(u).origin+'/'))?.[0];
   if(k&&logos[k]&&!a.querySelector('img,svg')){
@@ -52,20 +77,11 @@ function adapter(){
  ];
  for(const [sel,label] of candidates)for(const node of app.querySelectorAll(sel)){
   if(sel==='#outs .out-text'&&node.closest('.out-item'))continue;
-  const signature=node.querySelector(':scope > .d-sign'), approval=node.querySelector(':scope > .d-appr');
-  if(signature&&(approval?signature.previousElementSibling!==approval:signature!==node.firstElementChild)){
-   if(approval)approval.after(signature);else node.prepend(signature);
-  }
   // Position outside the result so rerenders cannot make the toolbar part of exported content.
   if(node.previousElementSibling?.classList.contains('gh-export'))continue;
   const bar=actions(false,()=>B.read(node,label),null,true,()=>structure(node,label));
   node.before(bar);
-  if(['fpreview','ad-paper','plan-pv'].includes(node.id)){
-   const syncHead=()=>{const box=document.getElementById('sgbox');if(box&&!node.contains(box)&&box.nextElementSibling!==bar)bar.before(box);};
-   syncHead();
-   const head=document.getElementById('sgbox');const help=head?.querySelector('.sg-head span');if(help&&help.textContent.includes('맨 아래'))help.textContent='서식 상단에 결재란과 서명란을 배치해요';
-   const opt=head?.querySelector('.check-mini span');if(opt&&opt.textContent.includes('맨 아래'))opt.textContent='상단에 날짜·작성자 (서명) 넣기';
-  }
+
  }
 }
 function actions(ai, read, native, files=true, structured=null){
@@ -162,8 +178,6 @@ function structure(node,label){
   if(el.children.length){for(const c of el.children)parse(c);}else if(t)blocks.push({t:'p',text:t});
  }
  parse(node);
- const sig=blocks.findIndex(b=>b.t==='sign');
- if(sig>=0){const sign=blocks.splice(sig,1)[0];blocks.splice(blocks[0]?.t==='approval'?1:0,0,sign);}
  return blocks;
 }
 function structuredPDF(name,blocks){
@@ -457,7 +471,7 @@ let currentHash;
 function sync(){
  if(currentHash!==location.hash){currentHash=location.hash;if(routeNew())return;}
  if(location.hash.startsWith('#gh-')&&$('.gh-new',app))return;
- home();adapter();
+ home();categoryLinks();adapter();
 }
 window.addEventListener('hashchange',()=>{currentHash=null;sync();});
 new MutationObserver(()=>{if(!$('#app'))return;sync();}).observe(app,{childList:true,subtree:true});

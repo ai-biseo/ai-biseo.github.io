@@ -1452,7 +1452,20 @@ footer{background:#2E3B37!important}
 }
 
 #v-vent .vbar .hreset{margin-left:auto;flex:none;border:1px solid #CBD9D2;background:#fff;color:#3D5A50;border-radius:999px;padding:5px 13px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
-#v-vent .vbar .hreset:hover{background:#EEF5F1;border-color:#2F6B56;color:#17503E}</style><style>.extra-work-nav{display:flex;gap:10px;justify-content:center;padding:8px 12px}.extra-work-nav a,.extra-work-nav button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 18px;border:1px solid #176450;border-radius:12px;background:#fff;color:#164a3c;font:800 15px inherit;text-decoration:none;cursor:pointer}.extra-work-nav a{font-weight:800}</style></head><body><nav class="extra-work-nav" aria-label="페이지 이동"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></nav><header class="top"><div class="wrap"><span class="ghb"><i>AI</i> 공동생활가정 AI 업무도우미</span></div></header><main class="wrap"><div id="v-vent" hidden>
+#v-vent .vbar .hreset:hover{background:#EEF5F1;border-color:#2F6B56;color:#17503E}</style><style>.extra-work-nav{display:flex;gap:10px;justify-content:center;padding:8px 12px}.extra-work-nav a,.extra-work-nav button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 18px;border:1px solid #176450;border-radius:12px;background:#fff;color:#164a3c;font:800 15px inherit;text-decoration:none;cursor:pointer}.extra-work-nav a{font-weight:800}</style><style id="group-home-vent-questions">
+#v2-tool .sgrid>div:first-child>label.l,#v2-tool .sgrid>div:first-child>.row label.l{
+ display:block;background:#f8eadf;color:#482b1c;border-left:3px solid #e0a477;border-radius:5px;padding:5px 8px;margin:8px 0 6px;font-weight:750;
+}
+#v2-tool .sgrid>div:first-child>label[for="v2-in"],#v2-tool .sgrid>div:first-child>.row label.l{background:#e9f3ee;color:#203e35;border-left-color:#83b5a3}
+#v2-cats{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+#v2-cats button{border:1px solid #d7e7df;border-radius:7px;background:#edf6f0;color:#27433a;cursor:pointer;padding:5px 9px;font:inherit;font-weight:700}
+#v2-cats button:nth-child(2n){background:#fbefe6;border-color:#ecd6c6;color:#503428}
+#v2-cats button.on{background:#fcdfc6;border-color:#bd692e;color:#45220e}
+#v2-cats button:focus-visible{outline:2px solid #276f5d;outline-offset:2px}
+#v2-sit .vsg[hidden],#h2-tool.tab-b #pr-wrap{display:none!important}
+#pr-wrap .pr-stage{position:absolute;inset:0;height:auto;min-height:0;pointer-events:none;background:none}
+#pr-wrap .pr-msg,#pr-wrap .pr-acts{position:relative}
+</style></head><body><nav class="extra-work-nav" aria-label="페이지 이동"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></nav><header class="top"><div class="wrap"><span class="ghb"><i>AI</i> 공동생활가정 AI 업무도우미</span></div></header><main class="wrap"><div id="v-vent" hidden>
   <div class="vbar"><button type="button" class="vback" data-home>← 업무도우미</button><h2><img src="https://dubaero.kr/img/giheung/fire.svg" alt="" style="width:30px;height:auto;vertical-align:-6px;margin-right:6px">빡침 번역기</h2><span class="tag">같이 빡치고, 숨 고르고, 순화까지</span></div>
   <div class="old-tool" style="display:none" aria-hidden="true">
   <div class="tool">
@@ -1493,7 +1506,7 @@ footer{background:#2E3B37!important}
         <label class="l">1. 지금 빡침 지수는?</label>
         <div class="lvbtns lv3" id="v2-lv"></div>
         <label class="l">2. 어떤 상황인가요? (누르면 바로 같이 빡쳐 줘요)</label>
-        <div id="v2-sit"></div>
+        <div id="v2-cats" class="v2-cats" role="group" aria-label="상황 분류"></div><div id="v2-sit"></div>
         <label class="l" for="v2-in">3. 무슨 일이 있었나요? (말이나 글로 털어놓기)</label>
         <div class="mic-row"><button type="button" class="mic" data-for="v2-in"><svg class="i" viewbox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg><span>눌러서 말하기</span></button><span class="mic-st" id="st-v2-in"></span></div>
         <textarea class="f" id="v2-in" placeholder="예) 준비물 안내를 세 번이나 했는데 또 빈손으로 왔어요."></textarea>
@@ -2189,6 +2202,14 @@ var SITS=[
   {"n": "영수증·증빙 누락", "in": "정산하려는데 담당자가 영수증을 안 줘서 집행이 막혔어요.", "who": "동료·다른 팀", "emp": "숫자 하나 안 맞으면 정산이 다 멈추니 속이 타죠.", "fact": "[사업명] 정산에 필요한 [영수증·증빙]이 아직 제출되지 않았습니다.", "rule": "증빙이 없으면 집행을 인정받을 수 없습니다.", "ask": "[날짜]까지 원본을 [담당자]에게 전달해 주세요.", "firm": "기한을 넘기면 해당 금액은 정산에서 빠질 수 있습니다."},
   {"n": "시스템 먹통", "in": "마감 날인데 정보시스템이 먹통이라 입력을 못 하고 있어요.", "who": "상위 기관·지자체", "emp": "마감은 오늘인데 화면만 빙글빙글 돌면 미치죠.", "fact": "오늘 [시스템명] 접속 오류로 [자료명] 입력이 지연되고 있어 연락드립니다.", "rule": "[시간]부터 오류가 계속되어 화면 사진을 첨부합니다.", "ask": "마감 기한을 [날짜]까지 늘려 주실 수 있을까요?", "firm": "복구되는 대로 바로 입력하겠습니다."}]]];
 SITS.push.apply(SITS,[["시설장·결재",[{"n":"시설장님마다 결재 기준이 달라요","in":"시설장님께 프로그램 지출 결재를 올렸는데, 지난번에 안내받은 양식과 다른 양식으로 다시 올리래요.","who":"상사·결재권자","emp":"기준이 바뀌면 공들여 준비한 문서를 다시 써야 해서 힘이 빠지죠.","fact":"[사업명] 지출 결재 서류의 수정 요청을 확인했습니다.","rule":"집행 전에 적용할 기준과 양식을 먼저 확인하고 싶습니다.","ask":"이번 건에 적용할 양식과 필수 항목을 알려 주시면 [시간]까지 반영해 다시 올리겠습니다.","firm":"다음 건부터 같은 기준으로 준비할 수 있도록 기준을 공유해 주시면 감사하겠습니다."},{"n":"결재는 멈췄는데 장보기는 내일","in":"공동 장보기 물품 구입 결재가 며칠째 멈춰 있어요. 내일 활동인데 제가 또 재촉해야 해요.","who":"상사·결재권자","emp":"준비 시간은 줄어드는데 결재를 재촉하는 것까지 맡으니 속이 타죠.","fact":"내일 [활동명] 물품 구입에 필요한 [문서명]의 결재 상태를 확인드립니다.","rule":"구입·준비 시간 확보를 위해 [시간]까지 처리 여부를 알아야 합니다.","ask":"[시간]까지 결재 가능 여부를 알려 주시고, 보완할 내용이 있으면 말씀 부탁드립니다.","firm":"기한 내 처리가 어려우면 승인된 범위에서 가능한 대안을 상의하겠습니다."}]],["보호자·소통",[{"n":"보호자가 밤늦게 개인 번호로 연락해요","in":"입주자 외박 일정 때문에 보호자님이 밤늦게 제 개인 휴대전화로 계속 연락하세요.","who":"이용자·보호자","emp":"입주자를 챙기고 싶은 마음과 퇴근 후 쉬고 싶은 마음이 함께 드는 건 당연해요.","fact":"[외박 일정] 관련해 보내주신 연락을 확인했습니다.","rule":"일정 변경이나 일반 문의는 공동생활가정 공식 연락처로 주시면 교대 근무자도 확인할 수 있습니다.","ask":"[운영시간]에 [공식 연락처]로 변경 내용을 보내 주세요.","firm":"긴급한 연락은 시설에서 안내드린 비상연락망을 이용해 주세요."},{"n":"다른 입주자의 사정까지 알려 달래요","in":"보호자님이 공용공간에서 다툰 다른 입주자의 이름과 개인 사정을 자세히 알려 달라고 하세요.","who":"이용자·보호자","emp":"걱정은 이해하지만 알려 드릴 수 없는 정보까지 요구받으면 마음이 무거워지죠.","fact":"[날짜] 공용공간 이용 중 있었던 일에 대해 문의 주신 내용 확인했습니다.","rule":"개인정보 보호를 위해 다른 입주자의 이름이나 개인 사정은 안내드릴 수 없습니다.","ask":"공유할 수 있는 범위에서 당사자 지원 내용과 이후 확인 절차를 안내드리겠습니다.","firm":"추가 상담이 필요하시면 [공식 연락처]로 편하신 시간을 알려 주세요."}]],["입주자 갈등",[{"n":"거실 TV를 두고 서로 다퉜어요","in":"입주자 두 분이 거실 TV 사용 시간 때문에 서로 화를 냈어요. 교대 전까지 계속 신경이 쓰여요.","who":"입주자","emp":"두 분 이야기를 다 듣고 함께 지낼 방법을 찾느라 마음이 많이 쓰였겠어요.","fact":"오늘 거실에서 TV를 언제 볼지 의견이 달랐어요.","rule":"두 분 모두 좋아하는 방송을 볼 수 있도록 보는 시간을 함께 정해 보려고 해요.","ask":"어떤 방송을 몇 시에 보고 싶은지 한 분씩 얘기해 주실래요?","firm":"오늘 정한 시간을 써 붙여 놓고 불편하면 함께 다시 정해요."},{"n":"개인 물건을 말없이 빌려서 갈등이 생겼어요","in":"한 입주자가 다른 입주자의 개인 물건을 말없이 써서 두 분이 서로 서운해해요.","who":"입주자","emp":"작은 물건 문제처럼 보여도 내 물건을 존중받는 일이라 두 분 모두에게 중요하죠.","fact":"오늘 [물건]을 사용하면서 서로 생각이 달랐어요.","rule":"다른 사람의 물건을 쓰고 싶으면 먼저 물어보기로 해요.","ask":"지금 물건을 돌려주고, 다음에 필요할 때 어떻게 물어보면 좋을지 같이 얘기해 볼까요?","firm":"다시 불편한 일이 생기면 혼자 참지 말고 직원에게 이야기해 주세요."}]],["정산·증빙",[{"n":"공동 장보기 영수증이 없어요","in":"월말 정산인데 공동 장보기 영수증 한 장이 안 보여요. 교대자에게 확인해야 하는데 마감이 코앞이에요.","who":"동료·다른 팀","emp":"한 장 때문에 정산이 멈추면 속은 타고, 서로 탓하지 않으려니 더 힘들죠.","fact":"[날짜] [구입처] 공동 장보기 건의 영수증이 확인되지 않아 메시지 드려요.","rule":"월말 정산 전에 승인 내역과 증빙을 맞춰야 해요.","ask":"영수증이 있는지 [시간]까지 확인해 주세요. 없다면 재발급 가능 여부를 함께 확인해요.","firm":"확인이 늦어지면 현재 확인된 내역과 누락 건을 구분해서 공유할게요."},{"n":"카드결제 내역과 영수증이 달라요","in":"공동생활비 지출 건에서 카드결제 금액과 영수증 금액이 다르게 보여요. 어디서 차이가 났는지 모르겠어요.","who":"동료·다른 팀","emp":"숫자 하나라도 맞아야 하니 차이가 나는 순간부터 머리가 복잡하죠.","fact":"[날짜] [지출건]의 카드결제 금액과 제출된 영수증 금액이 달라 확인 중이에요.","rule":"승인·취소·재결제 여부를 원자료로 확인한 뒤 정산에 반영하려고 해요.","ask":"해당 건 영수증 원본과 결제 변경 내역이 있는지 [시간]까지 알려 주세요.","firm":"확인되기 전까지는 추정 금액을 넣지 않고 미확인 건으로 남겨 둘게요."}]]]);
+var VCAT=['이용자','보호자 소통','업무·결재','시설장 결재'];
+var localCats=VCAT.map(function(name){return [name,[]];});
+[[0, {"n": "활동 준비물이 맞지 않아요", "in": "요리 활동을 시작하려는데 사전에 확인했던 준비물과 다른 물건이 와서 입주자분들이 기다리고 있어요.", "who": "동료·다른 팀", "emp": "기대하며 기다리는 분들이 있는데 지금 와서 준비를 다시 맞추려니 마음이 급하죠.", "fact": "[활동명] 준비물 중 [항목]이 계획과 달라요.", "rule": "현재 준비된 재료로 가능한 활동부터 시작할 수 있는지 확인하고 있어요.", "ask": "[시간]까지 [항목] 준비 가능 여부를 알려 주세요.", "firm": "어려우면 다음 회기에 보완할 부분과 오늘의 대안을 나눠 정리할게요."}], [0, {"n": "지역 나들이를 중간에 쉬고 싶대요", "in": "지역 나들이를 시작했는데 한 입주자는 쉬고 싶고 다른 입주자는 계획대로 계속 가고 싶어 해요.", "who": "입주자", "emp": "같은 활동에서도 원하는 속도가 다를 수 있어요. 한꺼번에 조율하느라 애쓰셨죠.", "fact": "지금 쉬고 싶은 분도 있고 조금 더 둘러보고 싶은 분도 있어요.", "rule": "먼저 잠깐 쉬고, 다음 일정을 함께 정해요.", "ask": "어디서 쉬고 싶은지, 어떤 곳을 더 보고 싶은지 한 가지씩 말해 주실래요?", "firm": "같이 움직이기 어려우면 가능한 선택을 직원과 다시 확인해요."}], [0, {"n": "공동 장보기에서 역할이 겹쳐요", "in": "공동 장보기에서 장바구니를 들고 싶은 입주자가 두 분인데 양보하기 어렵다고 하세요.", "who": "입주자", "emp": "작은 역할 하나에도 각자의 하고 싶은 마음이 있으니 중간에서 조율하기 쉽지 않죠.", "fact": "두 분 모두 장바구니를 들고 싶다고 하셨어요.", "rule": "한 분이 먼저 들고 중간에 바꾸거나 다른 역할을 골라도 돼요.", "ask": "어떤 방법이 더 편한지 한 분씩 말씀해 주실래요?", "firm": "다음 장보기 때도 쓰기 좋게 함께 정한 순서를 기억해 둬요."}], [1, {"n": "귀가 시간이 바뀌었는데 연락이 엇갈려요", "in": "보호자님이 외출 귀가 시간을 바꾸셨는데 교대자와 제가 서로 다른 시간을 알고 있어요.", "who": "이용자·보호자", "emp": "서로 다른 시간을 받으면 기다리는 입주자도, 맞이할 직원도 당황하죠.", "fact": "[날짜] 귀가 시간이 서로 다르게 전달되어 다시 확인드립니다.", "rule": "입주자분과 근무자가 같은 시간을 알고 기다릴 수 있도록 한 곳에 기록하려고 합니다.", "ask": "확정 귀가 시간과 변경 연락을 [공식 연락처]로 알려 주세요.", "firm": "확인한 시간은 당일 교대 근무자에게도 전달하겠습니다."}], [1, {"n": "활동 사진을 단체방에 바로 올려 달래요", "in": "보호자님이 주말 활동 사진을 단체방에 바로 올려 달라고 하시는데 다른 입주자도 함께 찍혀 있어요.", "who": "이용자·보호자", "emp": "좋은 순간을 전하고 싶어도 다른 분의 공개 여부부터 확인해야 해서 신경이 쓰이죠.", "fact": "[활동명] 사진을 요청하신 내용 확인했습니다.", "rule": "다른 입주자가 함께 나온 사진은 공개 범위를 먼저 확인해야 합니다.", "ask": "공유 가능한 사진이나 활동 요약을 확인해서 알려 드리겠습니다.", "firm": "사진 공유가 어려운 경우에는 활동 내용을 짧은 글로 전해 드리겠습니다."}], [2, {"n": "첨부한 줄 알았던 동의서가 빠졌어요", "in": "프로그램 계획서를 냈는데 활동 동의서 첨부가 빠졌다고 문서를 다시 올리래요.", "who": "동료·다른 팀", "emp": "문서를 다 끝냈다고 생각했는데 첨부 하나 때문에 다시 여는 순간 맥이 풀리죠.", "fact": "[활동명] 계획서에 [첨부서류]가 빠져 보완하고 있어요.", "rule": "누락 자료를 확인한 뒤 같은 내용으로 다시 제출할 예정이에요.", "ask": "[시간]까지 확인 가능한 자료와 보완이 필요한 부분을 알려 주세요.", "firm": "다시 올리기 전에 첨부 목록을 함께 대조할게요."}], [2, {"n": "일지에 누가 무엇을 했는지 빠졌어요", "in": "지역사회 활동 일지를 보냈는데 진행 순서와 담당자, 입주자가 직접 한 내용이 빠졌다고 다시 쓰래요.", "who": "동료·다른 팀", "emp": "나름 꼼꼼히 적었는데 무엇을 더 써야 할지 모르겠으면 답답하죠.", "fact": "[활동명] 일지의 진행 기록을 보완하고 있어요.", "rule": "지원한 내용과 입주자분이 직접 한 활동을 구분해서 적으려고 해요.", "ask": "확인한 진행 순서, 역할 분담, 실제 활동 내용만 [시간]까지 알려 주세요.", "firm": "확인 안 된 내용은 추정해서 쓰지 않고 구분해 둘게요."}], [3, {"n": "시설장 결재 전에 거래명세서가 빠졌어요", "in": "시설장님이 지출 사례를 다시 보시고 거래명세표와 지출 사유를 빠뜨렸다고 보완 결재를 올리래요.", "who": "상사·결재권자", "emp": "결재 직전에 빠진 서류를 알게 되면 일정도, 다시 손댈 일도 한꺼번에 떠오르죠.", "fact": "[지출건] 결재 보완 요청을 확인했습니다.", "rule": "거래명세표를 확인하고 지출 목적과 활동의 관계를 보충하겠습니다.", "ask": "추가로 확인해야 할 자료나 수정 내용이 있으면 [시간] 전까지 알려 주세요.", "firm": "확인된 자료만 첨부해 [예정일]에 다시 결재 올리겠습니다."}], [3, {"n": "시설장님 지시에 회의 내용과 다른 부분이 있어요", "in": "시설장님이 프로그램 인원과 진행 시간을 바꾸자고 하셨는데, 이미 회의에서 정하고 입주자에게 안내했어요.", "who": "상사·결재권자", "emp": "이미 안내까지 마쳤는데 새 지시가 생기면 누구에게 어떻게 설명할지 막막해요.", "fact": "[프로그램명] 인원·진행시간 변경 요청을 확인했습니다.", "rule": "현재 회의 결정 내용으로 입주자 안내까지 마쳐 변경 전에 범위를 확인하려고 합니다.", "ask": "변경할 항목과 확정 시간을 알려 주시면 가능한지 확인해 다시 보고드리겠습니다.", "firm": "확정 전에는 혼선이 없도록 추가 안내를 잠시 보류하겠습니다."}]].forEach(function(pair){localCats[pair[0]][1].push(pair[1]);});
+SITS.forEach(function(g){g[1].forEach(function(item){
+ var tab=item.who==='입주자'?0:item.who==='이용자·보호자'?1:item.who==='상사·결재권자'?3:2;
+ localCats[tab][1].push(item);
+});});
+SITS=localCats;
 var FLAT=[];SITS.forEach(function(g){g[1].forEach(function(s){FLAT.push(s);});});
 var CUSS={mild:[
  ['아오, 이건 좀 열받죠! 😤 사람 속 긁기 대회 나가면 금메달 따겠네.','어휴, 듣기만 해도 한숨이 푹 나와요 😮‍💨 이건 화날 만해요.','이건 진짜 얄밉다! 😑 속으로 열 번은 참으셨겠다.','아니 왜 그래요 진짜! 😠 제가 다 서운하네.'],
@@ -2270,7 +2291,10 @@ function msg(){var _ft=cur<0?ecFact($('#v2-in').value,!/가족|지인|이웃/.te
   var h=$('#v2-aph');if(h)h.textContent=(ap+1)+'. '+AP[ap][0];apTabs();}
 function all(fresh){emp(fresh);msg();}
 var lb=$('#v2-lv');LV3.forEach(function(v,i){var b=el('button',i===L?'on':'','<span class="e">'+v[1]+'</span>'+esc(v[0]));b.type='button';b.onclick=function(){L=i;lb.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});all(true);};lb.appendChild(b);});
-var sb=$('#v2-sit'),idx=0;SITS.forEach(function(g){var w=el('div','vsg','<span class="vsg-h">'+esc(g[0])+'</span>');var o=el('div','opts vsit');g[1].forEach(function(s){var i=idx++;var b=el('button',i===cur?'on':'',esc(s.n));b.type='button';b.title=s.in;b.onclick=function(){cur=i;sb.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});$('#v2-in').value=s.in;$('#v2-who').value=s.who;all(true);};o.appendChild(b);});w.appendChild(o);sb.appendChild(w);});
+var sb=$('#v2-sit'), catbox=$('#v2-cats'), catButtons=[],catPanels=[],idx=0;
+function chooseCat(k){catButtons.forEach(function(btn,i){btn.setAttribute('aria-pressed',i===k?'true':'false');btn.classList.toggle('on',i===k);catPanels[i].hidden=i!==k;});}
+SITS.forEach(function(g,gi){var w=el('div','vsg');w.id='v2-category-'+gi;
+var cb=el('button',null,esc(g[0]));cb.type='button';cb.setAttribute('aria-controls',w.id);cb.onclick=function(){chooseCat(gi);};catButtons.push(cb);catPanels.push(w);catbox.appendChild(cb);var o=el('div','opts vsit');g[1].forEach(function(s){var i=idx++;var b=el('button',i===cur?'on':'',esc(s.n));b.type='button';b.title=s.in;b.onclick=function(){chooseCat(gi);cur=i;sb.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});$('#v2-in').value=s.in;$('#v2-who').value=s.who;all(true);};o.appendChild(b);});w.appendChild(o);sb.appendChild(w);});chooseCat(0);
 var tmr;$('#v2-in').addEventListener('input',function(){var v=this.value.trim();var hit=FLAT.findIndex(function(s){return s.in===v;});if(hit<0&&cur>=0){cur=-1;sb.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});}clearTimeout(tmr);tmr=setTimeout(function(){all(true);},350);});
 ['v2-who','v2-how'].forEach(function(id){$('#'+id).addEventListener('change',msg);});
 $('#v2-flav').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(!b)return;FL=b.dataset.f;this.querySelectorAll('[data-f]').forEach(function(x){x.classList.toggle('on',x===b);});all(true);});
@@ -2885,35 +2909,6 @@ document.head.insertAdjacentHTML('beforeend','<style id="zz-css">'
   var T=document.getElementById('h2-tool');
   if(!T||document.getElementById('pr-wrap'))return;
 
-  var FIG='<svg viewBox="0 0 200 210" aria-hidden="true">'+
-   '<defs><radialGradient id="pfH" cx="38%" cy="30%" r="72%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".62" stop-color="#FFF8EE"/><stop offset="1" stop-color="#F0DAC0"/></radialGradient></defs>'+
-   '<ellipse class="pf-shadow" cx="100" cy="201" rx="40" ry="5.5" fill="#000" opacity=".09"/>'+
-   '<g class="pf-bodywrap">'+
-    '<g class="pf-legL"><path d="M86 142 L82 190" stroke="#4C5A54" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse cx="77" cy="192" rx="9.5" ry="5" fill="#4C5A54"/></g>'+
-    '<g class="pf-legR"><path d="M114 142 L118 190" stroke="#4C5A54" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse cx="123" cy="192" rx="9.5" ry="5" fill="#4C5A54"/></g>'+
-    '<g class="pf-armL"><path d="M78 104 L54 132" stroke="#4C5A54" stroke-width="7.4" stroke-linecap="round" fill="none"/><circle cx="54" cy="132" r="8.6" fill="#FFEFDC" stroke="#4C5A54" stroke-width="3"/></g>'+
-    '<g class="pf-armR"><path d="M122 104 L146 132" stroke="#4C5A54" stroke-width="7.4" stroke-linecap="round" fill="none"/><circle cx="146" cy="132" r="8.6" fill="#FFEFDC" stroke="#4C5A54" stroke-width="3"/></g>'+
-    '<path class="pf-torso" d="M100 92 C118 92 127 108 127 127 C127 145 115 153 100 153 C85 153 73 145 73 127 C73 108 82 92 100 92Z" fill="#FFEFDC" stroke="#4C5A54" stroke-width="3"/>'+
-    '<path d="M100 118 c-6 0 -9 4 -9 8 c0 5 6 8 9 8 c3 0 9 -3 9 -8 c0 -4 -3 -8 -9 -8z" fill="#FFE9D2" opacity=".85"/>'+
-    '<g class="pf-head">'+
-     '<path d="M100 30 q-2 -9 5 -12 q-1 8 -5 12z" fill="#7BC67E" stroke="#3E8E4A" stroke-width="1.4"/>'+
-     '<path d="M100 33 q5 -8 12 -7 q-4 7 -12 7z" fill="#9BD89A" stroke="#3E8E4A" stroke-width="1.4"/>'+
-     '<circle cx="100" cy="67" r="40" fill="url(#pfH)" stroke="#3E4E48" stroke-width="3.4"/>'+
-     '<ellipse cx="84" cy="48" rx="10" ry="5.4" fill="#fff" opacity=".95"/>'+
-     '<circle cx="85.5" cy="67" r="6.2" fill="#3A2A20"/><circle cx="114.5" cy="67" r="6.2" fill="#3A2A20"/>'+
-     '<circle cx="87.6" cy="64.4" r="2.1" fill="#fff"/><circle cx="116.6" cy="64.4" r="2.1" fill="#fff"/>'+
-     '<ellipse cx="72" cy="82" rx="7.4" ry="4.4" fill="#FF9EAE" opacity=".78"/><ellipse cx="128" cy="82" rx="7.4" ry="4.4" fill="#FF9EAE" opacity=".78"/>'+
-     '<path class="pf-mouth" d="M90 84 q10 13 20 0z" fill="#E8697D" stroke="#C24A5A" stroke-width="1.6" stroke-linejoin="round"/>'+
-    '</g>'+
-   '</g>'+
-   '<g class="pf-sparkles" fill="#F7C873" stroke="#DFA331" stroke-width="1.2">'+
-    '<path class="pf-s1" d="M36 42 l3.4 7.6 7.6 1 -5.6 5.4 1.4 7.6 -6.8 -3.6 -6.8 3.6 1.4 -7.6 -5.6 -5.4 7.6 -1z"/>'+
-    '<path class="pf-s2" d="M166 58 l2.8 6.4 6.4 1 -4.6 4.4 1 6.4 -5.6 -3 -5.6 3 1 -6.4 -4.6 -4.4 6.4 -1z"/>'+
-    '<path class="pf-s3" d="M54 122 l2.2 5 5 .9 -3.6 3.5 .8 5 -4.4 -2.4 -4.4 2.4 .8 -5 -3.6 -3.5 5 -.9z"/>'+
-   '</g>'+
-   '<g class="pf-rays" stroke="#F2A93B" stroke-width="3.4" stroke-linecap="round" opacity="0"><path d="M100 4 v9"/><path d="M44 20 l6 8"/><path d="M156 20 l-6 8"/></g>'+
-  '</svg>';
-
   var ITEMS=[
    {t:'민원을 차분히 넘겼어요',m:'thumb',
     h:'차분함이 진짜 실력이에요!',
@@ -2947,15 +2942,15 @@ document.head.insertAdjacentHTML('beforeend','<style id="zz-css">'
 
   var wrap=document.createElement('div');
   wrap.className='praise';wrap.id='pr-wrap';
-  wrap.innerHTML='<div class="pr-hd"><span class="em">🌟</span><b>나 잘했어요! 칭찬하기</b><small>오늘 해낸 일을 고르면 칭찬이 춤추며 나와요</small></div>'+
+  wrap.innerHTML='<div class="pr-hd"><span class="em">🌟</span><b>나 잘했어요! 칭찬하기</b><small>오늘 해낸 일을 고르면 나를 위한 칭찬이 나와요</small></div>'+
    '<div class="pr-body"><div class="pr-left">'+
     '<div class="pr-l">오늘 내가 해낸 일 <small>여러 개 골라도 좋아요</small></div>'+
     '<div class="pr-chips" id="pr-chips"></div>'+
     '<input class="pr-in" id="pr-mine" placeholder="직접 쓰기 (예: 웃으면서 하루를 마무리했어요)">'+
     '<p class="pr-note">칭찬은 나만 보는 거예요. 누구에게도 보내지 않아요.</p>'+
    '</div><div class="pr-card" id="pr-card" data-m="idle">'+
-    '<div class="pr-stage"><div class="pr-hearts" id="pr-hearts"></div><div class="pr-fig" id="pr-fig">'+FIG+'</div></div>'+
-    '<div class="pr-msg" id="pr-msg"><b>오늘의 나, 먼저 안아 주기</b><p class="ph">왼쪽에서 오늘 해낸 일을 골라 보세요.<br>칭찬이 춤추며 나와요 💛</p></div>'+
+    '<div class="pr-stage"><div class="pr-hearts" id="pr-hearts"></div></div>'+
+    '<div class="pr-msg" id="pr-msg"><b>오늘의 나, 먼저 안아 주기</b><p class="ph">왼쪽에서 오늘 해낸 일을 골라 보세요.<br>나를 위한 칭찬이 나와요 💛</p></div>'+
     '<div class="pr-acts"><button type="button" id="pr-more" class="hide">칭찬 한마디 더</button><button type="button" id="pr-copy" class="hide">칭찬 복사</button></div>'+
    '</div></div>';
   var hcols=T.querySelector('.hcols'), post=T.querySelector(':scope>.post');
@@ -2997,7 +2992,7 @@ document.head.insertAdjacentHTML('beforeend','<style id="zz-css">'
     var motion=a.length?a[a.length-1].m:'idle';
     card.dataset.m=motion;
     if(!a.length){
-      msg.innerHTML='<b>오늘의 나, 먼저 안아 주기</b><p class="ph">왼쪽에서 오늘 해낸 일을 골라 보세요.<br>칭찬이 춤추며 나와요 💛</p>';
+      msg.innerHTML='<b>오늘의 나, 먼저 안아 주기</b><p class="ph">왼쪽에서 오늘 해낸 일을 골라 보세요.<br>나를 위한 칭찬이 나와요 💛</p>';
       moreBtn.classList.add('hide');cpBtn.classList.add('hide');stopLoop();return;
     }
     var head=a.length>1?'오늘의 나, '+a.length+'가지나 해냈어요!':a[0].h;

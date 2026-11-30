@@ -1391,6 +1391,9 @@ main,.wrap>section,#v-drawer,#v-vent,#v-heart{background:transparent!important}
 #v-drawer .gh-home-center .vback{border:1px solid #24584a;background:#24584a;color:#fff;font-weight:800;border-radius:22px;padding:7px 16px;min-height:36px}
 #v-drawer .gh-home-center .vback:focus-visible{outline:3px solid #e79f43;outline-offset:3px}
 #dw-in .gh-project-program{display:grid;gap:5px;min-width:0;width:100%;margin:0}
+#dw-in .gh-project-program .gh-biz-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center}
+#dw-in .gh-project-program .gh-biz-line:not(:has(input:not([hidden]))){grid-template-columns:minmax(0,1fr)}
+#dw-in .gh-project-program input:not([hidden]){min-width:0;width:100%;min-height:33px}
 #dw-in .gh-project-program select{width:100%;height:auto;min-height:33px;padding:4px 6px}
 #dw-in .gh-project-program .gh-source-links{margin:0;line-height:1.4;overflow-wrap:anywhere}
 #dw-in .gh-project-program .gh-source-links a{color:#17614b;text-decoration:underline}
@@ -2244,31 +2247,31 @@ dwInstr=function(d){var h=_dwInstr1109b(d);if(!d.fullT&&!d.full)return h;return 
  ['자립생활·개인별 지원',['금전관리(용돈·지출기록)','기초학습 지원(읽기·쓰기·수계산)','안전관리 교육','생활 목표 및 개인별 지원']],
  ['여가·문화 활동',['여가활동 참여','영화관·박물관 이용','체육·걷기 활동','지역사회 체험·문화 나들이']]
  ];
+
  var panel=document.createElement('div');panel.className='gh-project-program';
  var input=document.getElementById('dw-biz'),manual=document.getElementById('gh-project-biz-label');
- panel.innerHTML='<label for="gh-project-program">공동생활가정 사업·프로그램</label><select id="gh-project-program" class="f1">'+choices.map(function(g){return '<optgroup label="'+esc(g[0])+'">'+g[1].map(function(x){return '<option value="'+esc(x)+'">'+esc(x)+'</option>';}).join('')+'</optgroup>';}).join('')+'<option value="">직접 입력</option></select>'+
+ panel.innerHTML='<label for="gh-project-biz">사업명</label><div class="gh-biz-line"><select id="gh-project-biz" class="f1">'+choices.map(function(x,i){return '<option value="'+i+'">'+esc(x[0])+'</option>';}).join('')+'<option value="own">기타 · 직접 입력</option></select><input id="gh-project-custom" class="f1" type="text" aria-label="기타 사업명 직접 입력" placeholder="사업명 직접 입력" hidden></div>'+
+ '<div id="gh-project-sub" hidden><label for="gh-project-program">세부 프로그램 (선택)</label><select id="gh-project-program" class="f1"></select></div>'+
  '<p class="gh-source-links">운영 사례: <a href="https://ycsupport.or.kr/business04" target="_blank" rel="noopener">양천해누리복지관</a> · <a href="https://www.myongdo.or.kr/business/business10.php" target="_blank" rel="noopener">명도복지관</a><br>공동생활가정 기준: <a href="https://www.law.go.kr/법령/장애인복지법시행규칙" target="_blank" rel="noopener">장애인복지법 시행규칙 별표 5</a> · <a href="https://www.jwkkps.or.kr/m/bbs/board.php?bo_table=4_5_1_1&amp;wr_id=222" target="_blank" rel="noopener">2026 장애인복지시설 사업안내</a></p>';
- manual.before(panel);
- var sel=panel.querySelector('select'),chosen='일상생활 지원',written='',other=input.value,wasScoped=false;
+ manual.before(panel);manual.hidden=true;manual.style.display='none';
+ var biz=panel.querySelector('#gh-project-biz'),custom=panel.querySelector('#gh-project-custom'),program=panel.querySelector('#gh-project-program'),sub=panel.querySelector('#gh-project-sub'),chosen=Object.create(null);
+ function scope(){return DWT==='plan'||DWT==='result';}
+ function apply(){
+  var own=biz.value==='own',group=choices[Number(biz.value)],programName=group&&scope()?chosen[biz.value]||'':'';
+  custom.hidden=!own;sub.hidden=own||!scope();
+  input.value=own?custom.value:(group[0]+(programName?' · '+programName:''));
+ }
  var old=dwRender;
- dwRender=function(){
-  var scoped=DWT==='plan'||DWT==='result';
-  if(scoped!==wasScoped){
-   if(scoped){other=input.value;input.value=chosen||written;}
-   else {if(!chosen)written=input.value;input.value=other;}
-   wasScoped=scoped;
-  }
-  panel.hidden=!scoped;panel.style.display=scoped?'grid':'none';
-  manual.hidden=scoped&&!!chosen;manual.style.display=manual.hidden?'none':'';
-  return old.apply(this,arguments);
- };
- sel.value=chosen;
- sel.addEventListener('change',function(){
-  if(!chosen)written=input.value;
-  chosen=sel.value;input.value=chosen||written;
-  dwRender();
-  if(!chosen)input.focus();
- });
+ dwRender=function(){apply();return old.apply(this,arguments);};
+ function list(){
+  var c=choices[Number(biz.value)];
+  program.innerHTML='<option value="">사업 전체 / 프로그램 선택 안 함</option>'+(c?c[1].filter(function(x){return x!==c[0];}).map(function(x){return '<option value="'+esc(x)+'">'+esc(x)+'</option>';}).join(''):'');
+  program.value=chosen[biz.value]||'';
+ }
+ biz.addEventListener('change',function(){list();dwRender();if(biz.value==='own')custom.focus();});
+ program.addEventListener('change',function(){chosen[biz.value]=program.value;dwRender();});
+ custom.addEventListener('input',function(){apply();clearTimeout(window._dwT);window._dwT=setTimeout(dwRender,120);});
+ list();
  dwRender();
 })();
 </script>

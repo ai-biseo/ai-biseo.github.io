@@ -153,5 +153,8 @@ body.home-mode .ghome:has(.gh-tools) .gcols>section:nth-child(2) .gh-tools>.gh-b
 .gh-guide-jump{margin-top:5px;background:#fff;min-height:28px;font-size:12px}
 .gh-branded-link>.gh-logo,.gh-branded-link>b>.gh-logo{margin-inline-end:5px;vertical-align:-4px}
 .gh-tip>summary>.gh-logo{vertical-align:-4px}
-#sgbox.sgbox:has(+.gh-export){margin:0 0 8px;font-size:.9rem}
-#sgbox.sgbox:has(+.gh-export) .sg-head{margin-bottom:4px}
+#fin > #sgbox,.tin #sgbox{margin-top:14px}
+.gh-category-links{align-self:stretch;display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;border:1px solid #d8e5dc;border-radius:9px;background:#f4f9f5;padding:7px 10px}
+.gh-category-links>b{font-size:13px;color:#245648}
+.gh-category-links>div{display:flex;flex-wrap:wrap;gap:5px}
+.gh-category-links .gh-btn{min-height:31px;font-size:12px}
