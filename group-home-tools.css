@@ -131,3 +131,21 @@ body.home-mode .ghome:has(.gh-tools) .gcols>section:nth-child(2) .gh-tools>.gh-b
  body.home-mode .ghome:has(.gh-apps) .gcols>.gbox{gap:6px!important;padding-block:10px!important}
  body.home-mode .ghome:has(.gh-apps) .gh-apps{gap:4px}
 }
+
+/* Familiar document badges from the reference screenshot. */
+.gh-export .gh-btn.gh-file{min-height:36px;padding:4px 8px;gap:5px;color:#fff;border-color:transparent;font-weight:800}
+.gh-export .gh-btn.gh-file.gh-word{background:#394fa5}
+.gh-export .gh-btn.gh-file.gh-han{background:#2e6eac}
+.gh-export .gh-btn.gh-file.gh-pdf{background:#a93728}
+.gh-export .gh-btn.gh-file::after{content:none}
+.gh-file-mark{background:#fff;padding:2px 4px;min-width:22px;border-radius:5px;line-height:18px;text-align:center;font-size:14px;font-weight:900;font-family:inherit}
+.gh-word .gh-file-mark{color:#394fa5}.gh-han .gh-file-mark{color:#2e6eac}.gh-pdf .gh-file-mark{color:#a93728;font-size:11px}
+.gh-visual-path{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:6px 0 10px;padding:7px;background:#edf5f0;border:1px solid #ccded2;border-radius:9px}
+.gh-visual-path>span{display:inline-flex;align-items:center;gap:4px;padding:5px;border:1px solid #c9ded2;border-radius:6px;background:#fff;color:#173c30;font-size:12px;font-weight:800}
+.gh-visual-path>span .gh-stepicon{width:20px;height:20px}
+.gh-visual-path>span.gh-visual-active,.gh-icon-tile{background:#e4f3e8;border-color:#9fc4ad}
+.gh-visual-path i{font-style:normal;color:#456a59;font-weight:900}
+.gh-guide-steps li{grid-template-columns:25px 35px minmax(0,1fr)}
+.gh-icon-tile{display:grid;place-items:center;width:34px;height:34px;border:1px solid #bcd6c6;border-radius:7px}
+.gh-icon-tile .gh-stepicon{width:24px;height:24px}
+@media(min-width:1000px){.gh-tabs>div>.gh-btn{padding-inline:6px;font-size:clamp(10px,.9vw,13px);flex:1 1 auto}}

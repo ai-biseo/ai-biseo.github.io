@@ -9,7 +9,7 @@ const multiline=s=>String(s??'').replace(/\r\n?/g,'\n');
 const businesses=['일상생활 지원','지역사회 적응훈련','여가·문화 활동','의사소통·자기결정 지원','건강·안전 지원','가족·지역사회 연계','후원·자원봉사'];
 const examples=['일주일 식단 함께 정하기','동네 장보기 연습','동네 공원 산책','내가 원하는 역할 고르기','안전한 이동 길 살펴보기','가족과 함께하는 활동 소식','후원 물품 감사 소식'];
 const tabs=[
- ['사업계획서 프로젝트','project-plan'],['결과보고서 프로젝트','project-result'],['성과보고서 프로젝트','project-impact'],['홍보물 프로젝트','project-promo'],['프로그램 계획서','entry-progplan'],['프로그램 일지','entry-program'],['블로그·인스타·홈페이지 홍보글','channel']
+ ['사업계획서','project-plan'],['결과보고서','project-result'],['성과보고서','project-impact'],['홍보물','project-promo'],['프로그램 계획서','entry-progplan'],['프로그램 일지','entry-program'],['블로그·인스타·홈페이지 홍보글','channel'],['맞춤형 프롬프트 생성기','generator']
 ];
 const tools=[['🔥','빡침 번역기','vent'],['💚','마음쉼터','rest'],['📸','나만의 사진관','photo'],['✨','제미나이 비서','gemini'],['🎵','AI 작곡실','music'],['🎨','프롬프트 디자인실','design'],['🪄','맞춤형 프롬프트 생성기','generator']];
 const apps=[['gpt','ChatGPT','이미지·편집·메모→서식'],['gem','제미나이','검색·인포그래픽·영상'],['cla','Claude','문서·슬라이드·한글 서식'],['','Canva','AI 발표 자료·매직 레이어'],['','활용 꿀팁','한글 파일·빈 서식 활용'],['','데스크톱 앱','웹과 차이·설치·활용']];
@@ -59,7 +59,10 @@ function adapter(){
 function actions(ai, read, native){
  const e=make('div',
    (ai?modes.map(([k,n,u])=>'<a class="gh-btn gh-ai" data-gh-open href="'+u+'" target="_blank" rel="noopener">'+icon(k)+n+'로 열기</a>').join(''):'')+
-   btn('copy','복사')+btn('hwpx','한글(HWPX)')+btn('docx','워드(DOCX)')+btn('pdf','PDF')+
+   btn('copy','복사')+
+   '<button type="button" class="gh-btn gh-file gh-word" data-gh="docx" aria-label="워드(DOCX) 다운로드"><span class="gh-file-mark" aria-hidden="true">W</span>워드</button>'+
+   '<button type="button" class="gh-btn gh-file gh-han" data-gh="hwpx" aria-label="한글(HWPX) 다운로드"><span class="gh-file-mark" aria-hidden="true">ㅎ</span>한글</button>'+
+   '<button type="button" class="gh-btn gh-file gh-pdf" data-gh="pdf" aria-label="PDF 다운로드"><span class="gh-file-mark" aria-hidden="true">PDF</span>PDF</button>'+
    '<span class="gh-status" role="status" aria-live="polite"></span>','gh-export');
  e.setAttribute('aria-label','결과 복사 및 다운로드');
  const status=$('.gh-status',e);
@@ -328,7 +331,8 @@ function guide(key){
  if(!g){goHome();return;}
  const [name,goal,url,source,steps,example]=g;
  const [l,r]=split(key,name,'왼쪽 순서대로 누르고, 오른쪽 예시로 먼저 연습해 보세요.');
- l.append(make('div','<h2>'+esc(goal)+'</h2><ol class="gh-guide-steps">'+steps.map(([k,s,t],i)=>'<li><span class="gh-stepnum">'+(i+1)+'</span>'+gico(k)+'<div><b>'+esc(s)+'</b><p>'+esc(t)+'</p></div></li>').join('')+'</ol>','gh-tip'));
+ const visual=key==='guide'?'<div class="gh-visual-path" aria-label="ChatGPT에서 누르는 메뉴 순서"><span>'+icon('gpt')+'ChatGPT</span><i aria-hidden="true">›</i><span>'+gico('person')+'프로필</span><i aria-hidden="true">›</i><span class="gh-visual-active">'+gico('gear')+'설정</span><i aria-hidden="true">›</i><span>'+gico('person')+'개인 맞춤 설정</span><i aria-hidden="true">›</i><span>'+gico('write')+'맞춤 지침</span></div>':'';
+ l.append(make('div','<h2>'+esc(goal)+'</h2>'+visual+'<ol class="gh-guide-steps">'+steps.map(([k,s,t],i)=>'<li><span class="gh-stepnum">'+(i+1)+'</span><span class="gh-icon-tile" aria-hidden="true">'+gico(k)+'</span><div><b>'+esc(s)+'</b><p>'+esc(t)+'</p></div></li>').join('')+'</ol>','gh-tip'));
  if(url)l.append(make('p','<a class="gh-btn gh-ai" href="'+url+'" target="_blank" rel="noopener">'+icon(key==='guide'?'gpt':(apps[i]||[])[0])+esc(name==='AI 맞춤 설정 가이드'?'ChatGPT':name)+' 열기 ↗</a>'));
  if(source)l.append(make('p','<a class="gh-guide-source" href="'+source+'" target="_blank" rel="noopener">공식 도움말 보기 ↗</a>'));
  const out=make('pre','','gh-output');out.textContent=example;r.firstElementChild.textContent='복사해서 써 보는 예시';r.append(actions(false,()=>out.textContent),out,make('p','실제 이용자·보호자 이름, 연락처, 진단명은 입력하지 마세요.','gh-guide-note'));
