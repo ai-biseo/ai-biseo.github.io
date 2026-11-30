@@ -18,7 +18,7 @@ const modes=[
 ];
 function make(tag,html='',cls=''){const e=document.createElement(tag);if(cls)e.className=cls;e.innerHTML=html;return e;}
 const icon=k=>k==='settings'?'<svg class="gh-home-app-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#164454" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10.4 3h3.2l.65 2.45 2.08 1.2 2.43-.65 1.6 2.77-1.78 1.78v2.4l1.78 1.78-1.6 2.77-2.43-.65-2.08 1.2-.65 2.45h-3.2l-.65-2.45-2.08-1.2-2.43.65-1.6-2.77 1.78-1.78v-2.4L3.64 8.77 5.24 6l2.43.65 2.08-1.2z"/></svg>':k==='desktop'?'<svg class="gh-home-app-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#164454" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="4" width="18.8" height="12.4" rx="2"/><path d="M12 16.5v3.3m-4 0h8M6 13h12"/></svg>':k==='canva'?'<img class="gh-canva-logo" alt="" width="22" height="22" src="./canva-icon.svg">':logos[k]?'<img class="gh-logo" alt="" src="'+logos[k]+'">':'';
-const refRoute={'generator':'work-original.html?v=20261130-28#gen','design':'work-original.html?v=20261130-25#room','entry-progplan':'work-original.html?v=20261130-25#plan','entry-program':'work-original.html?v=20261130-25#journal','channel':'work-original.html?v=20261130-25#promo','project-plan':'projects-original.html?v=20261130-28#dw-plan','project-result':'projects-original.html?v=20261130-28#dw-result','project-impact':'projects-original.html?v=20261130-28#dw-perf','project-promo':'projects-original.html?v=20261130-28#dw-all','guide':'ai-apps-original.html?v=20261130-28#guide','app-0':'ai-apps-original.html?v=20261130-28#gpt','app-1':'ai-apps-original.html?v=20261130-28#gem','app-2':'ai-apps-original.html?v=20261130-28#cla','app-3':'ai-apps-original.html?v=20261130-28#canva','app-5':'ai-apps-original.html?v=20261130-28#desktop','vent':'mind-tools-original.html?v=20261130-28#vent','rest':'mind-tools-original.html?v=20261130-28#heart','photo':'mind-tools-original.html?v=20261130-28#studio','gemini':'mind-tools-original.html?v=20261130-28#gbiz','music':'mind-tools-original.html?v=20261130-28#song'};
+const refRoute={'generator':'work-original.html?v=20261130-30#gen','design':'work-original.html?v=20261130-30#room','entry-progplan':'work-original.html?v=20261130-30#plan','entry-program':'work-original.html?v=20261130-30#journal','channel':'work-original.html?v=20261130-30#promo','project-plan':'projects-original.html?v=20261130-30#dw-plan','project-result':'projects-original.html?v=20261130-30#dw-result','project-impact':'projects-original.html?v=20261130-30#dw-perf','project-promo':'projects-original.html?v=20261130-30#dw-all','guide':'ai-apps-original.html?v=20261130-28#guide','app-0':'ai-apps-original.html?v=20261130-28#gpt','app-1':'ai-apps-original.html?v=20261130-28#gem','app-2':'ai-apps-original.html?v=20261130-28#cla','app-3':'ai-apps-original.html?v=20261130-28#canva','app-5':'ai-apps-original.html?v=20261130-28#desktop','vent':'mind-tools-original.html?v=20261130-28#vent','rest':'mind-tools-original.html?v=20261130-28#heart','photo':'mind-tools-original.html?v=20261130-28#studio','gemini':'mind-tools-original.html?v=20261130-28#gbiz','music':'mind-tools-original.html?v=20261130-28#song'};
 const link=(key,label,cl='')=>'<a class="gh-btn '+cl+'" href="'+(refRoute[key]||'#gh-'+key)+'">'+label+'</a>';
 const btn=(act,text,cls='')=>'<button class="gh-btn '+cls+'" type="button" data-gh="'+act+'">'+text+'</button>';
 function tabbar(key){return make('nav','<b>업무별 프로젝트</b><div>'+tabs.map(([n,k])=>link(k,n,key===k?'gh-sel':'')).join('')+'</div>','gh-tabs');}
@@ -536,9 +536,9 @@ function fpPrompt(f,id){
  return `당신은 장애인공동생활가정의 문서 작성 보조자입니다. 내가 제공하는 자료만으로 ‘${f.name}’ 초안을 작성해 주세요.
 
 [자료를 먼저 확인]
-1. 자료가 없다면 “${source}를 보내 주세요. 짧은 메모를 붙여넣거나 글자가 선명한 메모 사진·녹취록을 올려 주세요.”라고 물어보세요. 회의 녹음 원본은 기관에서 외부 업로드를 허용하고 참여자 동의가 있으며 개인을 식별할 수 없는 경우에만 받으세요. 음성을 읽지 못하면 비식별 녹취록이나 요약 메모를 요청하세요.
+1. 자료가 없다면 “작성에 쓸 자료를 보내 주세요. 예: ${source}.”라고 요청하세요. 메모는 붙여넣어도 됩니다. 회의 녹음 원본은 기관에서 외부 업로드를 허용하고 참여자 동의가 있으며 개인을 식별할 수 없는 경우에만 받으세요. 음성을 읽지 못하면 비식별 녹취록이나 요약 메모를 요청하세요.
 2. 서식이 없다면 “우리 센터에서 쓰는 빈 ${f.name} 서식을 올려 주세요.”라고 물어보세요. 한글 파일이나 사진의 표를 못 읽으면 PDF나 읽을 수 있는 빈 서식 또는 표의 항목과 순서를 적어 달라고 요청하세요. 이미 확인한 자료는 다시 요청하지 마세요.
-3. 둘 다 확인되면 꼭 필요한데 빠졌거나 서로 다른 정보만 짧게 한 번에 질문하세요. 정보가 충분하면 추가 질문 없이 작성하세요. 확인되지 않은 칸은 [확인 필요]로 표시하세요.
+3. 둘 다 확인되면 꼭 필요한데 빠졌거나 서로 다른 정보만 짧게 한 번에 질문하고 답을 기다리세요. 단순히 정보가 없다는 이유로 먼저 초안을 쓰지 마세요. 사용자가 모른다고 답하거나 빈칸으로 진행해 달라고 하면 [확인 필요]로 표시하세요. 정보가 충분하면 추가 질문 없이 작성하세요.
 
 [작성 기준]
 - 센터 서식의 제목·항목명·순서·표 구조를 따르고 결재·서명은 빈칸으로 두세요. 내용을 넣지 않은 칸도 함부로 삭제하지 마세요. 원본 표나 파일을 그대로 편집할 수 없다면 먼저 알리고 항목별로 붙여넣을 초안을 주세요.
@@ -565,9 +565,23 @@ function fpPage(id){
  cols.append(l,r);root.append(cols);app.replaceChildren(root);
  const out=make('textarea','','gh-fp-output');out.readOnly=true;out.rows=13;out.setAttribute('aria-label','복사할 프롬프트');
  const bar=actions(true,()=>out.value,null,false);
+ const [gptOpen,,claOpen]=bar.querySelectorAll('a[data-gh-open]');
+ claOpen.append(document.createTextNode(' · 프롬프트 전달'));
+ gptOpen.removeAttribute('data-gh-open');
+ gptOpen.append(document.createTextNode(' · 바로 전송'));
+ gptOpen.rel='noopener noreferrer';
+ function setPrompt(value){
+  out.value=value;
+  // Only the fixed, read-only template goes in the link. Never include uploaded data or identifiers.
+  const target=new URL(modes[0][2]);
+  target.searchParams.set('q',value);
+  gptOpen.href=target.href;
+  const cla=new URL(modes[2][2]);cla.searchParams.set('q',value);claOpen.href=cla.href;
+  claOpen.rel='noopener noreferrer';
+ }
  $('[data-gh=copy]',bar).textContent='프롬프트 복사';
  bar.setAttribute('aria-label','프롬프트 복사 및 AI 열기');
- r.append(make('h2','복사해서 바로 쓰기'),bar,out,make('p','버튼으로 AI를 연 뒤 새 채팅 입력창에 Ctrl+V로 붙여넣고 전송하세요. 휴대폰에서는 입력창을 길게 눌러 ‘붙여넣기’를 선택하세요. 올린 파일은 선택한 AI 서비스로 전송되므로 센터가 허용한 비식별 자료만 첨부하세요.','gh-fp-note'));
+ r.append(make('h2','복사해서 바로 쓰기'),bar,out,make('p','ChatGPT 버튼은 프롬프트를 즉시 전송합니다. Claude는 로그인 후 입력을 확인하세요. 제미나이는 붙여넣은 뒤 직접 전송하세요. AI에서 입력이 비어 있으면 ‘프롬프트 복사’로 붙여넣을 수 있어요. 올린 파일은 선택한 AI 서비스로 전송되므로 센터가 허용한 비식별 자료만 첨부하세요.','gh-fp-note'));
  function show(t,s,arr){
   l.innerHTML='<h2 id="gh-fp-guide" tabindex="-1">처음이라면 이렇게 따라 하세요</h2>'+t+'<ol class="gh-guide-steps">'+arr.map(([k,h,p],i)=>'<li><span class="gh-stepnum">'+(i+1)+'</span><span class="gh-icon-tile" aria-hidden="true">'+gico(k)+'</span><div><b>'+esc(h)+'</b><p>'+esc(p)+'</p></div></li>').join('')+'</ol><p class="gh-fp-note">'+esc(s)+'</p>';
  }
@@ -577,20 +591,20 @@ function fpPage(id){
   function display(){
    const [n,src,rule]=fpPromo[idx];
    show('','실명·얼굴·명찰 등이 보이는 자료는 공개 동의와 기관 규정을 먼저 확인하세요.',[
-    ['write','형식을 고르고 복사하기',n+' 프롬프트를 복사해 원하는 AI에 붙여넣고 전송해요.'],
+    ['write','형식을 고르고 복사하기',n+' 프롬프트는 ChatGPT 버튼을 누르면 바로 전송돼요. 제미나이는 복사해서 붙여넣고, Claude는 로그인 뒤 입력을 확인해요.'],
     ['attach','AI가 묻는 자료 보내기',src+' 등을 준비해요. 센터 로고나 참고 디자인은 필요할 때 함께 첨부해요.'],
     ['check','시안 확인하기',rule+' 원본 사진은 따로 보관하세요.']
-   ]);l.children[0].after(select);out.value=fpPromoPrompt(fpPromo[idx]);
+   ]);l.children[0].after(select);setPrompt(fpPromoPrompt(fpPromo[idx]));
   }
   select.addEventListener('click',e=>{const b=e.target.closest('[data-choice]');if(!b)return;idx=Number(b.dataset.choice);select.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',String(i===idx)));display();b.focus();});
   display();
  }else{
   const [src]=fpDetails[id]||['이 서식에 넣을 비식별 업무 메모'];
   show('','이름·연락처·진단명은 지우고 올리세요. 개인을 식별할 수 있는 원본 녹음 대신, 개인정보를 뺀 녹취록이나 요약 메모를 권장해요.',[
-   ['write','프롬프트 먼저 보내기','오른쪽에서 복사한 다음 ChatGPT·제미나이·Claude 중 하나를 열어 붙여넣고 전송해요.'],
+   ['write','프롬프트 먼저 보내기','오른쪽 ‘ChatGPT로 열기’를 누르면 별도 붙여넣기 없이 시작돼요. 제미나이는 복사해 붙여넣고, Claude는 로그인 뒤 입력을 확인해요.'],
    ['attach','AI가 묻는 자료와 센터 빈 서식 올리기','① '+src+' ② 우리 센터 빈 '+f.name+' 서식을 보내요. 파일이나 사진은 채팅 입력창의 ＋ 또는 첨부 버튼으로 추가해요. 한글 파일이 안 읽히면 PDF나 항목명으로 보내세요.'],
    ['check','빠진 항목에만 답하고 초안 확인하기','③ AI가 더 필요한 정보만 물어요. 충분하면 바로 초안을 써요. 센터 서식의 항목·표·날짜를 원본과 대조하고 결재·서명은 직접 처리해요.']
-  ]);out.value=fpPrompt(f,id);
+  ]);setPrompt(fpPrompt(f,id));
  }
  if(id==='facility-promo-guide')$('#gh-fp-guide',root).focus({preventScroll:true});
  return true;
@@ -637,7 +651,7 @@ function routeNew(){
 }
 let currentHash;
 function sync(){
- if(location.hash==='#month'){location.replace('work-original.html?v=20261130-28#month');return;}
+ if(location.hash==='#month'){location.replace('work-original.html?v=20261130-30#month');return;}
  if(currentHash!==location.hash){currentHash=location.hash;if(routeNew())return;}
  if(location.hash.startsWith('#gh-')&&$('.gh-new',app))return;
  home();fpShortcuts();categoryLinks();adapter();

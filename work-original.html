@@ -1212,7 +1212,7 @@ body #app .view:has(.gh-generator-primary) .qrow .qb i{background:#a65227!import
     if(tool&&!tool.matches(':focus-within'))tool.innerHTML='<details '+(tool.querySelector('details')?.open?'open':'')+'><summary>서식 항목 빼기·추가</summary>'+itemPanel(key,labs)+'</details>';
     var bar = '<div class="bar"><span class="t">' + ttl + ' 서식</span>' +
       '<button class="btn" onclick="copyTxt(CUR())">AI용 복사</button>' +
-      Object.entries(workPromptApps).map(function(k){return '<button type="button" class="btn" data-ai-brand="'+k[0]+'" onclick="workCopyLaunch(plain(CUR()),\''+k[0]+'\')">'+aimark(k[0],k[1][0])+' 열기</button>'}).join('') + dlBtns() + '</div>';
+      Object.entries(workPromptApps).map(function(k){return '<button type="button" class="btn" data-ai-brand="'+k[0]+'" onclick="workCopyLaunch(plain(CUR()),\''+k[0]+'\',true)">'+aimark(k[0],k[1][0])+' 열기</button>'}).join('') + dlBtns() + '</div>';
     return bar + '<div class="out docv" style="white-space:normal"><div class="dpaper">' + blocksHTML(DOCB) + '</div></div>';
   }
 
@@ -1527,21 +1527,34 @@ function workPromptPanel(k,title,src,preview){
     '<button type="button" class="btn" aria-expanded="'+st.open+'" onclick="workPromptEdit()">'+(st.open?'수정 닫기':'직접 수정')+'</button>'+
     '<button type="button" class="btn p" onclick="workPromptUse()">복사</button>'+
     labels.map(([id,[name]])=>'<button type="button" class="btn" onclick="workPromptUse(\''+id+'\')">'+aimark(id,name)+' <span>열기</span></button>').join('')+'</div>'+
-    '<p class="work-phelp" aria-live="polite" id="work-phelp">'+(altered?'내가 수정한 문구가 복사돼요. 선택값을 바꿔도 수정본이 유지됩니다.':'프롬프트를 먼저 확인하세요. AI를 열면 복사한 내용을 Ctrl+V로 붙여넣으세요.')+'</p>'+
+    '<p class="work-phelp" aria-live="polite" id="work-phelp">'+(altered?'수정한 문구가 적용돼요. AI로 보내기 전에 개인정보가 없는지 확인해 주세요.':'ChatGPT는 누르면 바로 전송, Claude는 로그인 후 확인, 제미나이는 복사 후 붙여넣기예요. 너무 긴 문구는 복사해서 열어요.')+'</p>'+
     (st.open?'<div class="work-pedit"><label for="work-prompt-edit">프롬프트 수정</label><textarea spellcheck="false" id="work-prompt-edit" oninput="workPromptInput(this)">'+esc(altered?st.edited:st.auto)+'</textarea>'+
     '<button type="button" class="btn" onclick="workPromptRestore()">자동 작성 내용으로 되돌리기</button></div>':
     '<div class="out work-pout">'+(altered?esc(st.edited):preview)+'</div>');
 }
 function workPromptEdit(){const st=workPromptState(workPromptKey());st.open=!st.open;RIGHT();if(st.open)document.getElementById('work-prompt-edit')?.focus();}
-function workPromptInput(el){workPromptState(workPromptKey()).edited=el.value;document.getElementById('work-phelp').textContent='내가 수정한 문구가 복사돼요. 선택값을 바꿔도 수정본이 유지됩니다.';}
+function workPromptInput(el){workPromptState(workPromptKey()).edited=el.value;document.getElementById('work-phelp').textContent='수정한 문구가 적용돼요. AI로 보내기 전에 개인정보가 없는지 확인해 주세요.';}
 function workPromptRestore(){const st=workPromptState(workPromptKey());if(st.edited!==undefined&&!window.confirm('직접 수정한 내용을 지우고 자동 작성 내용으로 되돌릴까요?'))return;st.edited=undefined;RIGHT();document.getElementById('work-prompt-edit')?.focus();}
 async function workPromptUse(which){
  const st=workPromptState(workPromptKey());
- return workCopyLaunch(st.edited??st.auto,which);
+ return workCopyLaunch(st.edited??st.auto,which,st.edited!==undefined || (window._FL||[]).some(([k])=>V(k)) || !!(V('pname')||V('workBiz')));
 }
-async function workCopyLaunch(t,which){
+function ghAutoLink(url,text,custom){
+ if(!/^https:\/\/(chatgpt\.com\/|claude\.ai\/new)$/.test(url))return '';
+ const u=new URL(url);u.searchParams.set('q',text);
+ if(u.href.length>7800||/(?:01[016789][- .]?\d{3,4}[- .]?\d{4}|\d{6}-[1-8]\d{6}|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/i.test(text))return '';
+ if(custom&&!window.confirm('직접 입력한 문구도 AI로 전달되고 브라우저 주소에 포함됩니다. 실명·연락처·상담 기록 등 민감정보가 없는지 확인하셨나요?'))return null;
+ return u.href;
+}
+async function workCopyLaunch(t,which,custom=false){
  const dest=workPromptApps[which];
  if(!t.trim()){toast('복사할 문구를 입력해 주세요.');return;}
+ if(dest && which!=='gem'){
+    const direct=ghAutoLink(dest[1],t,custom);
+    if(direct===null)return;
+    if(direct){window.open(direct,'_blank','noopener,noreferrer');return;}
+ }
+
  let okay=false;
  try{const a=document.createElement('textarea');a.style.cssText='position:fixed;left:-20000px;top:0';a.value=t;document.body.append(a);a.select();okay=document.execCommand('copy');a.remove();}catch(e){}
  if(!okay){
