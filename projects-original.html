@@ -1483,8 +1483,8 @@ main,.wrap>section,#v-drawer,#v-vent,#v-heart{background:transparent!important}
 #dw-body .gh-r .dw-step{padding:7px 10px!important}
 #dw-body .gh-r .dw-step p.s{margin-bottom:4px!important;font-size:13px!important}
 #dw-body .gh-r .ins{min-height:0!important;max-height:none!important;overflow:visible!important;padding:5px 8px!important}
-#dw-body .gh-r .gh-project-generated{max-height:145px;overflow:auto;scrollbar-width:thin;scrollbar-color:#aabcae transparent}
-#dw-body .gh-r .gh-first .gh-project-generated{max-height:155px}
+#dw-body .gh-r .gh-project-generated{max-height:none;overflow:visible;overflow-wrap:anywhere}
+#dw-body .gh-r .gh-project-editor.f{field-sizing:content;max-height:none;overflow:hidden}
 #dw-body .gh-r .ins .r>div,#dw-body .gh-r .gh-project-editor{font-size:14px!important;line-height:1.45!important}
 #dw-body .gh-r .gh-project-edit-actions{margin-bottom:3px}
 #dw-body .gh-r .gh-project-edit-status{font-size:11px}
@@ -2382,7 +2382,7 @@ dwInstr=function(d){var h=_dwInstr1109b(d);if(!d.fullT&&!d.full)return h;return 
     '<div class="gh-project-edit-actions"><button type="button" class="btn mini" data-project-action="edit"'+(editing?' hidden':'')+'>'+title+' 직접 수정</button>'+
     '<button type="button" class="btn mini" data-project-action="reset"'+(!editing?' hidden':'')+'>자동 생성 원본으로 되돌리기</button>'+
     '<span class="gh-project-edit-status" role="status">'+(editing?'직접 수정 중 · 사업명이나 소스를 바꿔도 수정 내용을 유지합니다.':'자동 생성 원본')+'</span></div>'+
-    '<div class="gh-project-generated" tabindex="0" aria-label="'+title+' 미리보기"'+(editing?' hidden':'')+'>'+content+'</div>'+
+    '<div class="gh-project-generated" aria-label="'+title+' 미리보기"'+(editing?' hidden':'')+'>'+content+'</div>'+
     '<textarea class="gh-project-editor f" data-project-text aria-label="'+title+' 수정" spellcheck="false" rows="8"'+(!editing?' hidden':'')+'>\n'+(editing?esc(draft.text):'')+'</textarea>'+
     '</div>';
   });
@@ -2419,10 +2419,15 @@ function ghAutoLink(url,text,custom){
   try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(ok,bad);else bad();}
   catch(_){bad();}
  }
+ function fitEditor(el){
+  if(CSS.supports('field-sizing','content')||el.hidden)return;
+  el.style.height='auto';el.style.height=(el.scrollHeight+2)+'px';
+ }
+ window.addEventListener('resize',function(){document.querySelectorAll('[data-project-text]:not([hidden])').forEach(fitEditor);});
  document.addEventListener('input',function(e){
   if(!e.target.hasAttribute('data-project-text'))return;
   var root=e.target.closest('[data-project-edit]');
-  if(root)drafts.set(id(root.dataset.projectEdit,root.dataset.editKind),{text:e.target.value});
+  if(root){drafts.set(id(root.dataset.projectEdit,root.dataset.editKind),{text:e.target.value});fitEditor(e.target);}
  });
  document.addEventListener('click',function(e){
   var btn=e.target.closest('[data-project-action]');
@@ -2433,7 +2438,7 @@ function ghAutoLink(url,text,custom){
    if(editing){area.value=active(root.dataset.editKind);drafts.set(key,{text:area.value});}else{drafts.delete(key);area.value='';}
    edit.hidden=editing;reset.hidden=!editing;original.hidden=editing;area.hidden=!editing;
    status.textContent=editing?'직접 수정 중 · 사업명이나 소스를 바꿔도 수정 내용을 유지합니다.':'자동 생성 원본';
-   if(editing)area.focus();else edit.focus();
+   if(editing){fitEditor(area);area.focus();}else edit.focus();
    return;
   }
   var cp=e.target.closest('[data-cp]'),go=e.target.closest('[data-project-chatgpt]');
