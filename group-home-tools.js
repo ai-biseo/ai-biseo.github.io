@@ -21,7 +21,8 @@ const icon=k=>k==='settings'?'<svg class="gh-home-app-icon" viewBox="0 0 24 24" 
 const refRoute={'generator':'work-original.html?v=20261130-41#gen','design':'work-original.html?v=20261130-30#room','entry-progplan':'work-original.html?v=20261130-30#plan','entry-program':'work-original.html?v=20261130-30#journal','channel':'work-original.html?v=20261130-42#promo','project-plan':'projects-original.html?v=20261130-40#dw-plan','project-result':'projects-original.html?v=20261130-40#dw-result','project-impact':'projects-original.html?v=20261130-40#dw-perf','project-promo':'projects-original.html?v=20261130-40#dw-all','guide':'ai-apps-original.html?v=20261130-28#guide','app-0':'ai-apps-original.html?v=20261130-28#gpt','app-1':'ai-apps-original.html?v=20261130-28#gem','app-2':'ai-apps-original.html?v=20261130-28#cla','app-3':'ai-apps-original.html?v=20261130-28#canva','app-5':'ai-apps-original.html?v=20261130-28#desktop','vent':'mind-tools-original.html?v=20261130-28#vent','rest':'mind-tools-original.html?v=20261130-28#heart','photo':'mind-tools-original.html?v=20261130-28#studio','gemini':'mind-tools-original.html?v=20261130-28#gbiz','music':'mind-tools-original.html?v=20261130-28#song'};
 const link=(key,label,cl='')=>'<a class="gh-btn '+cl+'" href="'+(refRoute[key]||'#gh-'+key)+'">'+label+'</a>';
 const btn=(act,text,cls='')=>'<button class="gh-btn '+cls+'" type="button" data-gh="'+act+'">'+text+'</button>';
-function tabbar(key){return make('nav','<b>업무별 프로젝트</b><div>'+tabs.map(([n,k])=>link(k,n,key===k?'gh-sel':'')).join('')+'</div>','gh-tabs');}
+const tabTone=k=>({ 'entry-progplan':'program','entry-program':'program',channel:'social',generator:'generator' }[k]||'project');
+function tabbar(key){return make('nav','<b>업무별 프로젝트</b><div>'+tabs.map(([n,k])=>link(k,n,'gh-tab-'+tabTone(k)+(key===k?' gh-sel':''))).join('')+'</div>','gh-tabs');}
 function home(){
  const h=$('.ghome',app), columns=h?.querySelector('.gcols');
  if(!h||!columns||$('.gh-tabs',h))return;
@@ -651,6 +652,13 @@ function fpPage(id){
 }
 function fpStyle(){
  document.head.append(make('style',`
+body #app .ghome .gh-tabs .gh-tab-project{background:#fff1a8!important;border-color:#dfbd45!important;color:#59450f!important}
+body #app .ghome .gh-tabs .gh-tab-program{background:#dff2e9!important;border-color:#99c5b1!important;color:#174c3c!important}
+body #app .ghome .gh-tabs .gh-tab-social{background:#f0e6fb!important;border-color:#c4acd9!important;color:#513770!important}
+body #app .ghome .gh-tabs .gh-tab-generator{background:#1556d6!important;border-color:#1547b0!important;color:#fff!important;font-weight:850!important;box-shadow:0 2px 4px #1945912e}
+body #app .ghome .gh-tabs .gh-tab-generator:hover{background:#1149b9!important}
+body #app .ghome .gh-tabs .gh-btn:focus-visible{outline:2px solid #194a8b;outline-offset:2px}
+
 .gboard .gh-fp-entry,.fhub .gh-fp-entry{white-space:nowrap;text-decoration:none}
 body #app .ghome .gboard .bd-btn.pri {background:#f0f3ef!important;border-color:#d4ddd4!important;color:#2e4339!important;box-shadow:none!important}
 body #app .ghome .gboard .bd-btn.pri:hover {background:#e3ebe5!important;border-color:#aec0b3!important}
