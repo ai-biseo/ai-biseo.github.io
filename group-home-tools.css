@@ -109,3 +109,25 @@ body.home-mode .ghome:has(.gh-tools) .gcols>section:nth-child(2) .gh-tools>.gh-b
 .gh-guide-steps b{color:#1e4738;font-size:14px}
 .gh-guide-steps p{margin:3px 0 0;font-size:13px;line-height:1.55;color:#304a3f}
 .gh-guide-note,.gh-guide-source{font-size:12px;color:#574838}
+
+/* Home: let contents set the panel height, never squeeze or scroll individual cards. */
+@media(min-width:900px){
+ body.home-mode:has(.gh-apps) .wrap{height:auto!important;min-height:100dvh}
+ body.home-mode:has(.gh-apps) .wrap>main,
+ body.home-mode .ghome:has(.gh-apps),
+ body.home-mode .ghome:has(.gh-apps) .gcols{min-height:auto;flex:0 0 auto}
+ body.home-mode .ghome:has(.gh-apps) .gcols>.gbox{overflow:visible;min-height:0}
+ body.home-mode .ghome:has(.gh-apps) .gboard>.bd{flex:1 0 auto}
+ body.home-mode .ghome:has(.gh-apps) .gboard .bd>li{flex:1 0 auto;min-height:30px;box-sizing:border-box;padding-block:2px!important}
+ body.home-mode .ghome:has(.gh-apps) .gboard .bd-btn{min-height:24px;box-sizing:border-box;padding-block:2px;line-height:1.15}
+ body.home-mode .ghome:has(.gh-apps){gap:12px!important;padding-bottom:16px!important}
+ body.home-mode .ghome:has(.gh-apps) .gh-tabs{margin-block:2px 4px}
+}
+@media(min-width:900px) and (max-height:830px){
+ body.home-mode .ghome:has(.gh-apps) .gvis{height:clamp(105px,19vh,150px)!important;min-height:0!important;grid-template-columns:minmax(0,1fr) minmax(0,34%)!important}
+ body.home-mode .ghome:has(.gh-apps) .gvis-img{height:100%!important;display:block!important}
+ body.home-mode .ghome:has(.gh-apps) .gvis-txt{padding-block:8px!important;gap:4px!important}
+ body.home-mode .ghome:has(.gh-apps) .gvis .gsearch{margin-top:7px!important}
+ body.home-mode .ghome:has(.gh-apps) .gcols>.gbox{gap:6px!important;padding-block:10px!important}
+ body.home-mode .ghome:has(.gh-apps) .gh-apps{gap:4px}
+}
