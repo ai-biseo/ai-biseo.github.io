@@ -18,7 +18,8 @@ const modes=[
 ];
 function make(tag,html='',cls=''){const e=document.createElement(tag);if(cls)e.className=cls;e.innerHTML=html;return e;}
 const icon=k=>logos[k]?'<img class="gh-logo" alt="" src="'+logos[k]+'">':'';
-const link=(key,label,cl='')=>'<a class="gh-btn '+cl+'" href="#gh-'+key+'">'+label+'</a>';
+const refRoute={'project-plan':'projects-original.html#dw-plan','project-result':'projects-original.html#dw-result','project-impact':'projects-original.html#dw-perf','project-promo':'projects-original.html#dw-all','guide':'ai-apps-original.html#guide','app-0':'ai-apps-original.html#gpt','app-1':'ai-apps-original.html#gem','app-2':'ai-apps-original.html#cla','app-3':'ai-apps-original.html#canva','app-5':'ai-apps-original.html#desktop','vent':'mind-tools-original.html#vent','rest':'mind-tools-original.html#heart','photo':'mind-tools-original.html#studio','gemini':'mind-tools-original.html#gbiz','music':'mind-tools-original.html#song'};
+const link=(key,label,cl='')=>'<a class="gh-btn '+cl+'" href="'+(refRoute[key]||'#gh-'+key)+'">'+label+'</a>';
 const btn=(act,text,cls='')=>'<button class="gh-btn '+cls+'" type="button" data-gh="'+act+'">'+text+'</button>';
 function tabbar(key){return make('nav','<b>업무별 프로젝트</b><div>'+tabs.map(([n,k])=>link(k,n,key===k?'gh-sel':'')).join('')+'</div>','gh-tabs');}
 function home(){
@@ -356,6 +357,7 @@ function goHome(){location.hash='';}
 function routeNew(){
  const k=location.hash.slice(1);if(!k.startsWith('gh-'))return false;
  const key=k.slice(3);
+ if(refRoute[key]){location.replace(refRoute[key]);return true;}
  if(key==='home'){goHome();return true;}
  if(!tabs.some(x=>x[1]===key)&&!tools.some(x=>x[2]===key)&&!/^app-[0-5]$/.test(key)&&key!=='guide')return false;
  document.body.classList.remove('home-mode');
