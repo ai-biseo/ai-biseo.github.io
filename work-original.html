@@ -1859,7 +1859,7 @@ function kakao(){const p=P();return `[${ORG} 소식]\n\n${SEASON[MO]} ${p} 소�
 function home(){const p=P();return `[제목] ${BN()} ${p} 활동 이야기\n\n${ORG}은 ${V('date')||'[일시]'} ${V('place')||'[장소]'}에서 ${withTxt()}과 함께 ${M(p)} 활동을 진행했습니다.\n\n${actLine()} ${feel()}${V('more')?' '+V('more'):''}\n\n[실제로 선택한 역할이나 현장 모습을 정리해 주세요.]\n\n이번 활동이 참여자분들께 [자신감·즐거운 추억·새로운 경험]으로 남기를 바랍니다. 함께해 주신 모든 분께 감사드리며, 앞으로도 지역사회와 함께하는 프로그램으로 찾아뵙겠습니다.\n\n[사진 설명: 사진 속 활동 모습을 한 줄로]\n※ 사진은 본인·보호자 동의를 받아 게시합니다.\n문의: ${V('staff')||'[담당자]'} ${V('tel')||'[전화번호]'}`}
 function promoText(){const s=S.pr??0,p=P(),bn=BN();
  const info=`행사명: ${F('name')}\n일시: ${F('date')}\n장소: ${F('place')}\n대상·인원: ${F('people')}\n모집 기간: ${F('recruit')}\n신청 방법: ${F('apply')}\n문의: ${F('staff')} ${F('tel')}`;
- const img=(kind,extra)=>`너는 장애인공동생활가정 ${M('홍보 디자인 전문가')}야.\n${M(bn)} · ${M(p)} ${M(kind)}을(를) 만들어 줘.\n${info}\n[필수]\n- 위 정보는 ${M('크고 또렷하게')}, 모르는 칸은 [확인 필요]\n- 큰 글씨·고대비·쉬운 말, 색은 2~3가지\n- 장애인을 도움받는 대상이 아니라 ${M('주인공')}으로\n- ${M('서로 다른 시안 2개')} 먼저 보여 주고 고른 것으로 완성${extra?'\n'+extra:''}`;
+ const img=(kind,extra)=>`너는 장애인공동생활가정 ${M('홍보 디자인 전문가')}야.\n사진이 아직 없다면 먼저 “사용할 사진을 첨부해 주실까요?”라고 한 번 물어보고 답을 받은 뒤 시작해 줘.\n${M(bn)} · ${M(p)} ${M(kind)}을(를) 만들어 줘.\n${info}\n[필수]\n- 위 정보는 ${M('크고 또렷하게')}, 모르는 칸은 [확인 필요]\n- 큰 글씨·고대비·쉬운 말, 색은 2~3가지\n- 장애인을 도움받는 대상이 아니라 ${M('주인공')}으로\n- ${M('서로 다른 시안 2개')} 먼저 보여 주고 고른 것으로 완성${extra?'\n'+extra:''}`;
  const M2={2:home(),3:`[보도자료] ${ORG}, ${M(p)} 운영\n\n${ORG}(시설장 [시설장명])은 ${V('date')||'[일시]'} ${V('place')||'[장소]'}에서 ${withTxt()} 등이 참여한 가운데 ${p}을(를) 진행했다고 밝혔다.\n\n이번 프로그램은 ${V('act')||'[활동 내용]'}으로 구성됐으며, 참여자들은 [확인 필요: 공개 동의를 받은 참여 소감]\n\n[시설 관계자 인용문은 실제 확인된 발언이 있을 때만 추가]\n\n문의: ${F('staff')} ${F('tel')}\n※ 사진: 촬영 동의 받은 사진만 첨부`,
  4:`[${bn} 안내문]\n\n${greet(1)}\n${M(p)}을(를) 아래와 같이 안내드립니다.\n\n${info}\n\n${V('more')||'[참고 사항]'}\n\n${ORG}장`,
  5:`[쉬운 글 안내문]\n\n${p}에 와요.\n\n📅 언제: ${F('date')}\n📍 어디서: ${F('place')}\n🎒 가져와요: ${F('prep')}\n☎ 궁금하면: ${F('tel')}\n\n같이 해요!\n\n※ AI로 그림과 함께 만들기: "한 문장에 한 내용, 쉬운 낱말, 그림 함께, 큰 글씨"로 요청하세요`,
@@ -1873,7 +1873,7 @@ function promoText(){const s=S.pr??0,p=P(),bn=BN();
  return M2[s]}
 VIEWS.promo=()=>{S.pr=S.pr??1;S.md=S.md??0;S.ln=S.ln??1;S.wi=S.wi||[0];const sns=S.pr<=1;return view('홍보·안내',
  v2PromoLeft(),
- ()=>{if(S.pr<=1){const bl=blog(),ig=insta(),kk=kakao(),hm=home();const prm=`너는 ${ORG} 홍보 담당자야. 아래 블로그 초안을 ${M(MOOD[S.md])}, ${M(['약 500자','약 1000자','약 1500자'][S.ln])}로 자연스럽게 다듬어 줘. [ ] 칸은 그대로 두고 사진 자리 표시 유지.\n\n`+bl;
+ ()=>{if(S.pr<=1){const bl=blog(),ig=insta(),kk=kakao(),hm=home();const prm=`너는 ${ORG} 홍보 담당자야. 활동 후기나 진행 소식에 사진을 넣는 경우, 사진이 아직 없다면 먼저 “실제 활동 사진을 첨부해 주실까요?”라고 한 번만 물어보고 답을 받은 뒤 진행해 줘. 이미 받았다면 다시 묻지 마. 아래 블로그 초안을 ${M(MOOD[S.md])}, ${M(['약 500자','약 1000자','약 1500자'][S.ln])}로 자연스럽게 다듬어 줘. [ ] 칸은 그대로 두고 사진 자리 표시 유지.\n\n`+bl;
  W4=[bl,ig,kk,hm];CUR=()=>prm;
  return `<div class="bar"><span class="t">${PROMOS[S.pr]} · 채널별 원고</span><button class="btn" onclick="openAI('gpt',CUR())">${aimark('gpt','블로그 AI로 다듬기')}</button><button class="btn" onclick="openAI('gemini',CUR())">${aimark('gem','제미나이')}</button><button class="btn" onclick="openAI('claude',CUR())">${aimark('cla','Claude')}</button></div>
  <div class="grid4">${[['네이버 블로그',bl],['인스타그램',ig],['카카오톡 채널',kk],['홈페이지 게시글',hm]].map(([n,t],i)=>`<div class="box ch${i}"><div class="bh"><span class="chn">${n}</span><button class="sm sp" onclick="copyTxt(W4[${i}])">복사</button></div><div class="bb">${fmt(t)}</div></div>`).join('')}</div>`}
@@ -2250,28 +2250,11 @@ function facilityCustom(key){
 }
 const FACILITY_STYLES=G_STY.concat(['한국 웹툰형','손그림 일러스트','펜 드로잉','색연필 그림','종이 오리기','플랫 벡터','픽토그램','레트로 포스터','미니멀 라인아트']);
 function facilityQuestions(G,i,purpose){
- const report=G.t==='프로그램 후기';
- const review=report||purpose.includes('후기');
- const photoOnly=G.t==='현장 사진 재디자인';
- const stickers=G.t==='이모티콘';
- const textOnly=G.t==='모집 안내';
- const video=G.t==='짧은 영상';
- if(textOnly&&!review)return G.q;
- const photoQuestion=report
-  ? '활동 후기 사진을 첨부할까요? ① 사진을 첨부하고 짧은 설명 넣기 ② 사진 없이 가상 삽화 쓰기 ③ 사진 없이 글만 쓰기 중 골라 주세요. ①이면 공개 동의를 확인한 사진을 이 채팅에 첨부해 주세요.'
-  : video
-   ? '첨부할 현장 사진이나 영상이 있나요? ① 실제 사진·영상 그대로 배치 ② 인물 캐릭터화 ③ 사진 없이 활동 장면으로 구성 중 골라 주세요.'
-  : stickers
-   ? '이모티콘에 쓸 사진을 첨부할까요? ① 사진을 첨부해 캐릭터로 만들기 ② 사진 없이 가상 캐릭터로 만들기 중 골라 주세요. ①이면 본인 또는 사용 허락을 받은 사진을 이 채팅에 첨부해 주세요.'
-  : photoOnly
-   ? '첨부할 현장 사진이 있나요? ① 원본사진을 살려 배치 ② 사진 속 인물을 캐릭터로 ③ 사진 없이 활동 장면을 그림으로 중 골라 주세요.'
-   : '첨부할 '+(review?'활동 후기 사진':'사진')+'이 있나요? ① 원본사진 그대로 ② 사진 속 인물을 캐릭터로 ③ 사진 없이 활동 그림'+([5,9].includes(i)?' ④ 글만':'')+' 중 골라 주세요. ① 또는 ②면 사용 허락을 받은 사진을 이 채팅에 첨부해 주세요.';
- const specific=stickers
-  ? '원하는 표정·동작과 넣을 짧은 말을 알려 주세요.'
-  : review
-   ? '실제로 진행한 활동과 꼭 보여 주고 싶은 장면·문구를 알려 주세요.'
-   : (G.q.find(x=>!/(사진|그림|이미지|첨부한|이용자 이야기|캐릭터 성격|읽는 사람|받는 사람)/.test(x))||'꼭 넣을 핵심 내용이나 문구를 알려 주세요.');
- return [photoQuestion,specific];
+ const review=G.t==='프로그램 후기'||purpose.includes('후기');
+ const specific=G.t==='이모티콘'?'원하는 표정·동작과 넣을 짧은 말을 알려 주세요.':
+ review?'실제로 진행한 활동과 꼭 보여 주고 싶은 장면·문구를 알려 주세요.':
+ (G.q.find(x=>!/(사진|그림|이미지|첨부한|이용자 이야기|캐릭터 성격|읽는 사람|받는 사람)/.test(x))||'꼭 넣을 핵심 내용이나 문구를 알려 주세요.');
+ return [specific];
 }
 const FACILITY_MOODS=['따뜻하고 편안하게','밝고 신나게','차분하고 믿음직하게','산뜻하고 경쾌하게','AI가 제안'];
 function gopt(i,j,o,multi){const k='go'+i+'_'+j;return multi?mchips(k,o):chips(k,o)}
@@ -2314,22 +2297,25 @@ VIEWS.gen=()=>{_qn=0;S.gt=S.gt??(GH_FACILITY?3:0);if(GH_FACILITY&&!FACILITY_KIND
   if(!GH_FACILITY)opts.push('- 말투: '+M(G_TONE[S.gn]));
   const info=G.f.map(f=>f[1]+': '+F(f[0],f[1])).join(' / ');
   const chosenPurpose=val('gp',G_PURP[S.gp]);
-  const photoGate=['홍보 이미지','카드뉴스','이모티콘','홍보물','블로그 썸네일','현장 사진 재디자인','프로그램 후기'].includes(G.t);
-  const questions=GH_FACILITY||photoGate?facilityQuestions(G,i,chosenPurpose):G.q;
-  const photoStop=photoGate?'[사진 확인 먼저] 사진을 쓸지 미정이면 첫 답변은 1번 질문만 하고 기다려. 동물 후보를 골라도 가상 제작에 동의한 건 아니야. 사진을 쓰기로 했는데 없다면 “사진을 첨부해 주세요”라고 묻고 기다려. 답이나 사진을 받기 전에는 기획안, 이미지, 가상 캐릭터를 만들지 마. 이미 답한 것은 다시 묻지 마.\n\n':'';
+  const photoKinds=['홍보 이미지','카드뉴스','포스터','인포그래픽','이모티콘','소식지','짧은 영상','레퍼런스 따라 만들기','홍보물','블로그 썸네일','현장 사진 재디자인','프로그램 후기'];
+  const photoGate=photoKinds.includes(G.t)||(['모집 안내','안내지'].includes(G.t)&&/후기|활동 기록/.test(chosenPurpose));
+  const needed=G.t==='이모티콘'?'이모티콘에 쓸 본인 또는 사용 허락을 받은 사진을':G.t==='레퍼런스 따라 만들기'?'참고할 이미지를':(G.t==='프로그램 후기'||chosenPurpose.includes('후기')||G.t==='현장 사진 재디자인')?'실제 활동 사진을':'사용할 사진을';
+  const required=['현장 사진 재디자인','레퍼런스 따라 만들기'].includes(G.t);
+  const photoIntro=photoGate?'사진이 아직 없다면 먼저 “'+needed+' 첨부해 주실까요?”라고 한 번만 물어보고, '+(required?'파일이 올라온 뒤':'답을 받은 뒤')+' 진행해 줘. 이미 사진을 받았다면 다시 묻지 마.\n':'';
+  const questions=photoGate?facilityQuestions(G,i,chosenPurpose):G.q;
   const firstStep=GH_FACILITY?'첫 답변은 아래 질문 중 아직 답하지 않은 것만 한 번에 묻고 기다려. 답하기 전에는 시안·이미지를 만들지 마. 이미 합의한 내용은 다시 묻지 마.':'바로 만들지 말고, 아래 질문을 번호를 붙여 한 번에 물어봐. 내가 이미 준 정보는 다시 묻지 마.';
   const photoRules=photoGate?'\n[사진] 본인 또는 사용 허락을 받은 사진만 사용. 원본 배치라면 인물과 현장 유지. 가상 그림은 실제 기록으로 표시하지 마.':GH_FACILITY?'\n[사진 사용] ① 원본은 인물·표정·현장을 그대로 두고 배치·문구만 편집. ② 캐릭터는 본인 또는 허락받은 사람만 참고. ③ 사진 없이는 가상 활동 그림(실제 기록처럼 표시 금지). 공개 동의 없는 얼굴·개인정보는 가려. 이모티콘에는 본인이 고른 특징을, 후기는 확인된 활동만 반영해.':'';
   const guard=GH_FACILITY?'공개 동의 없는 식별 정보':'실제 이용자 얼굴·실명·연락처';
 
   const t=`너는 ${M(G.role)}야.
-[목표] ${ORG} ${M(bn)} · ${M(p)}의 ${M(val('facGt',G.t))}을(를) 만든다.
+${photoIntro}[목표] ${ORG} ${M(bn)} · ${M(p)}의 ${M(val('facGt',G.t))}을(를) 만든다.
 - 목적: ${M(val('gp',G_PURP[S.gp]))}${GH_FACILITY?(G_READ.includes(S.facAudience)?' / 보는 사람: '+M(S.facAudience):''):' / 읽는 사람: '+M(G_READ[S.gr])} / 시기: ${M(val('gs',G_SEA[S.gs]))}
 [내가 고른 조건]
 ${opts.join('\n')}
 [내가 아는 정보] ${info}
 
-${photoStop}[진행 순서]
-1단계. ${photoGate?"사진 사용 여부를 먼저 정한 뒤, 아직 답하지 않은 다음 질문을 물어봐.":firstStep}
+[진행 순서]
+1단계. ${photoGate?"사진 질문에 답을 받은 뒤, 아직 필요한 내용만 확인해 줘.":firstStep}
 ${questions.map((x,n)=>'  '+(n+1)+') '+x).join('\n')}
 ${G.steps.map((x,n)=>(n+2)+'단계. '+x).join('\n')}
 

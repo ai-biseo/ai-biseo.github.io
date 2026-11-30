@@ -2672,7 +2672,7 @@ function prompt(html){var o=ST.o,s=ST.step,L=[];
   '- 옷: '+w(CLOTH[o.cloth])+', 단정하게.',
   '- 배경: '+w(BG[o.bg])+' 단색, 그림자 없이 고르고 밝은 조명.',
   '- 표정: '+w(FACEP[o.face]||FACEP[0])+', 정면, 어깨까지 보이는 상반신, 머리는 단정하게 정리.',
-  '- 크기: 세로 3×4 증명사진 비율, 질문 없이 바로 만들어 줘.']}
+  '- 크기: 세로 3×4 증명사진 비율, 만들어 줘.']}
  if(s===1){var se=SEASON[o.season];
   L=['사진 속 인물의 얼굴 생김새만 실물과 가깝게 하고, 표정·동작·포즈·시선·머리·옷은 선택한 배경에 어울리도록 만들어 줘.',
   '아래에 내가 적은 '+w(se.n)+' 풍경 속에서 찍은 \'가장 나다운 지금의 나\' 사진을 만들어 줘. 적은 내용이 없으면 인물의 분위기에 가장 어울리는 국내외 '+se.n+' 명소를 네가 골라 줘.',
@@ -2680,7 +2680,7 @@ function prompt(html){var o=ST.o,s=ST.step,L=[];
   '하이엔드 패션 매거진의 인물 화보처럼, 시네마틱한 조명과 깊이 있는 색감, 인물에 초점이 맞고 배경은 부드럽게 흐려진 얕은 심도로 만들어 줘.',
   '인물에게서는 세월이 쌓인 깊이와 성숙한 여유가 배어 나오도록, 자연스럽고 은은한 미소와 자신감 있고 우아한 자세로 표현하고, 장소가 어디인지 배경에 맞게 분위기 있게 넣어 줘.',
   se.avoid+'과 증명사진처럼 정면에 선 자세는 피해 줘.',
-  '하단에 "'+today()+'"로 작게 넣고, 세로(2:3)로 질문 없이 바로 만들어 줘.',
+  '하단에 "'+today()+'"로 작게 넣고, 세로(2:3)로 만들어 줘.',
   '',
   (html?'<span class="b">지금의 나를 가장 빛나게 할 '+esc(se.n)+' 풍경은?:</span> ':'지금의 나를 가장 빛나게 할 '+se.n+' 풍경은?: ')+(o.scene.trim()?w(o.scene.trim()):(html?'<span class="stph">(비워 두면 AI가 골라요) 예) '+esc(se.ex.split(' / ').slice(0,3).join(' / '))+'</span>':''))]}
  if(s===2){var d=o.fdIn.trim()||(o.fd>-1?FD[o.fd]:''),pl=o.fpIn.trim()||o.fpT,yr=new Date().getFullYear()+10;
@@ -2694,7 +2694,8 @@ function prompt(html){var o=ST.o,s=ST.step,L=[];
   '- 옷차림·헤어·메이크업은 그 장면과 배경에 가장 잘 어울리는 세련된 스타일로.',
   '- 인물과 배경이 자연스럽게 어우러지게. 그 장소가 가장 아름다운 시간과 빛을 네가 골라 시네마틱한 조명과 깊이 있는 색감으로.',
   '- 자신감 있고 우아한 자세와 은은한 미소. 증명사진처럼 정면에 똑바로 선 자세는 피해 줘.',
-  '- 하단에 작게 "10년 후, '+yr+'"을 넣고, 세로(2:3)로 질문 없이 바로 만들어 줘.']}
+  '- 하단에 작게 "10년 후, '+yr+'"을 넣고, 세로(2:3)로 만들어 줘.']}
+ if(s<=2)L.unshift('본인 사진이 아직 없다면 먼저 “본인 사진을 첨부해 주실까요?”라고 한 번만 물어보고, 사진이 올라오면 시작해 줘. 이미 받았다면 다시 묻지 마.');
  return L.join('\n')}
 function chips(arr,key,multi){var o=ST.o;return '<div class="st-chips">'+arr.map(function(x,i){var on=multi?!!o[key][i]:o[key]===i;return '<button type="button" data-stc="'+key+'" data-i="'+i+'"'+(on?' class="on"':'')+'>'+esc(x)+'</button>'}).join('')+'</div>'}
 function left(){var o=ST.o,s=ST.step;
