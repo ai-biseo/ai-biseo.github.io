@@ -729,7 +729,26 @@ mark,.out mark,.pbox mark,.docv mark,.jxpv mark,.bb mark,.d-table mark,.pane mar
 body #app .view:has(.gh-generator-primary) .qrow .qb{background:#ffeddd!important;border-color:#e9be9c!important;color:#512e1b!important}
 body #app .view:has(.gh-generator-primary) .qrow .qb :is(b,small,em){color:#512e1b!important}
 body #app .view:has(.gh-generator-primary) .qrow .qb i{background:#a65227!important;color:#fff!important}
-</style><style>.fac-help{margin-bottom:7px;padding:5px 9px;border:1px solid #e1ccc0;border-radius:8px;background:#fff8ee;color:#62432f}.fac-help summary{cursor:pointer;font-size:13px;font-weight:700}.fac-help p{margin:5px 0;font-size:13px;line-height:1.55}</style></head><body><div class="wrap"><header class="work-nav"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></header><main id="app"></main></div><div class="toast" id="toast"></div><script>/* 2026.11.29 기흥 v2 · 엔터 한 칸 입력 개편 (v2: 오른쪽 입력칸에 왼쪽 항목 줄과 맞춘 연한 가로줄)
+</style><style>.fac-help{margin-bottom:7px;padding:5px 9px;border:1px solid #e1ccc0;border-radius:8px;background:#fff8ee;color:#62432f}.fac-help summary{cursor:pointer;font-size:13px;font-weight:700}.fac-help p{margin:5px 0;font-size:13px;line-height:1.55}</style>
+<style id="gh-facility-yellow">
+html.gh-facility-promo-mode body #app .view:has(.gh-generator-primary) .qrow .qb{
+ background:#fff5ca!important;border:1px solid #efdf9d!important;color:#594627!important;border-radius:10px;
+ box-shadow:0 1px 2px #70591815;
+}
+html.gh-facility-promo-mode body #app .view:has(.gh-generator-primary) .qrow:nth-of-type(even) .qb{background:#fff0d8!important;border-color:#efdabb!important}
+html.gh-facility-promo-mode body #app .view:has(.gh-generator-primary) .qrow .qb :is(b,small,em){color:#594627!important}
+html.gh-facility-promo-mode body #app .view:has(.gh-generator-primary) .qrow .qb i{
+ background:#f4e39d!important;color:#5e4b2a!important;border-radius:7px;
+}
+html.gh-facility-promo-mode body #app .view:has(.gh-generator-primary) .qrow .chip{
+ background:#fff!important;color:#364740!important;box-shadow:none!important;
+}
+html.gh-facility-promo-mode body #app .view:has(.gh-generator-primary) .qrow .chip.on{
+ background:#fff!important;color:#364740!important;font-weight:inherit!important;
+ border-color:#9cb6a6!important;border-style:solid!important;box-shadow:0 0 0 1px #dce9de!important;
+}
+</style>
+</head><body><div class="wrap"><header class="work-nav"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></header><main id="app"></main></div><div class="toast" id="toast"></div><script>/* 2026.11.29 기흥 v2 · 엔터 한 칸 입력 개편 (v2: 오른쪽 입력칸에 왼쪽 항목 줄과 맞춘 연한 가로줄)
    - 왼쪽 항목 라벨 + 오른쪽 하나의 큰 textarea(엔터로 줄바꿈) + 가상 예시 넣기
    - 계획서·일지 공통 구조, 오른쪽 상단 서식 보기 / 결재란·서명란 / 항목 빼기·추가
    - dubaero.kr/giheung/v2/ 전용 (홈·/lectures/·/giheung/ v1은 건드리지 않음) */
@@ -1385,6 +1404,7 @@ return {html:html,bind:bind};})();
 const BIZ=[{"n": "일상생활·가사 지원", "p": ["식단 회의와 함께 요리", "그림 목록으로 장보기", "세탁과 옷 정리", "개인위생과 정리정돈", "떡볶이 만들기", "김밥 싸기", "간식 만들기", "아침 식사 준비", "밥 짓고 상 차리기", "냉장고 정리", "분리배출 연습", "집안일 역할 나누기"], "t": ["입주자", "신규 입주자"], "g": ["스스로 할 수 있는 생활 단계 늘리기", "원하는 방식 고르기"]}, {"n": "지역사회 적응·이동", "p": ["버스 타고 목적지 찾기", "도서관·주민센터 이용", "마트에서 물건 고르고 계산하기", "공공시설 찾아가기", "동네 나들이", "지하철 타고 이동하기", "카페에서 주문하기", "전통시장 장보기", "주민체육시설 이용", "은행·우체국 이용", "외식 메뉴 고르기", "박물관·전시 나들이"], "t": ["입주자", "지역 이웃"], "g": ["이동 경로 익히기", "지역시설 스스로 이용하기"]}, {"n": "개별지원·자기결정", "p": ["개인별 지원 목표 점검", "입주자 자치회의", "그림카드로 원하는 활동 고르기", "생활 약속 함께 정하기", "입주자 생활회의", "그림카드로 일과 만들기", "방 정리 방법 고르기", "쉬고 싶다고 말하기", "내가 직접 고른 주말 계획", "의사소통 그림판 활용"], "t": ["입주자", "생활지원 담당자"], "g": ["입주자 선택 존중", "필요한 지원 단계 확인"]}, {"n": "건강·안전·인권", "p": ["가정 내 위험요소 점검", "화재 대피 연습", "건강생활 습관 점검", "인권과 고충처리 방법 알기", "소화기 위치 찾기", "폭염·한파 대비", "외출 중 비상 연락 연습", "재난 대피 동선 확인", "식품 알레르기 표시 확인", "손 씻기와 개인위생", "입주자 인권·고충 안내"], "t": ["입주자", "종사자"], "g": ["안전하게 도움 요청하기", "권리와 의사 표현하기"]}, {"n": "여가·문화·이웃 교류", "p": ["동네 공원 산책", "영화·공연 관람", "텃밭 가꾸기", "이웃과 명절 행사", "입주자 장기자랑", "보드게임 만들기", "노래·악기 활동", "지역 축제 나들이", "사진으로 추억 앨범 만들기", "주말 체육·산책", "공동생활가정 영화의 날", "그림 그리기와 전시"], "t": ["입주자", "지역주민"], "g": ["여가를 직접 선택하기", "지역 관계 넓히기"]}, {"n": "직업·자립 준비", "p": ["출근 준비와 시간 확인", "직업재활기관 연계", "용돈 사용계획 세우기", "독립생활 준비 점검", "출퇴근 동선 연습", "직업 체험기관 방문", "일상 용돈 계획 세우기", "개인 물품 구매 계획", "독립생활 준비 요리", "자립생활 체험 주거 방문"], "t": ["입주자", "협력기관"], "g": ["자립에 필요한 기술 연습", "일상 역할 수행하기"]}, {"n": "가족·지역자원 연계", "p": ["보호자 상담과 간담회", "지역기관과 지원 점검", "입주·퇴거 전환 지원", "지역자원 연결", "가족·보호자와 함께 요리", "보호자 초청 간담회", "가족과 명절 차례·놀이", "보호자와 함께 나들이", "이웃 초대 행사", "지역 자원봉사기관과 교류"], "t": ["입주자", "가족·보호자", "협력기관"], "g": ["지원 방향 함께 정하기", "지역자원과 연결하기"]}, {"n": "시설 운영·후원", "p": ["지출과 증빙 점검", "후원 사용 및 감사 소식", "종사자 인수인계", "운영회의와 안전 점검", "시설장·종사자 사례회의", "연간 운영계획 점검", "프로그램 결과와 증빙 정리", "운영위원회 준비", "후원자 감사 편지", "자원봉사자 오리엔테이션"], "t": ["시설장·종사자", "후원자"], "g": ["기록과 증빙 정리", "보완할 점 확인"]}, {"n": "기타", "p": ["직접 입력"], "t": ["직접 입력"], "g": ["직접 입력"]}];
 const FIELDS={name:'행사명',place:'장소',date:'일시',recruit:'모집 기간',people:'대상·인원',prep:'준비물',apply:'신청 방법',staff:'담당자',tel:'전화번호'};
 const GH_FACILITY=new URLSearchParams(location.search).get('mode')==='facility-promo';
+if(GH_FACILITY)document.documentElement.classList.add('gh-facility-promo-mode');
 const GH_WORK_STORAGE=GH_FACILITY?'group-home-facility-promo-v1':'group-home-work-original-v1';
 let S={};try{S=JSON.parse(localStorage.getItem(GH_WORK_STORAGE)||'{}')}catch(e){}
 S.b=S.b??0;S.p=S.p??0;

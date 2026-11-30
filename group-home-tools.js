@@ -518,10 +518,14 @@ function fpShortcuts(){
  app.querySelectorAll('.gboard .bd-act').forEach(slot=>{
   const id=$('[data-form]',slot)?.dataset.form;
   if(id!=='yesan')return;
-  const li=slot.closest('li'),title=$('.bd-t',li),a=make('a','우리 시설 홍보물 만들기','bd-t gh-fp-title');
-  a.href='work-original.html?v=20261130-33&mode=facility-promo#gen';title.replaceWith(a);
-  slot.innerHTML=fpLink('facility-promo-guide','사용법')+'<a class="bd-btn pri gh-fp-entry" href="'+'work-original.html?v=20261130-33&mode=facility-promo#gen">작성</a>';
-  slot.classList.add('gh-promo-actions');
+  const li=slot.closest('li'),title=$('.bd-t',li),write=$('[data-form]',slot);
+  const url='work-original.html?v=20261130-34&mode=facility-promo';
+  title.removeAttribute('data-form');title.textContent='우리 시설 홍보물 만들기';
+  title.addEventListener('click',()=>location.assign(url+'#gen'));
+  let help=$('.bd-man',slot);
+  if(!help){help=make('button','사용법','bd-btn bd-man');help.type='button';write.before(help);}
+  help.removeAttribute('data-man');help.addEventListener('click',()=>location.assign(url+'&guide=1#gen'));
+  write.removeAttribute('data-form');write.addEventListener('click',()=>location.assign(url+'#gen'));
  });
  const id=location.hash.startsWith('#form-')?location.hash.slice(6):'';
  if(!fpInline.has(id))return;
@@ -590,7 +594,7 @@ function fpControls(rows){
  return {out,bar,setPrompt};
 }
 function fpPage(id){
- if(id==='facility-promo'||id==='facility-promo-guide'){location.replace('work-original.html?v=20261130-33&mode=facility-promo'+(id.endsWith('-guide')?'&guide=1':'')+'#gen');return true;}
+ if(id==='facility-promo'||id==='facility-promo-guide'){location.replace('work-original.html?v=20261130-34&mode=facility-promo'+(id.endsWith('-guide')?'&guide=1':'')+'#gen');return true;}
  if(id!=='facility-promo'&&id!=='facility-promo-guide'&&B.form(id)){location.replace('#form-'+id);return true;}
  const promo=id==='facility-promo'||id==='facility-promo-guide',f=promo?null:B.form(id);
  if(!promo&&!f)return false;
@@ -650,7 +654,6 @@ function fpStyle(){
 .gboard .gh-fp-entry,.fhub .gh-fp-entry{white-space:nowrap;text-decoration:none}
 body #app .ghome .gboard .bd-btn.pri {background:#f0f3ef!important;border-color:#d4ddd4!important;color:#2e4339!important;box-shadow:none!important}
 body #app .ghome .gboard .bd-btn.pri:hover {background:#e3ebe5!important;border-color:#aec0b3!important}
-body #app .ghome .gboard .gh-promo-actions .gh-fp-entry:first-child{background:#fff0e0;border-color:#f6b880;color:#82441c!important}
 .gh-fp-inline{background:#fff8ef;border:1px solid #e8ceb7;border-radius:8px;margin:4px 0 9px;padding:7px 12px;color:#613b22}
 .gh-fp-inline summary{font-weight:700;cursor:pointer;padding:3px 0}
 .gh-fp-inline-body{padding:4px 0}.gh-fp-inline-body .gh-fp-note{margin:1px 0 7px}
