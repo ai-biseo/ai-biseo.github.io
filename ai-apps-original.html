@@ -2569,4 +2569,155 @@ const current=render;render=function(){const result=current.apply(this,arguments
 @media(max-width:540px){#R .gh-focus-detail{padding:8px;gap:11px}#R .gh-focus-detail th{width:6.3em}#R .gh-focus-detail td,#R .gh-focus-detail th{padding:8px;font-size:13px}}
 #R .gh-focus-detail > .gh-focus-reference > figure:has(.gh-focus-shot){width:100%}
 </style>
+<style id="gh-official-source-style">
+#R .gh-source-box{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 12px;margin:8px 12px 10px;padding:8px 11px;border:1px solid #e8c66c;border-radius:9px;background:#fff8dc;color:#574129;font-size:14px;line-height:1.45}
+#R .gh-focus-detail>.gh-source-box{margin:0}
+#R .gh-source-box b{color:#50330d;font-weight:800}
+#R .gh-source-link{color:#124c82!important;font-weight:750;text-decoration:underline!important;text-decoration-thickness:1.5px!important;text-underline-offset:3px;overflow-wrap:anywhere}
+#R .gh-source-link:focus-visible{outline:2px solid #124c82;outline-offset:3px;border-radius:2px}
+#R .gh-source-link-row{display:block;margin:0 7px 5px 10px;padding:3px 5px;font-size:12px;line-height:1.4}
+#R .gh-source-box .gh-source-link small{color:#634c2b}
+#R .gh-source-box .gh-source-note{flex-basis:100%;font-size:12px}
+</style>
+<script id="gh-official-source-links">
+(function(){
+ const o=(id,slug)=>'https://help.openai.com/ko-kr/articles/'+id+'-'+slug;
+ const g=id=>'https://support.google.com/gemini/answer/'+id+'?hl=ko';
+ const a=id=>'https://support.claude.com/ko/articles/'+id;
+ const v=tail=>'https://www.canva.com/ko_kr/'+tail;
+ const pin='https://help.pinterest.com/ko/article/search-for-ideas-on-pinterest';
+ const im=o(11084440,'images-in-chatgpt'),lib=o(20001052,'using-library-to-manage-files-in-chatgpt'),files=o(8555545,'uploading-files-and-audio-to-chatgpt');
+ const desk=o(20001276,'moving-to-the-new-chatgpt-desktop-app'),work=o(20001275,'chatgpt-work-and-codex');
+ const imgG=g(14286560),gHome='https://support.google.com/gemini/?hl=ko',anthHome='https://support.claude.com/ko/',cDesign=a(14604416),cFile=a(12111783),cSkill=a(12512198);
+ const canvaPhoto=v('help/image-editor/'),canvaAI=v('help/using-magic-presentations/'),canvaPhotoAI=v('features/ai-photo-editing/'),magicLayers=v('magic-layers/');
+ const at=(url,title)=>url+'#:~:text='+encodeURIComponent(title);
+ // Each entry is the Korean official article, not the tool launch page. An explicit note marks related rather than exact coverage.
+ const byApp={
+ 'ChatGPT':{
+  '기능 한눈에':[['ChatGPT 기능 개요',o(9260256,'chatgpt-capabilities-overview')]],
+  '메뉴 사용설명서':[['ChatGPT 기능 개요',o(9260256,'chatgpt-capabilities-overview')]],
+  '이미지 편집 화면':[['이미지 만들기 및 편집하기',at(im,'이미지 만들기 및 편집하기')]],
+  '이미지 생성':[['ChatGPT 이미지 만들기',at(im,'이미지 만들기 및 편집하기')]],
+  '움짤 GIF':[['GIF 만들기 및 편집하기',at(im,'GIF 만들기 및 편집하기')],['GIF 기능 소개','https://openai.com/ko-KR/index/introducing-images-2-6/']],
+  '라이브러리':[['라이브러리로 파일 관리하기',lib],['생성한 이미지 찾기',at(im,'이미지 관리하기')]],
+  '내 dot':[['dot 시작하기',o(20001530,'getting-started-with-your-dot')]],
+  '스페이스':[['ChatGPT 스페이스 시작하기',o(20001549,'getting-started-with-space-in-chatgpt')]],
+  '예약':[['ChatGPT 예약 작업 만들기·관리하기',o(10291617,'scheduled-tasks-in-chatgpt')]],
+  '플러그인':[['ChatGPT 플러그인 사용하기',o(20001256,'plugins-in-chatgpt')],['앱 계정 연결하기',o(20001494,'connecting-and-managing-app-accounts-in-chatgpt')]],
+  '프로젝트':[['ChatGPT 프로젝트 만들기·자료 추가',o(10169521,'projects-in-chatgpt')]],
+  '웹 검색':[['ChatGPT에서 웹 검색하기',o(9237897,'searching-the-web-with-chatgpt')]],
+  '심층 리서치':[['ChatGPT 심층 리서치 사용하기',o(10500283,'deep-research-in-chatgpt')]],
+  '스케치':[['스케치로 이미지 만들기',at(im,'스케치로 이미지 만들기')],['스케치 기능 소개','https://openai.com/ko-KR/index/introducing-chatgpt-images-2-5/']],
+  '파일 가져오기':[['파일·오디오 첨부하기',files],['라이브러리에 저장한 파일 가져오기',lib]],
+  '메모·녹음 → 서식':[['파일·오디오 첨부하기',files],['ChatGPT Record(녹음) 안내',o(11487532,'chatgpt-record')]],
+  '핀터레스트 레퍼런스':[['Pinterest에서 아이디어 검색',pin],['ChatGPT에 참고 이미지 넣기',o(8400551,'chatgpt-image-inputs-faq')]]
+ },
+ '제미나이':{
+  '기능 한눈에':[['Gemini 앱 한국어 고객센터',gHome]],
+  '메뉴 사용설명서':[['Gemini 앱 사용하기',g(13275745)]],
+  '음악 30초':[['Gemini 앱으로 음악 생성하기',g(16901237)]],
+  '영상 만들기':[['Gemini 앱으로 동영상 생성하기',g(16126339)]],
+  '노트북':[['Gemini 앱의 노트북으로 프로젝트 정리하기',g(16972047)]],
+  '캔버스':[['Canvas로 문서와 앱 만들기',g(16047321)]],
+  'Deep Research':[['Gemini 앱에서 Deep Research 사용하기',g(15719111)]],
+  '가이드 학습':[['Gemini 앱에서 학습 도구 사용하기',g(16448384)]],
+  '태스크':[['Gemini 작업 및 워크플로 관리하기',g(17094507)]],
+  '예약':[['Gemini 작업 예약 만들기 및 관리하기',g(17094710)]],
+  '개인 인텔리전스':[['Google 앱을 연결해 Gemini 개인화하기',g(16598406)]],
+  'Google 검색':[['Gemini의 답변 출처와 관련 링크 확인하기',g(14143489)]],
+  'Live (휴대폰)':[['Gemini Live로 자연스럽게 대화하기',g(15274899)]],
+  '나노바나나 이미지':[['Gemini 이미지 생성·편집',imgG]],
+  '나노바나나 인포그래픽':[['Gemini 이미지 생성·편집',imgG]],
+  '파일 첨부':[['Gemini 파일 첨부·분석',g(14903178)]],
+  '맞춤설정':[['Gemini 채팅 환경 맞춤설정',g(18736938)],['Gem 시작하기',g(15236321)]],
+  '핀터레스트 레퍼런스':[['Pinterest에서 아이디어 검색',pin],['Gemini 이미지 생성·편집',imgG]]
+ },
+ 'Claude':{
+  '기능 한눈에':[['Claude 한국어 지원 센터',anthHome]],
+  '메뉴 사용설명서':[['Claude 한국어 지원 센터',anthHome],['Claude Cowork 시작하기',a(13345190)]],
+  '프로젝트':[['Claude 프로젝트란?',a(9517075)],['Cowork의 프로젝트',a(14116274)]],
+  '아티팩트':[['Claude 아티팩트 사용하기',a(17153992)]],
+  '플러그인':[['Claude에서 플러그인 사용하기',a(13837440)]],
+  '폴더 추가':[['Claude Cowork의 웹·데스크톱·모바일 차이',a(15520349)],['Claude Cowork 시작하기',a(13345190)]],
+  '예약됨':[['Claude Cowork에서 반복 작업 예약하기',a(13854387)]],
+  '리서치':[['Claude에서 연구(리서치) 사용하기',a(11088861)]],
+  'Design':[['Claude Design 시작하기',cDesign]],
+  '디자인 시스템':[['Claude Design에서 디자인 시스템 설정하기',a(14604397)]],
+  '슬라이드':[['Claude로 파일 생성·편집하기(PowerPoint 포함)',cFile]],
+  '모션그래픽':[['관련 안내 · Claude 아티팩트',a(17153992)],['관련 안내 · Claude Design 시작하기',cDesign]],
+  '한글 서식 스킬':[['맞춤 스킬 만들기',cSkill],['Claude 파일 생성 안내',cFile]],
+  'Skill 녹화':[['관련 안내 · 맞춤 스킬 만들기',cSkill]],
+  '파일·사진 추가':[['Claude에 파일 업로드하기',a(8241126)]]
+ },
+ 'Canva':{
+  '기능 한눈에':[['Canva 한국어 도움말 목록',v('help/topics/')]],
+  '메뉴 사용설명서':[['Canva 한국어 도움말 목록',v('help/topics/')]],
+  '이미지 편집 사용설명서':[['Canva 사진 편집기로 사진 편집하기',canvaPhoto]],
+  'AI 프레젠테이션':[['Canva AI로 프레젠테이션 만들기',canvaAI]],
+  '매직 레이어':[['Canva 매직 레이어 알아보기',magicLayers]],
+  '원고 → PPT 흐름':[['Canva AI로 프레젠테이션 만들기',canvaAI]],
+  'AI 앱과 연결':[['ChatGPT에서 Canva 플러그인 사용하기',v('help/connect-chatgpt-to-canva/')],['Canva AI 커넥터 소개',v('ai-connector/')]],
+  '템플릿·디자인 만들기':[['Canva 무료 템플릿',v('templates/')]],
+  '요소':[['Canva 요소 도움말',v('help/elements/')]],
+  '텍스트':[['Canva 텍스트 서식 지정',v('help/format-text/')]],
+  '브랜드 센터':[['Canva 브랜드 키트 설정하기',v('help/brand-kit/')]],
+  '업로드 항목':[['사용자 기기에서 파일 업로드',v('help/upload-from-device/')]],
+  '도구':[['Canva 사진 편집 도구',canvaPhoto]],
+  '전체 · 요소 · 영역 지정':[['Canva 사진 편집 도구',canvaPhoto]],
+  '조정':[['Canva 사진 밝기·색상 조정',canvaPhoto]],
+  'Magic Layers':[['Canva 매직 레이어',magicLayers]],
+  'Magic Edit':[['Canva AI 사진 편집',canvaPhotoAI]],
+  '해상도 향상':[['Canva 이미지 해상도 향상',v('features/image-enhancer/')]],
+  '배경 제거':[['Canva에서 배경 제거하기',v('help/background-remover-variantb/')]],
+  'Magic Eraser':[['Canva 매직 지우개',v('features/magic-eraser/')]],
+  '이미지로 동영상 생성':[['Canva 사진을 동영상으로 만들기',v('ai-image-to-video/')]],
+  '배경 생성':[['Canva AI 배경 생성기',v('create/ai-background/')]]
+ }};
+ const notes={
+  'ChatGPT|라이브러리':'올린 파일을 찾는 ‘라이브러리’와 만든 그림을 보는 ‘이미지’는 공식 안내도 따로 있어요.',
+  'Claude|한글 서식 스킬':'HWPX 전용 공식 안내가 아니라, 맞춤 스킬과 지원 파일 형식을 확인하는 링크예요.',
+  'Claude|Skill 녹화':'녹화 버튼 전용 도움말 대신, 맞춤 스킬에 대한 한국어 공식 안내를 연결했어요.',
+  'Claude|모션그래픽':'이 탭의 실습 방식은 예시예요. 링크에서는 관련 제작 도구를 확인할 수 있어요.'
+ };
+ function el(tag,txt,cls){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
+ function link(entry,feature,compact){
+  const [label,url]=entry,b=el('a',(compact?'공식 출처 ↗':label+' ↗'),'gh-source-link'+(compact?' gh-source-link-row':''));
+  b.href=url;b.target='_blank';b.rel='noopener noreferrer';b.setAttribute('aria-label',feature+' · '+label+' (한국어 공식 출처, 새 탭)');return b;
+ }
+ function box(entries,feature,note){
+  const aside=el('aside',null,'gh-source-box');aside.setAttribute('aria-label',feature+' 공식 출처');
+  aside.append(el('b','공식 출처 확인하기'),...entries.map(e=>link(e,feature,false)));
+  if(note)aside.append(el('span',note,'gh-source-note'));return aside;
+ }
+ function addOfficial(){
+  if(typeof VIEW==='undefined'||VIEW!=='apps')return;
+  const app=APPS[S.app||0],card=app?.cards[S.fc||0],r=document.getElementById('R');
+  if(!r||!app||r.querySelector('.gh-source-box'))return;
+  if(app.n==='데스크톱 앱'){
+   const anchor=r.querySelector(':scope > .bar');
+   const entry=box([['ChatGPT 데스크톱 앱 사용 안내',desk],['ChatGPT Work 및 Codex',work],['Claude Cowork의 웹·데스크톱·모바일 차이',a(15520349)]],'데스크톱 앱');
+   if(anchor)anchor.after(entry);else r.prepend(entry);return;
+  }
+  const list=byApp[app.n];if(!card||!list)return;
+  const entries=list[card.n];if(!entries)return;
+  const panel=box(entries,card.n,notes[app.n+'|'+card.n]);
+  const table=r.querySelector('.gh-focus-detail > table'),bar=r.querySelector(':scope > .bar');
+  if(table)table.after(panel);else if(bar)bar.after(panel);else r.prepend(panel);
+  if(card.n==='메뉴 사용설명서'){
+   r.querySelectorAll('.man .mm-r').forEach(row=>{
+    const title=row.querySelector('.mm-t b')?.textContent?.trim();
+    const specific=list[row.dataset.go]||list[title];
+    if(specific?.length)row.after(link(specific[0],title,true));
+   });
+  }
+  if(card.n==='이미지 편집 사용설명서'){
+   r.querySelectorAll('.cv-list .mc').forEach(row=>{
+    const title=row.querySelector('.mc-t b')?.textContent?.trim();
+    if(list[title]?.length)row.append(link(list[title][0],title,true));
+   });
+  }
+ }
+ const prev=render;render=function(){const result=prev.apply(this,arguments);addOfficial();return result};
+})();
+</script>
 <script>homeAppHash();render();</script></body></html>
