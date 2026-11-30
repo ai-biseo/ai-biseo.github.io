@@ -2447,7 +2447,7 @@ dwInstr=function(d){var h=_dwInstr1109b(d);if(!d.fullT&&!d.full)return h;return 
 
  function compactPrompt(d,kind,renderer,args){
   var h=renderer.apply(null,args);
-  if(kind==='ins'&&['all','card','blog','info','flyer','toon'].includes(d.id)){
+  if(kind==='ins'&&['blog','toon'].includes(d.id)){
    var lines=String(DWTXT[kind]||'').split('\n');
    var role=lines.findIndex(function(x){return /^너는\s/.test(x.trim());});
    if(role>=0){

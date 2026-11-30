@@ -2735,6 +2735,18 @@ const current=render;render=function(){const result=current.apply(this,arguments
 })();
 </script>
 <style id="gh-beginner-lesson">
+#app .fg-top:has(.gh-overview-jump){display:grid;grid-template-columns:minmax(0,1fr)}
+#app .fg-top .gh-overview-jump,#R .gh-overview-detail-jump{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;box-sizing:border-box;min-height:52px;padding:8px 12px;border:1px solid #1e5947;border-radius:9px;background:#205d49!important;color:white!important;text-align:center;cursor:pointer}
+#app .fg-top .gh-overview-jump:hover,#R .gh-overview-detail-jump:hover{background:#174936!important}
+#app .fg-top .gh-overview-jump :is(strong,small),#R .gh-overview-detail-jump :is(strong,small){display:block;color:white!important}
+#app .gh-overview-jump .gh-ov-wording{display:grid;gap:1px;white-space:normal}
+#app .gh-overview-jump strong{font-size:16px;font-weight:800;line-height:1.25}
+#app .gh-overview-jump small{font-size:12px;font-weight:600;line-height:1.3}
+#app .gh-overview-jump .gh-ov-finger{font-size:21px;line-height:1.2}
+#app .gh-overview-jump:focus-visible{outline:3px solid #e6a141;outline-offset:2px}
+#R .gh-overview-detail-jump{display:none}
+@media(max-width:900px){#R .gh-overview-detail-jump{display:flex}}
+
 #R .gh-lesson{display:grid;gap:12px;margin:10px 0;padding:clamp(9px,2vw,18px);border:1px solid #d9e7e0;border-radius:14px;background:#fff;color:#18342b;min-width:0;font-size:15px;line-height:1.62}
 #R .gh-lesson h3{font-size:16px;font-weight:750;margin:0 0 4px;color:#194b3b}
 #R .gh-lesson p{margin:0;font-weight:400;overflow-wrap:anywhere}
@@ -2823,6 +2835,28 @@ function addLesson(){
  if(!lessons[app?.n]||!r)return;
  document.querySelectorAll('#app .fg-b').forEach(b=>{if(b.textContent.trim()==='메뉴 사용설명서')b.remove()});
  const lesson=RMAP[key];
+ const nav=document.querySelector('#app .fg-top .fg-b');
+ function returnToOverview(i){
+  S.fc=i;S.ut=0;save();render();
+  const region=document.querySelector('#R .gh-source-hint');
+  if(region){
+   region.setAttribute('tabindex','-1');
+   region.focus({preventScroll:true});
+   if(matchMedia('(max-width:900px)').matches)region.scrollIntoView({block:'start'});
+  }
+ }
+ function overviewControl(button,detail){
+  button.classList.add('gh-overview-jump');
+  button.setAttribute('aria-label',detail?'기능 한눈에로 돌아가기':'기능 한눈에');
+  const finger=make('span','👆','gh-ov-finger');finger.setAttribute('aria-hidden','true');
+  const wording=make('span',null,'gh-ov-wording');
+  wording.append(make('strong','기능 한눈에'),make('small',detail?'여기를 눌러 전체 기능으로 돌아가기':'눌러서 전체 기능 보기'));
+  button.replaceChildren(finger,wording);
+ }
+ if(nav){
+  overviewControl(nav,Boolean(lesson));
+  nav.onclick=()=>returnToOverview(Number(nav.dataset.i));
+ }
  if(!lesson){
   Array.from(r.querySelectorAll('.ovg .gh-overview-source')).forEach(w=>{
    const bt=w.querySelector('button[data-feature]'), data=RMAP[app.n+'|'+app.cards[+(bt?.dataset.feature)]?.n], td=w.querySelectorAll('td');
@@ -2835,6 +2869,12 @@ function addLesson(){
  const [what,uses,where,say,outcome,detail,type]=lesson;
  const current=[...r.children].filter(c=>!c.classList.contains('bar'));
  const shell=make('section',null,'gh-lesson');
+ if(nav){
+  const jump=make('button',null,'gh-overview-detail-jump');jump.type='button';
+  overviewControl(jump,true);
+  jump.onclick=()=>returnToOverview(Number(nav.dataset.i));
+  shell.append(jump);
+ }
  const lead=make('div',null,'gh-l-intro');lead.append(make('h3','어떤 기능이에요?'),make('p',what));
  const use=make('div',null,'gh-l-uses');use.append(make('strong','이럴 때 써요'));const chips=make('ul');uses.split(' · ').forEach(v=>chips.append(make('li',v)));use.append(chips);
  const how=make('div',null,'gh-l-how');how.append(make('h3','이렇게 따라 해요'));const ol=make('ol',null,'gh-l-steps');
