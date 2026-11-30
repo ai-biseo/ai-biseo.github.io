@@ -711,7 +711,25 @@ mark,.out mark,.pbox mark,.docv mark,.jxpv mark,.bb mark,.d-table mark,.pane mar
 .work-pedit{padding:5px 12px 12px;display:grid;gap:5px}.work-pedit label{font-size:13px;font-weight:700;color:#315143}.work-pedit textarea{display:block;width:100%;min-height:220px;height:clamp(220px,43vh,430px);resize:vertical;padding:9px 10px;border:1px solid #a5c3b5;border-radius:8px;font:inherit;font-size:14px;line-height:1.55;color:#1d352b}.work-pedit button{justify-self:start}.work-pedit textarea:focus-visible{outline:2px solid #358667;outline-offset:2px}
 .work-pout{overflow-wrap:anywhere}.mfx-left .mfx-info{margin-top:7px!important}.mfx-left .mfx-mini{margin-block:3px}.mfx-left .qb{margin-bottom:3px}.mfx-left .mfx-settings{margin-top:4px}
 #R .work-pout mark,#R .docv mark{text-decoration:underline solid #ba4037 1px;text-underline-offset:2px;background:transparent!important;font-weight:650!important}
-</style><link rel="stylesheet" id="group-home-shared-frame" href="group-home-layout.css?v=20261130-25"></head><body><div class="wrap"><header class="work-nav"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></header><main id="app"></main></div><div class="toast" id="toast"></div><script>/* 2026.11.29 기흥 v2 · 엔터 한 칸 입력 개편 (v2: 오른쪽 입력칸에 왼쪽 항목 줄과 맞춘 연한 가로줄)
+</style><link rel="stylesheet" id="group-home-shared-frame" href="group-home-layout.css?v=20261130-25"><style id="gh-month-reference">.mcards{flex:1;min-height:0;overflow:auto;padding:10px 12px;display:grid;gap:8px;align-content:start}
+.mcard{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}.mcard.open{border-color:var(--w);box-shadow:0 3px 12px rgba(226,134,90,.15)}
+.mch{display:flex;align-items:center;gap:8px}.mch .no{width:24px;height:24px;border-radius:50%;background:var(--w);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13px}.mch b{font-size:16px}.mch small{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.mcb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0;font-size:13.5px}.mcb .lb{display:inline-block;font-size:11.5px;font-weight:900;background:#f1f3f2;border-radius:5px;padding:1px 6px;margin-right:6px}.mcb i{font-style:normal;display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:2px 3px 0 0}
+.mct{display:flex;gap:6px;align-items:center;margin-top:6px}.mct .pt{padding:6px 12px;font-size:13.5px}.mform{margin-top:8px;background:#eef1f0;border-radius:10px;padding:10px}.mform .dpaper{padding:18px 20px;font-size:14px}
+.gh-month .mct{flex-wrap:wrap}
+.gh-month .mch .no{flex:none}
+.gh-month .mch b{min-width:0;overflow-wrap:anywhere}
+.gh-month #R .bar .t{min-width:0;white-space:normal}
+.gh-m28-in{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gh-month .sel2 input,.gh-m28-in input{border:1px solid var(--line);border-radius:8px;background:white;width:100%;min-width:0;padding:6px 8px;color:var(--ink)}
+.gh-m28-in label{min-width:0;display:grid;gap:3px}
+.gh-month .mcb,.gh-month .mct{min-width:0}
+@media(max-width:520px){.gh-month .mcb{grid-template-columns:1fr}.gh-month .mform{padding:4px}.gh-month .mform .dpaper{padding:8px}.gh-month .mct .dlb{margin-left:0}}
+</style><style id="gh-generator-title-peach">
+body #app .view:has(.gh-generator-primary) .qrow .qb{background:#ffeddd!important;border-color:#e9be9c!important;color:#512e1b!important}
+body #app .view:has(.gh-generator-primary) .qrow .qb :is(b,small,em){color:#512e1b!important}
+body #app .view:has(.gh-generator-primary) .qrow .qb i{background:#a65227!important;color:#fff!important}
+</style></head><body><div class="wrap"><header class="work-nav"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></header><main id="app"></main></div><div class="toast" id="toast"></div><script>/* 2026.11.29 기흥 v2 · 엔터 한 칸 입력 개편 (v2: 오른쪽 입력칸에 왼쪽 항목 줄과 맞춘 연한 가로줄)
    - 왼쪽 항목 라벨 + 오른쪽 하나의 큰 textarea(엔터로 줄바꿈) + 가상 예시 넣기
    - 계획서·일지 공통 구조, 오른쪽 상단 서식 보기 / 결재란·서명란 / 항목 빼기·추가
    - dubaero.kr/giheung/v2/ 전용 (홈·/lectures/·/giheung/ v1은 건드리지 않음) */
@@ -1469,6 +1487,7 @@ const RSTKEYS={
  room:[]
 };
 function v2reset(){
+ if(VIEW==='month'){delete S.month28;save();render();toast('이달의 추천 선택과 입력을 지웠어요');return;}
  if(VIEW==='gen'||VIEW==='room'){workPrompts.delete(workPromptKey());delete S.reason;delete S.evidence;delete S.nextAct;}
  const ks=(RSTKEYS[VIEW]||[]).concat(/^(plan|promo|gen)$/.test(VIEW)?['workBiz','workBizOpen','pnameOpen','manualKind','observed','prepNote','support','staff','tel','more','actualEval','b','p','custom','name']:[]);
  ks.forEach(k=>{delete S[k];delete S[k+'O'];delete S[k+'X']});
@@ -1484,7 +1503,7 @@ const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;retur
 
 /* ================= 라우팅 ================= */
 const VIEWS={};let VIEW='home';
-function refreshWork(){const k=location.hash.slice(1);VIEW=({plan:'plan',journal:'plan',promo:'promo',gen:'gen',room:'room'})[k]||'plan';if(k==='plan'||k==='journal')S.pl=k==='journal'?1:0;render();}
+function refreshWork(){const k=location.hash.slice(1);VIEW=({plan:'plan',journal:'plan',promo:'promo',gen:'gen',room:'room',month:'month'})[k]||'plan';if(k==='plan'||k==='journal')S.pl=k==='journal'?1:0;render();}
 function go(v){if(v==='home')location.assign('./');else location.hash=v}
 window.addEventListener('hashchange',refreshWork);
 function render(){window.RIGHT=null;FL=[];document.querySelector('header').style.display=VIEW==='home'||!VIEWS[VIEW]?'none':'grid';const app=document.getElementById('app');const f=VIEWS[VIEW]||VIEWS.home;
@@ -2202,6 +2221,72 @@ function flashPrev(k,v){setTimeout(()=>{const R=document.getElementById('R');if(
  if(el){el.classList.add('xflash');el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>el.classList.remove('xflash'),1800)}
  let t=document.getElementById('xtoast');if(!t){t=document.createElement('div');t.id='xtoast';document.body.appendChild(t)}t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)},60)}
 document.head.insertAdjacentHTML('beforeend','<style>.xbox{border:1.5px solid #F0B98C;background:#FFFBF6;border-radius:12px;padding:8px 10px;display:grid;gap:6px}.xbox .ptabs{margin:0}.xflash{outline:3px solid #E07A2E!important;outline-offset:3px;background:#FFF1E6!important;transition:background .3s}#xtoast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#2F6B56;color:#fff;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:9999}#xtoast.on{opacity:1;transform:translate(-50%,0)}</style>');
+</script><script id="gh-month-logic">(function(){
+const season=['한겨울','겨울 마무리','봄맞이','봄','초여름 준비','초여름','더운 여름','한여름','초가을','가을','늦가을','연말'];
+const caution=['한파와 빙판을 확인하고 실내 대안을 준비한다.','기온 차가 크면 활동 시간과 복장을 조정한다.','미세먼지와 알레르기 여부를 확인한다.','비가 오면 같은 목표의 실내 활동으로 바꾼다.','야외에서는 자외선과 개인 수분 섭취를 살핀다.','더운 시간대를 피하고 그늘과 휴식 자리를 확인한다.','더위·장마 시 실내 대안을 준비한다.','폭염 시 야외 일정을 줄이고 충분히 쉰다.','비와 강풍 예보가 있으면 이동 활동을 조정한다.','일교차에 맞춰 겉옷과 귀가 시간을 확인한다.','일몰과 기온을 확인해 이동 계획을 조정한다.','추위와 결빙을 확인하고 실내 대안을 준비한다.'];
+// Each option has a concrete resident-led action, materials, and a support cue.
+const bank={
+ meal:['요리·간식','그림 레시피|쉬운 글 순서판·재료 바구니|메뉴 사진 두 장을 보고 선택→고른 순서에 스티커 붙이기→할 수 있는 손질 한 가지 하기','한 접시 역할 바통|역할 그림 카드·앞치마|개인 역할 고르기→씻기·담기 중 한 일씩 맡아 완성→각자 한 일 말하기','우리 집 메뉴 투표|메뉴 사진·투표 스티커|먹고 싶은 메뉴 고르기→결과 확인→다음 장보기 목록에 반영','한 그릇 준비 연습|그릇·개인 물병·재료 카드|필요한 도구 찾기→내 그릇에 먹을 만큼 담기→사용한 자리를 정리','남은 재료 찾아보기|냉장고 재료 사진·보관 표시|사용할 수 있는 재료 찾기→간단한 조합 고르기→남은 재료를 표시해 정리'],
+ budget:['장보기·금전관리','사진 목록 장보기|그림 목록·장바구니|살 물건 고르기→같은 그림의 물건 찾아 담기→목록에 표시','예산 안에서 두 가지 비교|가격표·모형 돈|두 물건의 가격 읽기→예산 안의 선택 정하기→계산 결과 맞춰보기','카운터 말하기 연습|물건 카드·모형 영수증|필요한 물건 말하기→가격을 확인하고 결제 역할극→영수증에서 금액 찾기','장바구니 정리 미션|바구니·분류 표지|구입 물건 펼치기→보관 위치별로 나누기→다음에 필요한 물건 표시','일주일 작은 지출 기록|큰 글씨 기록지·필기구|지출 항목 한 가지 고르기→금액을 적거나 표시하기→다음에 쓰고 싶은 금액 정하기'],
+ chores:['일상생활 기술','사진 순서표|실물 사진·스티커|할 일을 한 가지 고르기→필요한 도구를 찾아 순서대로 해보기→완료한 칸 표시','내 물건 제자리 찾기|바구니·큰 글씨 이름표|자주 쓰는 물건 고르기→찾기 쉬운 위치 정하기→다시 꺼내 보고 위치 확인','함께 고르는 집안일|역할 카드·타이머|각자 하고 싶은 역할 고르기→도움이 필요한 일 나누기→끝난 자리 같이 확인','내일 준비 바구니|바구니·준비표|내일 사용할 것 생각하기→준비물만 바구니에 담기→빠진 것이 있는지 확인','5분 생활 루틴|그림 체크표·개인용품|할 수 있는 단계 하나 정하기→시간을 정해 연습→다음에 혼자 할 부분 선택'],
+ route:['대중교통·지역시설 이용','동네 동선 미리보기|쉬운 글 지도·사진|가고 싶은 곳 고르기→지도에서 이동 순서를 표시→쉬어 갈 곳 고르기','한 정거장 연습|교통카드·정류장 사진|요금과 방향 확인→탑승하거나 실내에서 역할극→내릴 곳 말하기','동네 가게에서 직접 요청|메뉴·요청 그림 카드|메뉴나 필요한 물건 고르기→내 방식으로 요청→받은 물건 확인','공공시설 이용 순서|시설 안내사진·이용 메모|방문할 시설 고르기→문의 위치와 이용 규칙 미리 찾기→현장에서 한 가지 이용','돌아오는 길 체크|연락 카드·동선표|돌아오는 경로 고르기→길을 찾기 어려울 때 도움 요청 연습→귀가 위치 확인'],
+ choice:['입주자 자치·개별지원','내가 고르는 오늘|선택 사진 카드·스티커|두 가지 활동을 보고 고르기→고른 이유를 말·그림으로 표현→결정 반영 여부 확인','도움을 요청하는 연습|요청 문장 카드·실물|혼자 할 일과 도움이 필요한 일 나누기→원하는 도움 말하기→도움 수준 조정','우리 집 한 가지 회의|순서 카드·기록지|바꾸고 싶은 일 하나 제안→차례로 의견 내기→합의한 내용 그림으로 남기기','내 순서와 내 속도|그림 일정표·타이머|먼저 하고 싶은 단계 고르기→원하는 속도로 해보기→멈춤·계속 신호 정하기','이번 달 나의 작은 목표|목표 그림·체크지|쉬운 목표 한 가지 정하기→오늘 할 한 단계 연습→다음에 스스로 할 부분 선택'],
+ safe:['건강·안전·인권','우리 집 안전 지도|큰 글씨 안내표·색 스티커|위험하거나 불편한 장소 고르기→안전한 이동·피난 위치를 확인→쉬운 글로 표시','도움 요청 연습|비상연락 카드·상황 그림|도움이 필요한 상황 구분→누구에게 어떻게 알릴지 역할극→내 연락 카드 확인','나의 경계 표현 카드|동의·거절 그림 카드|원하거나 싫은 상황 선택→거절·동의 표현 연습→상대의 답을 기다리기','불편한 점 말하는 시간|빈 메모 카드·그림|불편한 상황을 가상으로 고르기→상담·고충 창구를 확인→말하지 않을 권리도 안내','편한 건강 습관 고르기|생활 그림표·개인 물병|가능한 생활습관 하나 고르기→개인 속도로 짧게 해보기→편했는지 사진 없이 기록'],
+ fun:['여가·문화·이웃 교류','나 혼자 즐기는 취미|보드게임·음악·그림 선택 카드|혼자 하고 싶은 활동 고르기→조용한 자리에서 내 속도로 즐기기→다음에 하고 싶은 것 표시','둘이서 차례 놀이|쉬운 규칙 카드·탁상 놀이|놀이와 짝을 선택→차례를 표시하며 함께 진행→좋았던 규칙 한 가지 고르기','계절 작품 한 조각|종이·굵은 사인펜·스티커|계절 모양이나 색 고르기→내 방식으로 꾸미기→원하는 경우에만 서로 보여주기','내 음악 쉬는 시간|음악 목록·볼륨 표시 카드|듣고 싶은 노래를 골라 듣기→느낌을 그림이나 말로 표현→함께 들을지 스스로 고르기','동네 취미 한 번 체험|시설 사진·이동 메모|관심 있는 체험 하나 고르기→이용 방법과 조용한 쉼터 확인→짧게 참여하고 마음에 든 점 정리'],
+ job:['직업·자립 준비','작업 순서 카드|순서 카드·연습 도구|원하는 작업 하나 고르기→두 단계로 나눠 연습→혼자 한 부분 표시','내가 잘한 일 소개|관심 카드·기록판|관심 있는 역할 고르기→역할에 필요한 행동 연습→내가 잘한 점 말하기','시간 맞춰 준비하기|시계·준비 카드|시작 시간과 준비물 확인→준비물 챙기기 연습→끝난 뒤 확인표 작성','짧은 질문 답하기|그림 질문표·메모|내 관심과 관련된 질문 고르기→말·그림으로 답해 보기→다시 말해보고 싶은 답 선택','우리 동네 일터 알아보기|시설 공개 안내·메모|관심 일터 조사→어떤 일을 하는지 한 가지 관찰→다음에 알아볼 것 정하기'],
+ link:['가족·지역자원 연계','내 소식을 직접 전해요|안부 카드·동의 체크표|누구에게 무슨 내용을 전할지 고르기→쉬운 문장 만들기→원하는 때에 전하기','이웃 이용 안내 찾기|동네 시설 지도·공개 안내|이용하고 싶은 지역시설 고르기→이용 시간과 필요한 지원 확인→연락 방법 적기','함께하는 안부 시간|통화 순서 카드·개인 메모|통화 상대와 시간을 고르기→나누고 싶은 한 가지 준비→공유해도 되는지 확인','지역 모임 알아보기|공개 공고·쉬운 글 메모|관심 있는 모임 고르기→참여 조건과 이동 방법 확인→가 볼지 스스로 정하기','도와주는 사람 지도|빈 관계 지도·색연필|이해하기 쉬운 도움 영역 고르기→공적 지원 창구 정리→필요할 때 연락 연습'],
+ operation:['시설 운영·후원','고맙다는 마음 전하기|카드·꾸미기 재료|참여 여부를 스스로 정하기→고마웠던 일을 카드로 표현→사진이나 이름을 빼고 전달 준비','시설에 필요한 물품 함께 정하기|사진 목록·스티커|필요한 생활물품 제안→우선순위에 표시→담당자가 구입·후원 여부 확인','후원으로 달라진 일 정리|확인된 물품·활동 기록|실제 사용한 곳 확인→승인된 자료만 한 장으로 정리→감사 문구 검토','자원봉사자와 활동 약속|역할표·쉬운 글 안내|입주자가 원하는 도움 묻기→봉사자의 역할과 금지사항 확인→활동 뒤 개선점 한 가지 정리','우리 집 개선 아이디어 회의|익명 제안 카드·기록지|불편한 점 한 가지 생각하기→함께 해결책 고르기→담당과 확인 시기 정하기']
+};
+const main=['chores','route','choice','safe','fun','job','link','operation','choice'];
+function infer(i,p){
+ if(i===0){if(/장보기|금전/.test(p))return'budget';if(/요리|식단|떡볶이|김밥|간식|식사|밥 짓|냉장고/.test(p))return'meal';}
+ if(i===4&&/산책|나들이|도서관|시장/.test(p))return'route';
+ return main[i]||'choice';
+}
+const picks=['기본 활동','혼자 해보기','함께 해보기','쉬운 순서로 연습','선택·소감 나누기'];
+const pickedNotes=['고른 프로그램을 부담 없는 순서로 진행해요.','한 사람씩, 본인이 고른 단계와 속도로 진행해요.','짝이나 소그룹으로 역할을 나누어 진행해요.','그림이나 실물로 단계를 쪼개 필요한 만큼만 지원해요.','참여자가 각자의 선택을 말·그림·손짓으로 나누게 해요.'];
+function init(){return S.month28||(S.month28={m:new Date().getMonth(),b:0,p:0,t:0,g:0,a:0,selected:-1,log:0,people:'',place:'',other:''})}
+function dval(s){return esc(String(s||''))}
+function set(k,v){const z=init();z[k]=v;if(k==='b'){z.p=z.t=z.g=0;z.other=''}z.selected=-1;save();render()}
+function txt(k,v){const z=init();z[k]=v;if(k==='other'){z.selected=-1;}save();if(window.RIGHT)RIGHT()}
+function open(i,log){const z=init();z.selected=z.selected===i&&z.log===log?-1:i;z.log=log;save();RIGHT();if(z.selected>=0)document.querySelector('.gh-month .mcard.open .mform')?.scrollIntoView({block:'nearest'});}
+window.ghMonth28={set,txt,open};
+const chips28=(z,k,arr)=>'<div class="chips">'+arr.map((x,i)=>'<button type="button" class="chip'+(z[k]===i?' on':'')+'" aria-pressed="'+(z[k]===i)+'" onclick="ghMonth28.set(\''+k+'\','+i+')">'+dval(x)+'</button>').join('')+'</div>';
+const select28=(label,z,k,arr)=>'<label><span>'+label+'</span><select aria-label="'+label+' 선택" onchange="ghMonth28.set(\''+k+'\',+this.value)">'+arr.map((v,i)=>'<option value="'+i+'"'+(z[k]===i?' selected':'')+'>'+dval(v)+'</option>').join('')+'</select></label>';
+function list28(z,p){
+ const type=infer(z.b,p), bankRows=bank[type], a=z.a,off=(z.m+a)%5;
+ return Array.from({length:5},(_,i)=>{
+  const [title,items,flow]=bankRows[1+(off+i)%5].split('|'), [one,two,three]=flow.split('→');
+  const added=/버스|대중교통/.test(p)?' 출발·복귀의 노선과 요금을 각자 확인하고, 도움 요청 문장을 준비한다.':/자치회의|자치 모임/.test(p)?' 입주자가 고른 안건과 결정 사항을 남기고 다음 확인 날짜를 함께 정한다.':/장보기/.test(p)?' 그림 장보기 목록과 개인 예산을 확인하고, 계산 뒤 영수증에서 금액을 찾아본다.':'';
+  const support=type==='meal'?'재료·알레르기와 식사 지원 계획을 먼저 확인하고, 화기·칼은 담당자가 관리한다.':type==='route'?'이동 경로·화장실·쉼터를 확인하고, 개인별 이동 지원을 준비한다.':'거절하거나 다른 방법을 고를 수 있게 하고, 개인별 의사소통과 감각 지원을 준비한다.';
+  return {t:season[z.m]+' '+title,k:bankRows[0],items:items.split('·').map(s=>s.trim()),flow:flow+' · '+pickedNotes[a],steps:[['활동 소개·선택',5,'“'+p+'”의 오늘 활동을 안내한다. '+one+'.'],['본 활동',15,two+'. '+pickedNotes[a]],['정리·소감',10,three+'. 도움 없이 한 부분과 지원이 필요한 부분을 나눠 확인한다.'+added]],support};
+ });
+}
+function text28(z,p){return'<div class="gh-m28-in"><label>인원<input inputmode="numeric" aria-label="인원" value="'+dval(z.people)+'" oninput="ghMonth28.txt(\'people\',this.value)" placeholder="예: 4명"></label><label>장소<input aria-label="장소" value="'+dval(z.place)+'" oninput="ghMonth28.txt(\'place\',this.value)" placeholder="예: 공동생활가정 거실"></label></div>'}
+const renderMonth=()=>{
+ const z=init(),b=BIZ[z.b]||BIZ[0],p=()=>z.b===BIZ.length-1?(z.other.trim()||'[프로그램명]'):(b.p[z.p]||b.p[0]);
+ const targets=b.t?.length?b.t:['입주자','시설장·종사자'],goals=b.g?.length?b.g:['자기결정 경험','생활 속 자립'];
+ const left='<div class="gl">월</div>'+chips28(z,'m',Array.from({length:12},(_,i)=>(i+1)+'월'))+
+  '<div class="sel2">'+select28('사업',z,'b',BIZ.map(x=>x.n))+(z.b===BIZ.length-1?'<label><span>프로그램</span><input aria-label="프로그램 직접 입력" value="'+dval(z.other)+'" oninput="ghMonth28.txt(\'other\',this.value)" placeholder="프로그램명 직접 입력"></label>':select28('프로그램',z,'p',b.p))+'</div>'+
+  '<div class="gl">대상</div>'+chips28(z,'t',targets)+'<div class="gl">목표</div>'+chips28(z,'g',goals)+
+  '<div class="gl">활동 <small>고르면 추천 5가지가 바뀌어요</small></div>'+chips28(z,'a',picks)+'<div class="gl">추가 입력 정보</div>'+text28(z,p());
+ return view('이달의 추천',left,()=>{
+  const pn=p(),month=z.m+1,bs=b.n,t=targets[z.t]||targets[0],g=goals[z.g]||goals[0],list=list28(z,pn);
+  const rows=(I,lg)=>{
+   const date=month+'월 [날짜·시간] / '+(z.place.trim()||'[장소]'),people=(t||'입주자')+' / '+(z.people.trim()||'[인원]');
+   const common=[['문서 구분',lg?'추천 기반 일지 작성용 · 실제 관찰 후 기록':'이달의 추천으로 만든 계획 초안 · 운영 전 시설 여건 확인'],['프로그램명',I.t],['사업·세부 프로그램',bs+' / '+pn],['일시·장소',date],['참여 대상·인원',people],['활동 목표',g]];
+   if(lg)return common.concat([['진행 내용','[실제로 수행한 내용과 순서를 적어 주세요.]\n계획 참고: '+I.flow],['참여 모습','[본인이 선택한 활동·행동·발언을 관찰한 대로 기록]'],['지원 내용','[실제로 제공한 안내·도구·도움]'],['평가·다음 회기','[목표에 비추어 관찰한 변화와 다음 지원 계획]']]);
+   return common.concat([['진행 방법',I.flow],['세부 진행 순서',I.steps.map((s,i)=>(i+1)+'. '+s[0]+' ('+s[1]+'분): '+s[2]).join('\n')],['준비물',I.items.join(' · ')],['평가 방법','참여자가 직접 고른 것, 시도한 단계, 받은 지원을 회기 후 각각 한 줄로 기록한다.'],['안전·접근성',I.support+' '+caution[z.m]],['담당자·역할','[담당자] · 준비 및 접근성 확인 / 필요 시 [지원 인력] 배치']]);
+  };
+  const I=list[z.selected],lg=!!z.log;
+  let pr='너는 장애인 공동생활가정 프로그램 기획 도우미야. '+month+'월 '+bs+' / '+pn+'에 맞는 추천 프로그램을 비교해 줘. 자료에 없는 실제 운영 내용은 만들지 마.\n'+list.map(x=>x.t+': '+x.flow).join('\n');
+  if(I){const R=rows(I,lg),title=lg?'프로그램 일지':'프로그램 계획서';DOCB=docB(title,R);DOCN=title+'_'+I.t;pr='너는 장애인 공동생활가정 업무 도우미야. 다음 '+title+' 초안을 아래 사실과 서식에 맞춰 다듬어 줘. 없는 사실이나 인원은 [확인 필요]로 남겨.\n'+R.map(x=>'['+x[0]+'] '+x[1]).join('\n');}
+  return aiBar(month+'월 추천 프로그램 5가지 · '+dval(pn),()=>pr)+
+   '<div class="mcards">'+list.map((x,i)=>{const activated=z.selected===i;return '<section class="mcard'+(activated?' open':'')+'"><div class="mch"><span class="no">'+(i+1)+'</span><b>'+dval(x.t)+'</b><small>'+dval(x.k)+'</small></div><div class="mcb"><div><span class="lb">진행 방법</span>'+dval(x.flow)+'</div><div><span class="lb">준비물</span>'+x.items.map(y=>'<i>'+dval(y)+'</i>').join('')+'</div></div><ol class="mst">'+x.steps.map(s=>'<li><u>'+dval(s[0])+' '+s[1]+'분</u> '+dval(s[2])+'</li>').join('')+'</ol><div class="mct"><button type="button" class="pt'+(activated&&!lg?' on':'')+'" aria-expanded="'+(activated&&!lg)+'" onclick="ghMonth28.open('+i+',0)">프로그램 계획서</button><button type="button" class="pt'+(activated&&lg?' on':'')+'" aria-expanded="'+(activated&&lg)+'" onclick="ghMonth28.open('+i+',1)">프로그램 일지</button>'+(activated?dlBtns():'')+'</div>'+(activated?'<div class="mform"><div class="dpaper">'+blocksHTML(DOCB)+'</div></div>':'')+'</section>'}).join('')+'</div>';
+ }).replace('<div class="view">','<div class="view gh-month">');
+}
+VIEWS.month=renderMonth;
+})();
 </script><script>refreshWork();</script>
 <style id="gh-work-guide-style">
 .gh-work-guide{margin:0 0 7px;color:#29433f}
