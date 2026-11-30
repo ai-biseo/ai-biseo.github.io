@@ -25,8 +25,13 @@ function home(){
  const h=$('.ghome',app), columns=h?.querySelector('.gcols');
  if(!h||!columns||$('.gh-tabs',h))return;
  columns.before(tabbar(''));
- const mid=columns.children[1],right=columns.children[2];
- $('.qgrid',mid)?.after(make('div',tools.map(([ic,n,k])=>link(k,'<span class="gh-emoji" aria-hidden="true" data-icon="'+ic+'"></span>'+n,k==='generator'?'gh-accent':'')).join(''),'gh-tools'));
+ const mid=columns.children[1],right=columns.children[2], rows=$('.gboard .bd',columns);
+ const official=rows?.querySelector('li:first-child:has([data-form="gongmun"])');
+ if(official){
+  const row=make('li','<span class="no">1</span><a class="bd-t gh-gen-title" href="#gh-generator">맞춤형 프롬프트 생성기</a><span class="bd-act"><a class="bd-btn pri gh-gen-open" href="#gh-generator">열기</a></span>','gh-gen-row');
+  official.replaceWith(row);
+ }
+ $('.qgrid',mid)?.after(make('div',tools.filter(([, ,k])=>k!=='generator').map(([ic,n,k])=>link(k,'<span class="gh-emoji" aria-hidden="true" data-icon="'+ic+'"></span>'+n,k==='generator'?'gh-accent':'')).join(''),'gh-tools'));
  if(right){
   for(const node of [...right.children])node.hidden=true;
   right.append(make('div','<h2>AI 앱 활용법</h2>'+link('guide','AI 맞춤 설정 가이드','gh-red')+apps.map(([k,n,d],i)=>link('app-'+i,icon(k)+'<b>'+n+'</b><small>'+d+'</small><span aria-hidden="true">›</span>')).join(''),'gh-apps'));
@@ -299,21 +304,34 @@ function quickView(key){
  }
  setupInputs(box,d[2],st,()=>d[4],update);details(k=>{mark(left,k,st.opts[k]);update();},st,left);update();
 }
+const guideIcons={
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M10 2h4l.7 3 1.8 1 2.9-.9 2 3.5-2.2 2v2l2.2 2-2 3.5-2.9-.9-1.8 1-.7 3h-4l-.7-3-1.8-1-2.9.9-2-3.5 2.2-2v-2l-2.2-2 2-3.5 2.9.9 1.8-1z"/>',
+ person:'<circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/>',
+ write:'<path d="M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3"/>',
+ attach:'<path d="M8 12l6-6a4 4 0 0 1 6 6l-8 8a5 5 0 0 1-7-7l8-8m4 4-8 8"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
+ check:'<path d="m4 12 5 5L20 6"/>',
+ plus:'<path d="M5 12h14M12 5v14"/>'
+};
+const gico=k=>'<svg class="gh-stepicon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+(guideIcons[k]||guideIcons.check)+'</svg>';
 const guides=[
- ['ChatGPT','회의 메모를 문서로','이름을 뺀 메모를 붙이고, 안건·결정·담당·기한 순서로 정리해 달라고 말하세요. 날짜와 담당자는 원본과 대조하세요.','https://chatgpt.com/'],
- ['제미나이','공개 자료 찾아 비교','찾을 자료, 지역, 기준일을 알려주고 공식 출처 링크를 함께 달라고 요청하세요.','https://gemini.google.com/app'],
- ['Claude','문서 초안 비교','기관의 빈 서식과 비식별 메모만 올리고, 바뀐 문장을 먼저 비교표로 보여 달라고 요청하세요.','https://claude.ai/new'],
- ['Canva','홍보물 글자를 편집','디자인을 연 뒤 텍스트 상자를 추가해 날짜·장소·신청 방법을 직접 넣고 원문과 대조하세요.','https://www.canva.com/'],
- ['활용 꿀팁','기존 기관 서식 살리기','개인정보가 없는 빈 서식을 사용하세요. 기관 양식이 있으면 항목명·순서를 유지해 달라고 요청하고, 출력 전에 사람이 검수하세요.',''],
- ['데스크톱 앱','웹과 데스크톱 구분','다운로드는 각 서비스의 공식 사이트에서 하세요. 컴퓨터 권한은 실습에 필요한 경우에만 켜세요.','https://chatgpt.com/download/']
+ ['ChatGPT','회의 메모 → 회의록 초안','https://chatgpt.com/','https://help.openai.com/en/articles/8096356-custom-instructions-for-chatgpt',[['plus','새 채팅','ChatGPT를 열고 사이드바에서 ‘새 채팅’을 누르세요. 화면이 좁으면 위쪽 메뉴를 먼저 여세요.'],['write','메시지 입력창','아래 연습 문장을 복사해 입력창에 붙여 넣고 전송 화살표를 누르세요. 처음에는 가상 메모로 연습하세요.'],['check','답변 확인','결정 사항·담당·기한이 구분됐는지 확인하세요. 메모에 없던 날짜나 담당자는 원본과 대조해서 고치세요.']], '다음은 가상 회의 메모야. 다음 달 동네 장보기 연습을 하기로 했어. 장보기 목록은 담당자 A가 준비해. 날짜는 아직 못 정했어. 안건·결정 사항·담당·기한으로 나눈 회의록 초안을 만들어 줘. 없는 정보는 [확인 필요]로 표시해 줘.'],
+ ['제미나이','공개 공지 → 신청 조건 비교','https://gemini.google.com/app','https://support.google.com/gemini/answer/13594961?hl=ko',[['plus','새 채팅','제미나이를 열고 메뉴에서 ‘새 채팅’을 선택하세요.'],['write','입력창에 기준 넣기','공개 공지 링크나 복사한 공개 문구만 넣고, 어떤 조건을 비교할지 적으세요.'],['check','공식 원문 열기','답변에서 링크를 직접 열고 기관명·접수 마감·시간이 맞는지 확인하세요. 링크가 없거나 다르면 답변만 믿지 마세요.']], '이 공개 공지 두 건을 대상·날짜·신청 방법·문의처로 비교해 줘. 공지에 없는 내용은 [확인 필요]로 표시하고, 확인한 공식 링크를 항목별로 알려 줘. [공개 링크 두 개]'],
+ ['Claude','기관 빈 서식 → 작성 초안','https://claude.ai/new','',[['plus','새 채팅','Claude를 열고 새 채팅을 시작하세요.'],['attach','파일 첨부','입력창 주변의 추가·첨부 메뉴에서 빈 서식만 고르세요. 한글 파일이 열리지 않으면 개인정보 없는 서식을 PDF로 저장하거나 항목명을 복사해 넣으세요.'],['check','빈칸과 순서 확인','답변을 받으면 기존 항목 순서와 표가 맞는지 확인해 기관 문서에 옮기세요. 이름이나 실적을 지어내지 않았는지 보세요.']], '첨부한 빈 결과보고서의 항목과 순서를 유지하고, 아래 가상 메모로 초안을 작성해 줘. 확인하지 못한 참여 인원·성과·예산은 [확인 필요]로 표시해 줘. [가상 메모]'],
+ ['Canva','홍보 이미지 → 날짜가 읽히는 포스터','https://www.canva.com/','https://www.canva.com/help/add-and-edit-text/',[['plus','포스터 디자인 열기','홈에서 ‘포스터’를 검색하고 편집할 디자인을 선택하세요.'],['write','텍스트 고치기','이미 있는 글자 상자를 두 번 눌러 행사명·날짜·장소·신청 방법을 입력하세요. 상자가 없으면 왼쪽 ‘텍스트’에서 추가하세요.'],['download','공유 → 다운로드','위쪽 ‘공유’에서 ‘다운로드’를 고르세요. 화면에 올릴 이미지는 PNG, 인쇄용은 PDF를 검토하세요. 저장한 파일의 날짜와 연락처를 한 번 더 읽어 보세요.']], '예시 배치: ① 맨 위에 행사명 ② 가운데 날짜·시간·장소 ③ 아래에 신청 방법과 문의처. 연락처와 날짜는 이미지 안에서 또렷하게 읽히는지 확인하세요.'],
+ ['활용 꿀팁','실제 업무를 연습하기 전 세 가지','', '',[['check','실명 빼기','이용자·보호자 정보는 빼고 ‘이용자 A’나 ‘담당자 B’로 바꾸세요. 사례 원본, 진단명, 연락처, 동의 없는 사진은 외부 AI에 올리지 마세요.'],['write','결과물 모양 먼저 지정하기','“누구에게 보낼지 / 무엇을 만들지 / 꼭 넣을 내용 / 빠진 정보의 표시”를 한 줄씩 적으세요.'],['check','배포 직전에 확인하기','제목, 날짜, 전화번호, 숫자를 원본과 대조하세요. 복사는 발송이나 공개가 아니니, 문서를 확인한 뒤 직접 보내세요.']], '예시: 보호자에게 보낼 문자 초안을 써 줘. 일정이 바뀐 이유는 시설 점검이야. 날짜와 장소는 아직 미정이니 [확인 필요]로 두고, 정중하게 5줄로 써 줘.'],
+ ['데스크톱 앱','웹으로 먼저 연습하고 앱은 필요할 때','https://chatgpt.com/download/','https://chatgpt.com/download/',[['check','웹 먼저 열기','설치가 어려우면 브라우저에서 ChatGPT를 열어 새 채팅부터 연습하세요.'],['download','공식 다운로드','설치한다면 공식 페이지에서 Windows 또는 macOS에 해당하는 항목만 고르세요. 기관 PC에 설치할 권한이 없으면 담당자에게 확인하세요.'],['person','계정과 화면 확인','설치 뒤 기존 계정으로 로그인하세요. 웹에서 하던 작업을 이어갈 때 먼저 계정이 같은지 확인하세요.']], '설치 없이도 시작할 수 있어요. 브라우저에서 가상 회의 메모로 실습한 뒤, 자주 쓰게 되면 데스크톱 앱을 검토하세요.']
 ];
+const settingsGuide=['AI 맞춤 설정 가이드','한 번 적어 두는 내 업무 방식','https://chatgpt.com/','https://help.openai.com/en/articles/8096356-custom-instructions-for-chatgpt',[['person','프로필 메뉴 열기','컴퓨터에서 ChatGPT를 열고 로그인한 다음 프로필 아이콘을 누르세요. 화면 왼쪽 메뉴가 닫혀 있다면 먼저 펼치세요.'],['gear','설정 → 개인 맞춤 설정','톱니바퀴 모양의 ‘설정’을 열고 ‘개인 맞춤 설정(Personalization)’을 고르세요. 계정이나 화면 언어에 따라 표시가 조금 다를 수 있어요.'],['write','맞춤 지침 입력하기','맞춤 설정을 켜고 ‘맞춤 지침(Custom Instructions)’에 오른쪽 연습 문장을 붙여 넣으세요. 화면에 저장 버튼이 보이면 누르세요.'],['check','새 채팅에서 작동 확인','“가상 프로그램 안내문을 5줄로 써 줘”라고 말해 보세요. 쉬운 말로 쓰고 모르는 정보는 비워 두는지 확인하세요.']], '나는 장애인공동생활가정에서 일해요. 공문·일지·홍보 문구는 쉬운 한국어로 써 주세요. 기관 빈 서식의 항목 순서는 유지하고, 없는 날짜·인원·연락처는 [확인 필요]로 표시해 주세요. 이용자와 가족의 개인정보는 입력하지 않아요.'];
 function guide(key){
- const g=key==='guide'?['AI 맞춤 설정 가이드','먼저 개인정보를 지켜요','ChatGPT 설정에서 개인 맞춤 설정·메모리와 데이터 제어 항목을 확인하세요. 민감한 실습은 가상 자료로 하고, 임시 채팅에서도 기관 자료는 허용된 범위 안에서만 사용하세요.','https://chatgpt.com/']:guides[Number(key.slice(4))];
+ const i=Number(key.slice(4)),g=key==='guide'?settingsGuide:guides[i];
  if(!g){goHome();return;}
- const [l,r]=split(key,g[0],'업무를 보면서 한 단계씩 따라 하세요.');
- const sc=make('div','<h2>'+g[1]+'</h2><p>'+esc(g[2])+'</p>','gh-tip');l.append(sc);
- const out=make('pre','','gh-output');out.textContent=g[2];r.firstElementChild.textContent='한눈에 보는 안내';r.append(actions(true,()=>out.textContent),out);
- if(g[3])l.append(make('p','<a class="gh-btn gh-ai" href="'+g[3]+'" target="_blank" rel="noopener">'+icon(key==='guide'?'gpt':(apps[Number(key.slice(4))]||[])[0])+esc(g[0])+' 열기</a>'));
+ const [name,goal,url,source,steps,example]=g;
+ const [l,r]=split(key,name,'왼쪽 순서대로 누르고, 오른쪽 예시로 먼저 연습해 보세요.');
+ l.append(make('div','<h2>'+esc(goal)+'</h2><ol class="gh-guide-steps">'+steps.map(([k,s,t],i)=>'<li><span class="gh-stepnum">'+(i+1)+'</span>'+gico(k)+'<div><b>'+esc(s)+'</b><p>'+esc(t)+'</p></div></li>').join('')+'</ol>','gh-tip'));
+ if(url)l.append(make('p','<a class="gh-btn gh-ai" href="'+url+'" target="_blank" rel="noopener">'+icon(key==='guide'?'gpt':(apps[i]||[])[0])+esc(name==='AI 맞춤 설정 가이드'?'ChatGPT':name)+' 열기 ↗</a>'));
+ if(source)l.append(make('p','<a class="gh-guide-source" href="'+source+'" target="_blank" rel="noopener">공식 도움말 보기 ↗</a>'));
+ const out=make('pre','','gh-output');out.textContent=example;r.firstElementChild.textContent='복사해서 써 보는 예시';r.append(actions(false,()=>out.textContent),out,make('p','실제 이용자·보호자 이름, 연락처, 진단명은 입력하지 마세요.','gh-guide-note'));
 }
 function goHome(){location.hash='';}
 function routeNew(){

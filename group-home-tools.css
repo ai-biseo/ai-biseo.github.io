@@ -93,3 +93,19 @@ body.home-mode .ghome:has(.gh-tools) .gcols>.gbox:nth-child(2)>:is(.gprof,.grec)
  body.home-mode .ghome:has(.gh-apps) .gh-apps{flex:1 0 auto;grid-template-rows:auto repeat(7,minmax(34px,1fr));align-items:stretch}
 }
 @media(min-width:900px) and (max-height:720px){body.home-mode .ghome:has(.gh-tools){--gh-tile:41px}}
+
+/* Paired warm color groups for the two shortcut rows in each group. */
+body.home-mode .ghome:has(.gh-tools) .gcols>section:nth-child(2) .qgrid>.qm:nth-child(n){background:#fceef0!important;border-color:#e8c7ce!important;color:#673b45}
+body.home-mode .ghome:has(.gh-tools) .gcols>section:nth-child(2) .qgrid>.qm:hover{background:#f8dce1!important}
+body.home-mode .ghome:has(.gh-tools) .gcols>section:nth-child(2) .gh-tools>.gh-btn:nth-child(n){grid-column:auto;background:#edf7eb;border-color:#c9dfc4;color:#2c5333}
+body.home-mode .ghome:has(.gh-tools) .gcols>section:nth-child(2) .gh-tools>.gh-btn:hover{background:#dff0db}
+.gh-gen-row .gh-gen-title,.gh-gen-row .gh-gen-open{text-decoration:none}
+.gh-gen-row .gh-gen-title{color:#245c46;white-space:normal}
+.gh-gen-row .gh-gen-title:hover,.gh-gen-row .gh-gen-open:hover{text-decoration:underline}
+.gh-guide-steps{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}
+.gh-guide-steps li{display:grid;grid-template-columns:25px 27px minmax(0,1fr);align-items:start;gap:8px;padding:9px;border:1px solid #cfe2d8;border-radius:7px;background:#f7fcf8}
+.gh-stepnum{display:grid;place-items:center;border-radius:50%;width:24px;height:24px;background:#1b654e;color:#fff;font-weight:800}
+.gh-stepicon{width:24px;height:24px;color:#235b46}
+.gh-guide-steps b{color:#1e4738;font-size:14px}
+.gh-guide-steps p{margin:3px 0 0;font-size:13px;line-height:1.55;color:#304a3f}
+.gh-guide-note,.gh-guide-source{font-size:12px;color:#574838}
