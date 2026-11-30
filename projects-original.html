@@ -1437,6 +1437,22 @@ main,.wrap>section,#v-drawer,#v-vent,#v-heart{background:transparent!important}
 .gh-guide-provider svg,.gh-guide-copy svg{width:15px;height:15px;flex:none}
 #dw-tag.gh-guide-btn:focus-visible,#gh-guide-close:focus-visible{outline:2px solid #207854;outline-offset:2px}
 @media(max-width:570px){.gh-guide-bar{padding:9px 11px}.gh-guide-bar h2{font-size:17px}#gh-guide-content{padding:10px 11px 13px}.gh-guide-vs,.gh-guide-steps,.gh-guide-example{grid-template-columns:1fr}}
+</style><style id="gh-project-simple-guide">
+#gh-guide-dialog{width:min(680px,calc(100vw - 24px));max-width:none;}
+#gh-guide-content{padding:12px 16px 14px}
+.gh-guide-compare{width:100%;table-layout:fixed;border:1px solid #d7e4db;border-spacing:0;border-radius:10px;overflow:hidden;background:#fff;text-align:left;font-size:15px;line-height:1.45;color:#243d32}
+.gh-guide-compare .gh-guide-rowcol{width:17%}
+.gh-guide-compare :is(th,td){vertical-align:middle;padding:10px 11px;overflow-wrap:anywhere;border-bottom:1px solid #deebe2}
+.gh-guide-compare tr:last-child td,.gh-guide-compare tbody tr:last-child th{border-bottom:0}
+.gh-guide-compare th{background:#f1f4f1;font-weight:650}
+.gh-guide-compare thead th:nth-child(2){background:#eaf0fa;color:#26446a}
+.gh-guide-compare thead th:nth-child(3){background:#d6f0e1;color:#184d36}
+.gh-guide-compare tbody td:nth-child(3){background:#f1faf5;border-left:1px solid #dfece3}
+.gh-guide-compare .gh-guid-ic{width:17px;height:17px;vertical-align:-3px}
+.gh-guide-meaning{background:#e5f5eb;color:#234d38;border-radius:8px;padding:9px 11px;font-size:15px;line-height:1.55;margin:9px 0 0}
+.gh-guide-three{font-size:13px;line-height:1.65;margin:8px 0 0;color:#3b5448}
+#gh-guide-content .gh-guide-note{margin:6px 0 0;font-size:12px}
+@media(max-width:520px){#gh-guide-content{padding:8px 9px 10px}.gh-guide-compare{font-size:13px}.gh-guide-compare :is(th,td){padding:7px 6px}.gh-guide-compare .gh-guid-ic{display:none}.gh-guide-meaning{font-size:13.5px}.gh-guide-three{font-size:12px}}
 </style></head><body><nav class="extra-work-nav" aria-label="페이지 이동"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></nav><main class="wrap"><div id="v-drawer">
   <div class="gh-home-center"><button type="button" class="vback" data-home>← 업무도우미 처음으로</button></div><div class="vbar"><h2 id="dw-h">업무 프로젝트</h2><button type="button" class="tag gh-guide-btn" id="dw-tag" aria-haspopup="dialog" aria-controls="gh-guide-dialog">업무 프로젝트 안내서</button><span class="sp"></span><button type="button" class="btn mini" id="dw-swap">홍보물 프로젝트로 ›</button></div>
   <div class="dw-tabs" id="dw-tabs" role="tablist"></div>
@@ -2423,18 +2439,20 @@ dwInstr=function(d){var h=_dwInstr1109b(d);if(!d.fullT&&!d.full)return h;return 
  button.addEventListener('click',function(){
   var d=samples[DWT];if(!d)return;
   document.getElementById('gh-guide-title').textContent=d[0]+' 프로젝트 안내서';
-  area.innerHTML='<p class="gh-guide-lede">똑같은 업무를 다시 할 때, 매번 처음부터 설명하지 않도록 <b>파일·업무 규칙·대화를 한곳</b>에 모아 둡니다.</p>'+
-    '<div class="gh-guide-vs"><article><header>'+sign('chat')+'<strong>일반 채팅</strong><small>한 번 묻고 끝내기</small></header><div class="gh-guide-screen"><span>＋ 새 채팅</span><span>이번 요청 적기</span></div><p>예: 오늘 보낼 안내 문자 한 통을 다듬어요.</p></article>'+
-    '<article><header>'+sign('folder')+'<strong>프로젝트 = 업무서랍</strong><small>같은 업무를 반복할 때</small></header><div class="gh-guide-screen"><span>서식·자료</span><span>지침</span><span>업무 대화</span></div><p>예: '+esc(d[1])+'의 '+esc(d[0])+'를 자료와 함께 준비해요.</p></article></div>'+
-    '<h3>어디를 눌러요? <small>화면 위치를 알려주는 예시 그림</small></h3>'+
-    '<ol class="gh-guide-steps">'+
-    step(1,'folder','업무서랍 만들기','<span>왼쪽 메뉴</span><span>프로젝트</span><b>＋ 새 프로젝트</b>','ChatGPT에 로그인해 프로젝트를 만들고 <strong>'+esc(d[0])+' · '+esc(d[1])+'</strong>처럼 이름을 붙여요.')+
-    step(2,'file','빈 서식과 소스 넣기','<span>프로젝트 안</span><b>＋ 소스 추가</b><span>파일 선택</span>','프로젝트의 소스 영역에 <strong>'+esc(d[2])+'</strong>을 올려요. 이 사이트의 목록을 체크하는 것만으로 파일이 올라가지는 않아요.')+
-    step(3,'settings','프로젝트 지침 붙이기','<span>오른쪽 위 ⋯</span><span>프로젝트 설정</span><b>지침</b>','이 화면의 <strong>지침 복사</strong>를 누르고, ChatGPT 프로젝트의 설정에서 지침 칸에 붙여 넣고 저장해요.')+
-    step(4,'chat','프로젝트 안에서 첫 대화','<span>같은 프로젝트</span><b>새 채팅</b><span>첫 대화 붙여 넣기</span>','이 화면의 <strong>프롬프트 복사</strong>를 누른 뒤 같은 프로젝트의 새 채팅에 붙여 넣어요. 내용을 보고 직접 보내세요.')+
-    '</ol><div class="gh-guide-example"><div><strong>예시 업무 · '+esc(d[1])+'</strong><p>결과물 흐름: '+esc(d[3])+'</p></div><blockquote>“'+esc(d[4])+'”</blockquote></div>'+
-    '<div class="gh-guide-next">'+sign('refresh')+'<div><strong>내년에 또 할 땐</strong><p>같은 서랍에서 새 채팅을 시작하고 <b>'+esc(d[5])+'</b>부터 갱신해요. 작년 파일은 참고용이라고 명시하고, 새 대화에 “올해 자료 기준으로만 작성해 줘”라고 적어요. 사업이나 자료 접근 범위가 다르면 새 프로젝트로 분리해요.</p></div></div>'+
-    '<p class="gh-guide-note">이름·연락처·상담 기록 등 개인정보는 제외하고, 기관에서 허용한 자료만 올리세요. 이 안내서는 ChatGPT 프로젝트 기준이에요. Gemini·Claude에 같은 문장을 붙여 넣어도 이 프로젝트의 소스와 지침이 함께 옮겨지지는 않아요. 메뉴 문구는 앱·화면에 따라 다를 수 있어요. <a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener noreferrer">ChatGPT 공식 프로젝트 사용법 ↗</a></p>';
+  var changes={
+    plan:'올해 일정·예산',result:'실제 참여 인원·지출',perf:'올해 지표·관찰 기록',
+    all:'행사명·날짜·사진',card:'날짜·신청 방법',blog:'이번 활동 기록·사진',
+    info:'올해 숫자·순서',flyer:'일시·장소·연락처',toon:'이번 이야기·장면'
+  };
+  var name=esc(d[0]),example=esc(d[1]),changed=esc(changes[DWT]);
+  area.innerHTML='<table class="gh-guide-compare" aria-label="일반 채팅과 프로젝트 비교"><colgroup><col class="gh-guide-rowcol"><col><col></colgroup>'+
+    '<thead><tr><th scope="col">비교</th><th scope="col">'+sign('chat')+' 일반 채팅</th><th scope="col">'+sign('folder')+' 프로젝트</th></tr></thead>'+
+    '<tbody><tr><th scope="row">언제?</th><td>한 번 묻고 답을 받을 때</td><td><strong>같은 일을 반복할 때</strong></td></tr>'+
+    '<tr><th scope="row">무엇을?</th><td>새 채팅에 필요한 자료와 요청을 다시 넣어요.</td><td>서식·자료·작성 규칙을 <strong>한곳에 모아 두고</strong> 다시 써요.</td></tr>'+
+    '<tr><th scope="row">예시</th><td>“'+example+'” '+name+'를 새 채팅에서 한 번 요청해요.</td><td><strong>'+name+' 전용 서랍</strong>에 빈 서식과 규칙을 두고, '+changed+'만 새로 넣어요.</td></tr></tbody></table>'+
+    '<p class="gh-guide-meaning"><strong>'+name+' 프로젝트 = '+name+'만 만드는 업무서랍</strong><br>서랍에서 새로 요청하면, 넣어 둔 서식과 규칙을 참고해 초안을 만들어요.</p>'+
+    '<p class="gh-guide-three"><strong>처음 한 번:</strong> 프로젝트 만들기 → 소스에 빈 서식 넣기 → 설정에 지침 붙이기<br><strong>다음에 쓸 땐:</strong> 달라진 자료를 넣고, 같은 프로젝트에서 새 채팅으로 요청하기</p>'+
+    '<p class="gh-guide-note"><a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener">ChatGPT 공식 도움말 ↗</a></p>';
   modal.showModal();document.getElementById('gh-guide-close').focus();
  });
  modal.addEventListener('click',function(e){if(e.target===modal)modal.close();});
