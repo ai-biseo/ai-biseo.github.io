@@ -711,7 +711,7 @@ mark,.out mark,.pbox mark,.docv mark,.jxpv mark,.bb mark,.d-table mark,.pane mar
 .work-pedit{padding:5px 12px 12px;display:grid;gap:5px}.work-pedit label{font-size:13px;font-weight:700;color:#315143}.work-pedit textarea{display:block;width:100%;min-height:220px;height:clamp(220px,43vh,430px);resize:vertical;padding:9px 10px;border:1px solid #a5c3b5;border-radius:8px;font:inherit;font-size:14px;line-height:1.55;color:#1d352b}.work-pedit button{justify-self:start}.work-pedit textarea:focus-visible{outline:2px solid #358667;outline-offset:2px}
 .work-pout{overflow-wrap:anywhere}.mfx-left .mfx-info{margin-top:7px!important}.mfx-left .mfx-mini{margin-block:3px}.mfx-left .qb{margin-bottom:3px}.mfx-left .mfx-settings{margin-top:4px}
 #R .work-pout mark,#R .docv mark{text-decoration:underline solid #ba4037 1px;text-underline-offset:2px;background:transparent!important;font-weight:650!important}
-</style><link rel="stylesheet" id="group-home-shared-frame" href="group-home-layout.css?v=20261130-17"></head><body><div class="wrap"><header class="work-nav"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></header><main id="app"></main></div><div class="toast" id="toast"></div><script>/* 2026.11.29 기흥 v2 · 엔터 한 칸 입력 개편 (v2: 오른쪽 입력칸에 왼쪽 항목 줄과 맞춘 연한 가로줄)
+</style><link rel="stylesheet" id="group-home-shared-frame" href="group-home-layout.css?v=20261130-18"></head><body><div class="wrap"><header class="work-nav"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></header><main id="app"></main></div><div class="toast" id="toast"></div><script>/* 2026.11.29 기흥 v2 · 엔터 한 칸 입력 개편 (v2: 오른쪽 입력칸에 왼쪽 항목 줄과 맞춘 연한 가로줄)
    - 왼쪽 항목 라벨 + 오른쪽 하나의 큰 textarea(엔터로 줄바꿈) + 가상 예시 넣기
    - 계획서·일지 공통 구조, 오른쪽 상단 서식 보기 / 결재란·서명란 / 항목 빼기·추가
    - dubaero.kr/giheung/v2/ 전용 (홈·/lectures/·/giheung/ v1은 건드리지 않음) */
@@ -1193,7 +1193,8 @@ mark,.out mark,.pbox mark,.docv mark,.jxpv mark,.bb mark,.d-table mark,.pane mar
     var tool = document.getElementById('work-extra');
     if(tool&&!tool.matches(':focus-within'))tool.innerHTML='<details '+(tool.querySelector('details')?.open?'open':'')+'><summary>서식 항목 빼기·추가</summary>'+itemPanel(key,labs)+'</details>';
     var bar = '<div class="bar"><span class="t">' + ttl + ' 서식</span>' +
-      '<button class="btn" onclick="copyTxt(CUR())">AI용 복사</button>' + dlBtns() + '</div>';
+      '<button class="btn" onclick="copyTxt(CUR())">AI용 복사</button>' +
+      Object.entries(workPromptApps).map(function(k){return '<button type="button" class="btn" data-ai-brand="'+k[0]+'" onclick="workCopyLaunch(plain(CUR()),\''+k[0]+'\')">'+aimark(k[0],k[1][0])+' 열기</button>'}).join('') + dlBtns() + '</div>';
     return bar + '<div class="out docv" style="white-space:normal"><div class="dpaper">' + blocksHTML(DOCB) + '</div></div>';
   }
 
@@ -1516,7 +1517,11 @@ function workPromptEdit(){const st=workPromptState(workPromptKey());st.open=!st.
 function workPromptInput(el){workPromptState(workPromptKey()).edited=el.value;document.getElementById('work-phelp').textContent='내가 수정한 문구가 복사돼요. 선택값을 바꿔도 수정본이 유지됩니다.';}
 function workPromptRestore(){const st=workPromptState(workPromptKey());if(st.edited!==undefined&&!window.confirm('직접 수정한 내용을 지우고 자동 작성 내용으로 되돌릴까요?'))return;st.edited=undefined;RIGHT();document.getElementById('work-prompt-edit')?.focus();}
 async function workPromptUse(which){
- const st=workPromptState(workPromptKey()), t=st.edited??st.auto, dest=workPromptApps[which];
+ const st=workPromptState(workPromptKey());
+ return workCopyLaunch(st.edited??st.auto,which);
+}
+async function workCopyLaunch(t,which){
+ const dest=workPromptApps[which];
  if(!t.trim()){toast('복사할 문구를 입력해 주세요.');return;}
  let okay=false;
  try{const a=document.createElement('textarea');a.style.cssText='position:fixed;left:-20000px;top:0';a.value=t;document.body.append(a);a.select();okay=document.execCommand('copy');a.remove();}catch(e){}
@@ -2068,7 +2073,7 @@ VIEWS.room=()=>{const P=S.p3;if(!DTASKS[P.k])P.k=0;const t=DTASKS[P.k],sv=pSel(P
 </script><script>/* 2026.11.26 맞춤형 프롬프트 생성 개편: 종류별 선택 → 사용자 의도 질문 → 구성안 → 시안 2개 → 완성 */
 (function(){
 let _qn=0;
-const QR=(label,html,multi)=>`<div class="qrow">${window.qbar(++_qn,window.qLabel(label),!!multi)}${html}</div>`;
+const QR=(label,html,multi)=>`<div class="qrow${label==='만들 것'?' gh-generator-primary':''}">${window.qbar(++_qn,window.qLabel(label),!!multi)}${html}</div>`;
 const G_PURP=['참여자 모집','행사 안내','활동 후기','장애 인식개선','후원 요청','성과 알림','보호자 소통·가정 안내','입주자 자치·자기결정','생활지원 기록·공유','지역사회 나들이 안내','후원 결과·감사 전달','안전수칙·쉬운 글 안내'];
 const G_READ=['입주자','보호자·가족','지역 주민','후원자·기관','시설장·종사자·봉사자'];
 const G_SEA=['상시','봄·새 학기','여름·방학','가을','겨울·연말','명절','장애인의 날(4.20)','연초 신규 모집'];
@@ -2197,4 +2202,43 @@ function flashPrev(k,v){setTimeout(()=>{const R=document.getElementById('R');if(
  if(el){el.classList.add('xflash');el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>el.classList.remove('xflash'),1800)}
  let t=document.getElementById('xtoast');if(!t){t=document.createElement('div');t.id='xtoast';document.body.appendChild(t)}t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)},60)}
 document.head.insertAdjacentHTML('beforeend','<style>.xbox{border:1.5px solid #F0B98C;background:#FFFBF6;border-radius:12px;padding:8px 10px;display:grid;gap:6px}.xbox .ptabs{margin:0}.xflash{outline:3px solid #E07A2E!important;outline-offset:3px;background:#FFF1E6!important;transition:background .3s}#xtoast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#2F6B56;color:#fff;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:9999}#xtoast.on{opacity:1;transform:translate(-50%,0)}</style>');
-</script><script>refreshWork();</script></body></html>
+</script><script>refreshWork();</script>
+<style id="gh-work-guide-style">
+.gh-work-guide{margin:0 0 7px;color:#29433f}
+.gh-work-guide summary{display:inline-flex;align-items:center;gap:5px;cursor:pointer;list-style:none;font-size:12px;font-weight:750;color:#285b54;padding:4px 8px;border-radius:7px;border:1px solid #d5e4df;background:#f8fbfa}
+.gh-work-guide summary::-webkit-details-marker{display:none}
+.gh-work-guide summary:focus-visible{outline:2px solid #277c68;outline-offset:3px}
+.gh-work-guide summary b{font-size:13px}.gh-work-guide[open] summary .gh-help-plus{transform:rotate(45deg)}
+.gh-work-guide .gh-work-strip{margin:6px 0 4px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;list-style:none;gap:5px}
+.gh-work-guide li{display:grid;align-content:start;gap:3px;min-width:0;padding:7px;border:1px solid #dbe7e2;border-radius:9px;background:#f1f8f5}
+.gh-work-guide li:nth-child(2){background:#f0f5fc;border-color:#e0e7f4}
+.gh-work-guide li:nth-child(3){background:#fcf5ea;border-color:#f2e6d5}
+.gh-work-guide .gh-help-icon{display:flex;align-items:center;gap:6px;color:#275e54;font-size:11px;font-weight:800}
+.gh-work-guide li b{font-size:12px;line-height:1.25;color:#213d37}
+.gh-work-guide li span{font-size:11px;line-height:1.43;color:#38534d;overflow-wrap:anywhere}
+.gh-work-guide p{font-size:11px;margin:5px 0 0;color:#38534d}
+</style>
+<script>
+(function(){
+ const charts={
+ plan:[['고르고 입력','사업·프로그램을 고르고 일시·대상 등 확인된 정보를 입력해요.'],['미리보기 확인','문서 칸이 바뀌어요. 계획의 활동 순서와 준비물을 살펴봐요.'],['검토하고 저장','내용과 빈칸을 확인한 뒤 서식을 내려받거나 복사해요.']],
+ journal:[['실제 활동 기록','프로그램을 고르고 그날 실제로 한 일과 담당 지원을 적어요.'],['일지 미리보기','입력한 내용을 진행 내용과 참여 모습에 구분해 확인해요.'],['사실 확인 후 저장','예시와 실제 기록을 구분해 검토하고 서식을 내려받아요.']],
+ gen:[['만들 것 고르기','만들 결과물과 읽는 사람을 고르고, 알고 있는 정보를 적어요.'],['프롬프트 미리보기','고른 조건이 오른쪽 요청문에 들어갔는지 확인해요.'],['복사해 사용','빠진 정보를 고친 뒤 복사하거나 이용할 AI에서 열어요.']]
+ };
+ const icons=['<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 9h8M8 13h6M8 17h4"/>','<rect x="3" y="5" width="18" height="13" rx="2"/><path d="M8 21h8m-4-3v3M7 9h10m-10 4h7"/>','<path d="m5 12 4 4 10-10M5 20h14"/>'];
+ let opened={};
+ function mini(key){
+  return '<details class="gh-work-guide" data-gh-work-help="'+key+'"'+(opened[key]?' open':'')+'><summary><b class="gh-help-plus" aria-hidden="true">＋</b> 사용 안내서</summary><ol class="gh-work-strip">'+charts[key].map((row,i)=>'<li><div class="gh-help-icon">'+(i+1)+'<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+icons[i]+'</svg></div><b>'+row[0]+'</b><span>'+row[1]+'</span></li>').join('')+'</ol>'+(key==='journal'?'<p>실제 일지에는 가상 예시를 기록하지 않아요.</p>':'')+'</details>';
+ }
+ ['plan','gen'].forEach(k=>{
+   const original=VIEWS[k];if(typeof original!=='function')return;
+   VIEWS[k]=function(){
+    const page=original.apply(this,arguments),key=k==='plan'&&S.pl?'journal':k;
+    return page.replace('<div class="bd">','<div class="bd">'+mini(key));
+   };
+ });
+ document.addEventListener('toggle',e=>{if(e.target.matches?.('[data-gh-work-help]'))opened[e.target.dataset.ghWorkHelp]=e.target.open;},true);
+ if(typeof VIEW!=='undefined'&&['plan','gen'].includes(VIEW)&&document.getElementById('app'))render();
+})();
+</script>
+</body></html>

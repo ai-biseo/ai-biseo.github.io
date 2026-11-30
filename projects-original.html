@@ -1403,8 +1403,42 @@ main,.wrap>section,#v-drawer,#v-vent,#v-heart{background:transparent!important}
 .gh-project-edit-status{font-size:12px;color:#415b52}
 .gh-project-editor.f{display:block;box-sizing:border-box;width:100%;min-height:10em;resize:vertical;padding:10px 12px;line-height:1.55;color:inherit;background:#fff;border:1px solid #8aad9e;border-radius:8px}
 .gh-project-editor:focus-visible,.gh-project-edit button:focus-visible{outline:2px solid #217457;outline-offset:2px}
-</style><link rel="stylesheet" id="group-home-shared-frame" href="group-home-layout.css?v=20261130-17"></head><body><nav class="extra-work-nav" aria-label="페이지 이동"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></nav><main class="wrap"><div id="v-drawer">
-  <div class="gh-home-center"><button type="button" class="vback" data-home>← 업무도우미 처음으로</button></div><div class="vbar"><h2 id="dw-h">업무 프로젝트</h2><span class="tag" id="dw-tag">ChatGPT 프로젝트로 따라 만들기</span><span class="sp"></span><button type="button" class="btn mini" id="dw-swap">홍보물 프로젝트로 ›</button></div>
+</style><link rel="stylesheet" id="group-home-shared-frame" href="group-home-layout.css?v=20261130-18"><style id="gh-project-guide-css">#dw-tag.gh-guide-btn{appearance:none;cursor:pointer;margin:0;white-space:normal;text-align:center;font-family:inherit}
+#dw-tag.gh-guide-btn:hover{filter:brightness(.96)}
+#dw-tag.gh-guide-btn[hidden]{display:none!important}
+#gh-guide-dialog{margin:auto!important;box-sizing:border-box;width:min(960px,calc(100% - 28px));max-height:calc(100% - 28px);padding:0;border:1px solid #b7cfc5;border-radius:16px;color:#243b32;background:#fbfdfc;font:inherit;box-shadow:0 22px 75px #142c2a47;overflow:auto}
+#gh-guide-dialog::backdrop{background:#172a27a6}
+.gh-guide-bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f4faf7;padding:12px 20px;border-bottom:1px solid #dbe8e1}
+.gh-guide-bar h2{margin:0;color:#194839;font-size:20px;line-height:1.3}
+#gh-guide-close{flex:none;padding:5px 10px;background:white;border:1px solid #afcabe;border-radius:7px;color:#24483b;cursor:pointer;font:inherit;font-weight:700}
+#gh-guide-content{padding:14px 21px 17px;font-size:14px}
+#gh-guide-content p{margin:5px 0;line-height:1.55}
+.gh-guide-lede{padding:0 0 9px}
+.gh-guid-ic{width:22px;height:22px;vertical-align:middle;flex:none}
+.gh-guide-vs,.gh-guide-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 11px}
+.gh-guide-vs article,.gh-guide-steps li{padding:9px 11px;border:1px solid #d6e7df;border-radius:11px;background:#fff}
+.gh-guide-vs article:first-child{border-color:#efd9c9}.gh-guide-vs article:first-child header{color:#8c461f}
+.gh-guide-vs article:nth-child(2) header{color:#1c634b}
+.gh-guide-vs article header{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;margin:0 0 7px}
+.gh-guide-vs header small{font-size:12px;color:#4a645a}
+.gh-guide-screen{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:5px;background:#edf4f0;border:1px solid #e3ece7;border-radius:6px;line-height:1.35}
+.gh-guide-screen span,.gh-guide-screen b{display:inline-block;padding:4px 6px;background:#fff;border:1px solid #dbe8e2;border-radius:4px;font-size:12px}
+.gh-guide-screen b{background:#dceee5;border-color:#afcfc0;color:#153e30}
+#gh-guide-content h3{margin:12px 0 6px;font-size:16px}
+#gh-guide-content h3 small{color:#58746a;font-size:11px;font-weight:500}
+.gh-guide-steps{list-style:none;margin:0;padding:0}.gh-guide-step-head{display:flex;gap:6px;align-items:center;color:#245c48;margin-bottom:5px}
+.gh-guide-no{display:grid;place-items:center;width:22px;height:22px;background:#f4d7c3;color:#613520;border-radius:50%;font-weight:800}
+.gh-guide-example,.gh-guide-next{border-radius:9px;padding:9px 11px;margin-top:9px}
+.gh-guide-example{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff4e9;border:1px solid #f3dbc7}
+.gh-guide-example blockquote{margin:0;padding:4px 8px;border-left:3px solid #cf8e61}
+.gh-guide-next{display:flex;align-items:flex-start;gap:8px;background:#edf6f0;border:1px solid #d8e9df}
+.gh-guide-note{font-size:12px;color:#476159}.gh-guide-note a{color:#165e48;text-decoration:underline}
+.gh-guide-provider,.gh-guide-copy{display:inline-flex!important;align-items:center;gap:4px}.gh-guide-provider{border-color:#a8cdbf!important;background:#e5f4ed!important;color:#174b3d!important}
+.gh-guide-provider svg,.gh-guide-copy svg{width:15px;height:15px;flex:none}
+#dw-tag.gh-guide-btn:focus-visible,#gh-guide-close:focus-visible{outline:2px solid #207854;outline-offset:2px}
+@media(max-width:570px){.gh-guide-bar{padding:9px 11px}.gh-guide-bar h2{font-size:17px}#gh-guide-content{padding:10px 11px 13px}.gh-guide-vs,.gh-guide-steps,.gh-guide-example{grid-template-columns:1fr}}
+</style></head><body><nav class="extra-work-nav" aria-label="페이지 이동"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></nav><main class="wrap"><div id="v-drawer">
+  <div class="gh-home-center"><button type="button" class="vback" data-home>← 업무도우미 처음으로</button></div><div class="vbar"><h2 id="dw-h">업무 프로젝트</h2><button type="button" class="tag gh-guide-btn" id="dw-tag" aria-haspopup="dialog" aria-controls="gh-guide-dialog">업무 프로젝트 안내서</button><span class="sp"></span><button type="button" class="btn mini" id="dw-swap">홍보물 프로젝트로 ›</button></div>
   <div class="dw-tabs" id="dw-tabs" role="tablist"></div>
   <div class="dw-in" id="dw-in">
     <label id="gh-project-biz-label">사업명<input class="f1" id="dw-biz" value="일상생활 지원"></label>
@@ -1604,9 +1638,9 @@ function step(n,title,body,act){return '<section class="dw-step"><h3><span class
 function dwDrawer(d){var proj=d.t+' 프로젝트';DWTXT.proj=proj;
   var h='<p class="dw-when"><b>'+esc(d.t)+' 프로젝트</b> · 언제 여나요? '+esc(d.when)+'</p>';
   h+=step(1,'프로젝트 만들기','<div class="ins">'+row('프로젝트 이름: <b>'+esc(proj)+'</b>')+'</div><ol><li>ChatGPT 왼쪽 메뉴에서 <b>프로젝트 → 새 프로젝트</b>를 누르세요.</li><li>이름 칸에 붙여 넣고 만드세요. 사업별로 나누고 싶으면 뒤에 사업명을 붙여요. (예: '+esc(proj)+' - '+esc(dwV()['사업'])+')</li><li>메모리 선택이 보이면 <b>프로젝트 전용</b>을 고르세요. 다른 대화와 섞이지 않아요.</li></ol>',cpBtn('proj','이름 복사'));
-  h+=step(2,'지침 붙여 넣기','<p class="s">프로젝트 화면의 <b>지침</b> 칸에 붙여 넣으세요. 초록색이 이 지침의 핵심이에요.</p>'+dwInstr(d),cpBtn('ins','지침 복사')+'<button type="button" class="btn mini" data-project-chatgpt="ins">복사하고 ChatGPT 열기</button>');
+  h+=step(2,'지침 붙여 넣기','<p class="s">프로젝트 화면의 <b>지침</b> 칸에 붙여 넣으세요. 초록색이 이 지침의 핵심이에요.</p>'+dwInstr(d),cpBtn('ins','지침 복사')+'<button type="button" class="btn mini" data-project-chatgpt="ins" data-ai-brand="gpt">복사하고 ChatGPT 열기</button>');
   h+=step(3,'소스에 넣으면 좋은 자료','<p class="s">아래 자료는 <b>넣으면 더 좋아지는 것</b>이에요. 넣을지는 직접 고르세요.  무료 계정은 프로젝트당 파일 5개까지라 위에서부터 중요한 순서로 적었어요.</p><table class="src">'+d.src.map(function(s,i){return '<tr><td><input type="checkbox" data-chk="'+d.id+i+'"'+(DWCHK[d.id+i]?' checked':'')+' aria-label="'+esc(s[0])+' 넣음"></td><td><b>'+esc(s[0])+'</b><br><span>'+esc(s[1])+'</span></td></tr>';}).join('')+'</table><p class="dw-no">넣지 마세요: '+esc(d.no)+'</p>');
-  h+=step(4,'첫 대화 시작','<p class="s">프로젝트 안에서 <b>새 채팅</b>을 열고 붙여 넣으세요. '+(d.g==='doc'?'AI가 꼭 필요한 것만 요약해서 묻고, 답하면 전체를 작성해요.':'자료가 부족하면 AI가 먼저 알려 주고, 항목 하나씩 같이 완성해요.')+'</p>'+dwFirst(d)+'<div class="ask">'+esc(d.ask)+'</div>',cpBtn('first','프롬프트 복사')+'<button type="button" class="btn mini" data-project-chatgpt="first">복사하고 ChatGPT 열기</button>');
+  h+=step(4,'첫 대화 시작','<p class="s">프로젝트 안에서 <b>새 채팅</b>을 열고 붙여 넣으세요. '+(d.g==='doc'?'AI가 꼭 필요한 것만 요약해서 묻고, 답하면 전체를 작성해요.':'자료가 부족하면 AI가 먼저 알려 주고, 항목 하나씩 같이 완성해요.')+'</p>'+dwFirst(d)+'<div class="ask">'+esc(d.ask)+'</div>',cpBtn('first','프롬프트 복사')+'<button type="button" class="btn mini" data-project-chatgpt="first" data-ai-brand="gpt">복사하고 ChatGPT 열기</button><button type="button" class="btn mini gh-guide-provider" data-project-chatgpt="first" data-ai-brand="gem">복사하고 제미나이 열기</button><button type="button" class="btn mini gh-guide-provider" data-project-chatgpt="first" data-ai-brand="cla">복사하고 Claude 열기</button>');
   if(d.g!=='doc'){h+=step(5,'이어 가기','<p class="s">AI 답을 보고 상황에 맞는 문장을 복사하세요. [ ] 칸은 내 상황으로 바꿔요.</p>'+dwNext(d));
   h+=step(6,'마무리 검토','<p class="s">다 썼으면 결정하는 사람 입장에서 한 번 더 보게 하세요.</p>'+dwRev(d),cpBtn('rev','프롬프트 복사'));}
   else h+='<div class="apply"><b>이후 진행</b> 더 필요한 자료가 있으면 「추가할까요, 다음으로 갈까요?」 → 확인할 내용을 한 번에 질문 → 답하면 서식대로 작성 → 검토 담당자로 점검·보완 → 한글(.hwpx) 파일 (안 되면 워드) 고칠 곳이 있으면 그냥 말로 요청하세요.</div>';
@@ -2340,10 +2374,70 @@ dwInstr=function(d){var h=_dwInstr1109b(d);if(!d.fullT&&!d.full)return h;return 
   e.preventDefault();e.stopImmediatePropagation();
   var text=active(kind),title=titles[kind];
   if(!text.trim()){toast(title+' 내용이 비어 있어요. 입력하거나 자동 생성 원본으로 되돌려 주세요.');return;}
-  copyProject(text,go?title+'을 복사했어요. ChatGPT의 '+(kind==='ins'?'프로젝트 지침':'프로젝트 새 채팅')+'에 붙여 넣으세요.':title+'을 복사했어요.',
+  var ai=go&&({gpt:{url:'https://chatgpt.com/',where:'ChatGPT의 '+(kind==='ins'?'프로젝트 지침':'프로젝트 새 채팅')},gem:{url:'https://gemini.google.com/app',where:'제미나이 채팅 입력창'},cla:{url:'https://claude.ai/new',where:'Claude 채팅 입력창'}}[go.dataset.aiBrand]);
+  copyProject(text,ai?title+'을 복사했어요. '+ai.where+'에 붙여 넣으세요.':title+'을 복사했어요.',
    '자동 복사가 안 됐어요. 화면의 내용을 직접 복사해 붙여 넣으세요.');
-  if(go)window.open('https://chatgpt.com/','_blank','noopener,noreferrer');
+  if(ai)window.open(ai.url,'_blank','noopener,noreferrer');
  },true);
  dwRender();
+})();
+</script><dialog id="gh-guide-dialog" aria-labelledby="gh-guide-title"><div class="gh-guide-bar"><h2 id="gh-guide-title">프로젝트 안내서</h2><form method="dialog"><button id="gh-guide-close" type="submit">닫기</button></form></div><div id="gh-guide-content"></div></dialog><script>(function(){
+ var samples={
+ plan:['사업계획서','주말 공동 장보기','올해 빈 사업계획서 · 운영 기준 · 일정·예산 초안','필요성 → 목표 → 회기·역할 → 예산 → 평가 기준','올해 서식과 장보기 계획을 먼저 살펴보고, 참여 인원·지원 인력·예산 중 비어 있는 것만 물어봐 줘.','내년 빈 서식, 날짜, 대상, 활동 횟수, 예산'],
+ result:['결과보고서','동네 도서관 이용 연습','올해 빈 결과보고서 · 승인된 계획서 · 비식별 집계와 활동일지','계획·실행 비교 → 참여 현황 → 실제 집행 → 개선점','승인 계획과 실제 진행 기록을 비교해 줘. 확인된 참여 인원과 집행액만 적고, 빠진 증빙은 표시해 줘.','해당 연도 승인 계획, 실제 일지와 집행 증빙'],
+ perf:['성과보고서','버스를 타고 지역시설 이용하기','올해 빈 성과보고서 · 지표 정의 · 비식별 사전·사후 집계','목표·지표 → 근거 → 달성 정도 → 한계와 다음 과제','출석 횟수와 이동기술의 변화는 구분해 줘. 확인된 사전·사후 자료로 근거를 정리하고, 자료가 없으면 표시해 줘.','올해 지표·비교 기준, 실제 사전·사후 집계'],
+ all:['통합 홍보물','주말 동네 플리마켓','확정 행사정보 · 기관 로고 · 공유 승인 이미지 · 채널 기준','공통 정보 → 채널별 문구·이미지 기획 → 게시 전 검수','확정 사항만 정리하고, 블로그·홈페이지 글과 카드뉴스에 무엇을 넣을지 채널별로 먼저 나눠 줘.','올해 행사명·일시·장소·문의·게시 동의 범위'],
+ card:['카드뉴스','지역사회 나들이 참여 안내','확정 안내문 · 로고 · 승인받은 사진 또는 삽화 자료','표지 → 핵심 정보 → 참여 방법 → 문의 페이지','카드 4장 구성을 먼저 제안해 줘. 문구를 짧게 하고, 날짜와 연락처는 원자료와 대조해 줘.','카드 장수와 최신 모집 일정·장소·신청 방법'],
+ blog:['블로그·홈페이지 글','입주자와 함께한 요리 활동 후기','비식별 활동 기록 · 승인받은 사진 · 홈페이지 게시 기준','블로그 후기 또는 홈페이지 소식 초안 → 사실·사진 검수','활동 기록에 나온 내용만 쓰고, 입주자가 직접 한 일과 직원이 지원한 일을 구분해 줘.','이번 활동 기록, 새 사진 동의 범위, 게시 채널'],
+ info:['인포그래픽','공동 장보기 순서 한눈에 보기','확인한 순서표 · 쉬운 문장 기준 · 기관 로고','핵심 정보 묶기 → 번호·아이콘 배치 → 쉬운 글 검수','장보기 순서를 한 화면에 4단계로 보여 줘. 아이콘마다 짧은 한국어 설명을 붙여 줘.','최신 순서와 필요한 지원, 확인된 수치'],
+ flyer:['전단지·포스터','지역 주민과 함께하는 작은 음악회','확정 안내문 · 로고 · 배포 규격 · 승인 이미지','제목 → 일시·장소 → 참여·문의 → 인쇄·게시 검수','누가 언제 어디로 오면 되는지 가장 잘 보이게 포스터 정보 순서를 잡아 줘.','행사 일시·장소·문의, 인쇄 크기와 제출 기한'],
+ toon:['웹툰·이모티콘','공용물건을 빌릴 때 먼저 물어보기','비식별 상황 메모 · 말투 기준 · 필요한 포맷','상황 → 먼저 묻는 말 → 답을 기다림 → 합의','실제 입주자 모습이 아닌 가상 인물로, 짧은 말과 행동만 담은 4컷 초안을 만들어 줘.','이번 소재·그림 톤·내보낼 크기와 개인정보 점검']
+ };
+ var icons={
+ chat:'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+ folder:'<path d="M3 6h7l2 2h9v12H3z"/><path d="M6 12h12m-12 4h8"/>',
+ file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h4M9 13h6m-6 4h6"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="m10 3 4 0 1 3 3 1 3 2v5l-3 1-1 3-3 3h-4l-1-3-3-1-3-2V9l3-1 1-3z"/>',
+ refresh:'<path d="M20 9a8 8 0 1 0 0 6m0-10v5h-5"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'
+ };
+ function sign(k){return '<svg class="gh-guid-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+icons[k]+'</svg>';}
+ var provider="<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"40\" height=\"40\">\n    <path fill=\"#147b66\" d=\"M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.073zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z\"/>\n  </svg>";
+ var button=document.getElementById('dw-tag'), modal=document.getElementById('gh-guide-dialog'), area=document.getElementById('gh-guide-content');
+ function step(n,k,title,screen,description){
+  return '<li><div class="gh-guide-step-head"><span class="gh-guide-no">'+n+'</span>'+sign(k)+'<b>'+title+'</b></div><div class="gh-guide-screen">'+screen+'</div><p>'+description+'</p></li>';
+ }
+ function update(){
+  var d=samples[DWT];button.hidden=!d;
+  if(!d)return;
+  button.textContent=d[0]+' 프로젝트 안내서';
+  button.setAttribute('aria-label',button.textContent+' 열기');
+  var body=document.getElementById('dw-body');
+  body.querySelectorAll('[data-cp="ins"],[data-cp="first"],[data-project-chatgpt]').forEach(function(b){
+   if(b.querySelector('svg')||(b.dataset.aiBrand&&b.dataset.aiBrand!=='gpt'))return;
+   b.insertAdjacentHTML('afterbegin',b.hasAttribute('data-project-chatgpt')?provider:sign('copy'));
+   b.classList.add(b.hasAttribute('data-project-chatgpt')?'gh-guide-provider':'gh-guide-copy');
+  });
+ }
+ var prior=dwRender;dwRender=function(){var v=prior.apply(this,arguments);update();return v;};update();
+ button.addEventListener('click',function(){
+  var d=samples[DWT];if(!d)return;
+  document.getElementById('gh-guide-title').textContent=d[0]+' 프로젝트 안내서';
+  area.innerHTML='<p class="gh-guide-lede">똑같은 업무를 다시 할 때, 매번 처음부터 설명하지 않도록 <b>파일·업무 규칙·대화를 한곳</b>에 모아 둡니다.</p>'+
+    '<div class="gh-guide-vs"><article><header>'+sign('chat')+'<strong>일반 채팅</strong><small>한 번 묻고 끝내기</small></header><div class="gh-guide-screen"><span>＋ 새 채팅</span><span>이번 요청 적기</span></div><p>예: 오늘 보낼 안내 문자 한 통을 다듬어요.</p></article>'+
+    '<article><header>'+sign('folder')+'<strong>프로젝트 = 업무서랍</strong><small>같은 업무를 반복할 때</small></header><div class="gh-guide-screen"><span>서식·자료</span><span>지침</span><span>업무 대화</span></div><p>예: '+esc(d[1])+'의 '+esc(d[0])+'를 자료와 함께 준비해요.</p></article></div>'+
+    '<h3>어디를 눌러요? <small>화면 위치를 알려주는 예시 그림</small></h3>'+
+    '<ol class="gh-guide-steps">'+
+    step(1,'folder','업무서랍 만들기','<span>왼쪽 메뉴</span><span>프로젝트</span><b>＋ 새 프로젝트</b>','ChatGPT에 로그인해 프로젝트를 만들고 <strong>'+esc(d[0])+' · '+esc(d[1])+'</strong>처럼 이름을 붙여요.')+
+    step(2,'file','빈 서식과 소스 넣기','<span>프로젝트 안</span><b>＋ 소스 추가</b><span>파일 선택</span>','프로젝트의 소스 영역에 <strong>'+esc(d[2])+'</strong>을 올려요. 이 사이트의 목록을 체크하는 것만으로 파일이 올라가지는 않아요.')+
+    step(3,'settings','프로젝트 지침 붙이기','<span>오른쪽 위 ⋯</span><span>프로젝트 설정</span><b>지침</b>','이 화면의 <strong>지침 복사</strong>를 누르고, ChatGPT 프로젝트의 설정에서 지침 칸에 붙여 넣고 저장해요.')+
+    step(4,'chat','프로젝트 안에서 첫 대화','<span>같은 프로젝트</span><b>새 채팅</b><span>첫 대화 붙여 넣기</span>','이 화면의 <strong>프롬프트 복사</strong>를 누른 뒤 같은 프로젝트의 새 채팅에 붙여 넣어요. 내용을 보고 직접 보내세요.')+
+    '</ol><div class="gh-guide-example"><div><strong>예시 업무 · '+esc(d[1])+'</strong><p>결과물 흐름: '+esc(d[3])+'</p></div><blockquote>“'+esc(d[4])+'”</blockquote></div>'+
+    '<div class="gh-guide-next">'+sign('refresh')+'<div><strong>내년에 또 할 땐</strong><p>같은 서랍에서 새 채팅을 시작하고 <b>'+esc(d[5])+'</b>부터 갱신해요. 작년 파일은 참고용이라고 명시하고, 새 대화에 “올해 자료 기준으로만 작성해 줘”라고 적어요. 사업이나 자료 접근 범위가 다르면 새 프로젝트로 분리해요.</p></div></div>'+
+    '<p class="gh-guide-note">이름·연락처·상담 기록 등 개인정보는 제외하고, 기관에서 허용한 자료만 올리세요. 이 안내서는 ChatGPT 프로젝트 기준이에요. Gemini·Claude에 같은 문장을 붙여 넣어도 이 프로젝트의 소스와 지침이 함께 옮겨지지는 않아요. 메뉴 문구는 앱·화면에 따라 다를 수 있어요. <a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener noreferrer">ChatGPT 공식 프로젝트 사용법 ↗</a></p>';
+  modal.showModal();document.getElementById('gh-guide-close').focus();
+ });
+ modal.addEventListener('click',function(e){if(e.target===modal)modal.close();});
+ modal.addEventListener('close',function(){button.focus();});
 })();
 </script></body></html>
