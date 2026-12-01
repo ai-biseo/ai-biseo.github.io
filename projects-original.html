@@ -2662,4 +2662,19 @@ function ghAutoLink(url,text,custom){
  dwRender=function(){const result=draw.apply(this,arguments);softRole();return result};
  softRole();
 })();
-</script></body></html>
+</script>
+<script>
+/* Printed image decorations are distinct from sequence in the chat. */
+(function(){
+  if(typeof DW==='undefined')return;
+  const rule='이미지에 장 번호·순서 배지(예: 1/4, 1-4, 01, 1장째)를 넣지 마. 진행 안내는 채팅에만 써. 날짜·시간·연락처 등 입력한 정보는 유지해.';
+  DW.forEach(function(d){
+    if(d.g!=='pr'||d.id==='blog')return;
+    if(d.full)d.full+='\n\n[이미지 규칙] '+rule;
+    if(d.fullT)d.fullT+='\n\n[이미지 규칙] '+rule;
+    if(!d.full&&!d.fullT)d.rules=(d.rules||[]).concat(rule);
+  });
+  if(typeof DWG!=='undefined'&&DWG==='pr'&&typeof dwRender==='function')dwRender();
+})();
+</script>
+</body></html>
