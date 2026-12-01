@@ -2667,12 +2667,13 @@ function ghAutoLink(url,text,custom){
 /* Printed image decorations are distinct from sequence in the chat. */
 (function(){
   if(typeof DW==='undefined')return;
+  const design='[이미지 디자인 선택 예시] 화풍: 스크랩북 / 페이퍼컷 / 한국 웹툰 / 수채화 / 클레이 / 모던 벡터. 배경: 일상 기록 / 오늘의 배움 / 마을 나들이 / 행사·모집 / 성과 한눈에 / 계절 달력. 꾸밈: 종이 라벨 / 마스킹테이프 / 손그림 밑줄 / 스탬프 / 심플한 아이콘 / 장식 없음. 이미지 홍보물에만 적용하고, 아직 고르지 않은 경우에만 기존 스타일 선택 단계에서 추천 조합 두 개를 함께 보여 줘. 이미 고른 것은 다시 묻지 마. 시리즈의 배경·글꼴·틀은 통일하고 사진과 문구만 바꿔.';
   const rule='이미지에 장 번호·순서 배지(예: 1/4, 1-4, 01, 1장째)를 넣지 마. 진행 안내는 채팅에만 써. 날짜·시간·연락처 등 입력한 정보는 유지해.';
   DW.forEach(function(d){
     if(d.g!=='pr'||d.id==='blog')return;
-    if(d.full)d.full+='\n\n[이미지 규칙] '+rule;
-    if(d.fullT)d.fullT+='\n\n[이미지 규칙] '+rule;
-    if(!d.full&&!d.fullT)d.rules=(d.rules||[]).concat(rule);
+    if(d.full)d.full+='\n\n'+design+'\n[이미지 규칙] '+rule;
+    if(d.fullT)d.fullT+='\n\n'+design+'\n[이미지 규칙] '+rule;
+    if(!d.full&&!d.fullT)d.rules=(d.rules||[]).concat(design,rule);
   });
   if(typeof DWG!=='undefined'&&DWG==='pr'&&typeof dwRender==='function')dwRender();
 })();

@@ -2125,7 +2125,7 @@ VIEWS.room=()=>{const P=S.p3;if(!DTASKS[P.k])P.k=0;const t=DTASKS[P.k],sv=pSel(P
  ${FR?'':qbar(++n,'더 알려 주실 것이 있나요?',0)+`<textarea class="pgta" placeholder="${E(t.ph)}" oninput="S.p3.text=this.value;save();RIGHT()">${E(P.text||'')}</textarea>`}`, 
  ()=>{if(FR)return `<div class="bar"><span class="t">추천 메뉴</span><span class="sub2">＋를 누르면 레시피가 나와요 · 기타 재료도 반영돼요</span></div><div class="out" style="white-space:normal"><div class="fr-list">${fHtml()}</div></div>`;
   const tx=pText();return workPromptPanel('room:'+P.k,t.t+' 프롬프트',tx,pHtml().replace(/\n\n/g,'\n'))}).replace('<div class="view">','<div class="view gh-room-view"><style>.view.gh-room-view {gap:11px} .view.gh-room-view .gh-room-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-block:1px 7px} .view.gh-room-view .gh-room-choices button{min-height:37px;min-width:0;padding:5px 7px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;border-radius:8px} .view.gh-room-view .gh-room-choices button b{font-size:15px;font-weight:750;overflow-wrap:anywhere} .view.gh-room-view .gh-room-choices button:focus-visible{outline:2px solid #1b765e;outline-offset:2px} .view.gh-room-view .qb-pick{margin-block:3px 4px;padding-block:5px} @media(min-width:901px){.view.gh-room-view{grid-template-columns:minmax(350px,44%) minmax(0,1fr)}} @media(max-width:460px){.view.gh-room-view .gh-room-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>')};
-</script><style>.des-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}.des-select{font-size:14px;color:#19372e;display:grid;gap:4px}.des-select select{width:100%;min-width:0;padding:8px;border:1px solid #a7b8ac;background:#fff;border-radius:8px;color:#152822;font:inherit}</style><script>
+</script><style>.des-pick{margin:8px 0 12px;padding:10px;background:#fff5dd;border:1px solid #e9c17e;border-radius:12px}.des-pick strong{color:#634021;display:block;font-size:16px;margin-bottom:7px}.des-pick small{display:block;margin:7px 0 0;color:#4c4035}.des-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}.des-select{font-size:14px;color:#19372e;display:grid;gap:4px}.des-select select{width:100%;min-width:0;padding:8px;border:1px solid #a7b8ac;background:#fff;border-radius:8px;color:#152822;font:inherit}</style><script>
 /* Shared photo and promotional design choices; existing saved indices stay valid. */
 const DES_ART={"아날로그 스크랩북":"찢은 종이·마스킹테이프·손글씨 포인트를 쓰되 사진과 제목은 선명하게.","종이 오리기·페이퍼컷":"색종이를 겹친 듯한 모서리와 얕은 그림자로 종이 입체감을 만들어.","클레이·점토 소품":"말랑한 점토 질감은 주변 소품과 아이콘에만 쓰고 원본 사진은 그대로.","레트로 필름·폴라로이드":"필름 테두리와 따뜻한 종이 바탕을 쓰고, 실제 사진에 필터는 씌우지 마.","한국 웹툰형":"깔끔한 선과 표정이 살아 있는 웹툰 느낌을 그림 요소에 적용해.","색연필·크레용":"종이 결에 색연필과 크레용을 얹은 듯한 손그림 질감으로.","레트로 인쇄·리소그래프":"두세 가지 잉크와 가벼운 점무늬를 장식에 쓰고 한글은 또렷하게.","반투명 유리·젤리":"반투명 오브젝트는 작은 포인트로만 쓰고 흰 글자의 대비를 확인해.","한지·한국 감성 일러스트":"은은한 한지 결, 여백, 차분한 색과 간결한 선으로 따뜻하게.","모던 벡터·픽토그램":"형태가 또렷한 아이콘과 정돈된 여백, 큰 글자로 읽기 쉬운 안내 이미지."}, DES_BG={"시리즈 · 우리 일상 기록":"크림·세이지 바탕, 둥근 사진 틀과 잎사귀 포인트.","시리즈 · 오늘의 배움":"아이보리·라벤더 바탕, 연필·메모지 점 요소.","시리즈 · 계절 활동 달력":"계절색을 작게 쓰고 중립적인 크림 배경과 일정 정보 자리는 고정.","시리즈 · 마을 나들이":"맑은 하늘색·모래색 바탕과 지도 점선 한두 개.","시리즈 · 행사·모집 안내":"따뜻한 주황 포인트, 제목과 일시·장소 정보 상자를 또렷하게.","시리즈 · 성과 한눈에":"짙은 남색 제목, 밝은 민트·흰 바탕, 핵심 수치 공간 확보.","빈티지 크라프트":"옅은 크라프트지 결, 크림 여백과 차분한 녹색 포인트.","민트·살구 파스텔":"민트와 살구색을 넓은 면으로 구분하고 밝은 크림 여백을 둬.","새벽 하늘·은은한 그라데이션":"밝은 하늘색에서 라벤더로 부드럽게 이어지는 여백 있는 배경.","차분한 남색·크림":"크림 바탕에 남색 제목과 한 가지 포인트 색으로 단정하게."}, DES_DEC=["마스킹테이프·찢은 종이","종이 라벨·클립","손그림 밑줄·화살표","계절 잎사귀·꽃잎","작은 도장·스탬프","심플한 아이콘","사진틀만","장식 없이 깔끔하게"];
 const DES_SERIES='같은 시리즈는 배경색·글꼴·사진틀·여백을 통일하고, 다음 장은 사진과 문구만 바꿔.';
@@ -2134,10 +2134,11 @@ function desSelect(key,label,values){
  const cur=String(S[key]||'');
  return `<label class="des-select">${esc(label)} <select aria-label="${esc(label)}" onchange="inS('${key}',this.value)"><option value="">기존 선택으로</option>${values.map(v=>'<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(v)+'</option>').join('')}</select></label>`;
 }
-function desControls(){return '<div class="des-controls">'+desSelect('genArt','화풍 더 고르기',Object.keys(DES_ART))+desSelect('genBg','배경·시리즈',Object.keys(DES_BG))+desSelect('genDec','꾸밈',DES_DEC)+'</div>';}
+function desControls(baseStyles){return '<div class="des-controls">'+desSelect('genArt','화풍',Array.from(new Set(baseStyles.concat(Object.keys(DES_ART)))))+desSelect('genBg','배경·시리즈',Object.keys(DES_BG))+desSelect('genDec','꾸밈',DES_DEC)+'</div>';}
+function desPanel(styles){return '<section class="des-pick" aria-label="이미지 디자인"><strong>이미지 디자인 · 화풍 / 배경 / 꾸밈</strong>'+desControls(styles)+'<small>시리즈 배경을 고르면 다음 장도 같은 분위기로 이어져요.</small></section>';}
 function desLines(){
  return [
- S.genArt&&DES_ART[S.genArt]?'- 화풍: '+S.genArt+' · '+DES_ART[S.genArt]:'',
+ S.genArt?'- 화풍: '+S.genArt+(DES_ART[S.genArt]?' · '+DES_ART[S.genArt]:''):'',
  S.genBg&&DES_BG[S.genBg]?'- 배경: '+S.genBg+' · '+DES_BG[S.genBg]+' 선택한 배경을 기본 계절색보다 우선해.':'',
  DES_DEC.includes(S.genDec)?'- 꾸밈: '+S.genDec:'',
  (S.genBg||'').startsWith('시리즈 · ')?'- 시리즈: '+DES_SERIES:''
@@ -2317,24 +2318,23 @@ VIEWS.gen=()=>{_qn=0;normalizeCardCount();S.gt=S.gt??(GH_FACILITY?3:0);if(GH_FAC
  let left;
  if(GH_FACILITY){
   const primary=i===6?1:0; // Infographic prioritizes shape; card news prioritizes page count.
-  left=facilityHelp+pick()+purpose();
+  left=facilityHelp+pick()+(desImageKind(G)?desPanel(FACILITY_STYLES):'')+purpose();
   if(G.opt[primary])left+=optAt(G.opt[primary],primary);
-  if(G.sty)left+=choice('그림 느낌','sy',FACILITY_STYLES);
+  if(G.sty&&!desImageKind(G))left+=choice('그림 느낌','sy',FACILITY_STYLES);
   if(G.size)left+=choice('크기','sz',G_SIZE);
   left+=choice('어떤 분위기가 좋을까요?','facMood',FACILITY_MOODS);
-  if(desImageKind(G))left+=QR('화풍·배경·꾸밈 더 고르기',desControls());
   left+=infoTable();
   left+='<details class="fac-advanced" '+(window.facAdvanceOpen?'open':'')+'><summary onclick="window.facAdvanceOpen=!this.parentElement.open">세부 설정 <small>사업·프로그램, 계절 등</small></summary><div class="fac-extra">'
    +(G.desc?'<div class="gdesc">'+G.desc+'</div>':'')+bizPick()+choice('시기','gs',G_SEA)
    +G.opt.map((o,j)=>j===primary||(i===3&&j===1)?'':optAt(o,j)).join('')+'</div></details>';
  }else{
-  left=pick()+(G.desc?'<div class="gdesc">'+G.desc+'</div>':'')+highlightBiz('gen')+purpose()+choice('읽는 사람','gr',G_READ)+choice('시기','gs',G_SEA)
-   +G.opt.map(optAt).join('')+(G.sty?choice('그림 느낌','sy',G_STY):'')+(G.size?choice('크기','sz',G_SIZE):'')+choice('말투','gn',G_TONE)+(desImageKind(G)?QR('화풍·배경·꾸밈 더 고르기',desControls()):'')+infoTable();
+  left=pick()+(desImageKind(G)?desPanel(G_STY):'')+(G.desc?'<div class="gdesc">'+G.desc+'</div>':'')+highlightBiz('gen')+purpose()+choice('읽는 사람','gr',G_READ)+choice('시기','gs',G_SEA)
+   +G.opt.map(optAt).join('')+(G.sty&&!desImageKind(G)?choice('그림 느낌','sy',G_STY):'')+(G.size?choice('크기','sz',G_SIZE):'')+choice('말투','gn',G_TONE)+infoTable();
  }
  return view(GH_FACILITY?'우리 시설 홍보물 만들기':'맞춤형 프롬프트 생성기',left,()=>{
   const bn=BN(),p=P(),opts=G.opt.map((o,j)=>{if(GH_FACILITY&&i===3&&j===1)return '';const k='go'+i+'_'+j,mu=(G.multi||[]).includes(j);const v=mu?(S[k]||[]).map(x=>o[1][x]).filter(Boolean).join(', ')||'[AI가 제안]':o[1][S[k]??0];return '- '+o[0]+': '+M((GH_FACILITY?facilityCustom(k):'')||v)}).filter(Boolean);
   const val=(k,x)=>(GH_FACILITY?facilityCustom(k):'')||x;
-  if(G.sty&&!(desImageKind(G)&&DES_ART[S.genArt]))opts.push('- 그림 느낌: '+M(val('sy',(GH_FACILITY?FACILITY_STYLES:G_STY)[S.sy])));if(G.size)opts.push('- 크기: '+M(val('sz',G_SIZE[S.sz])));
+  if(G.sty&&!(desImageKind(G)&&S.genArt))opts.push('- 그림 느낌: '+M(val('sy',(GH_FACILITY?FACILITY_STYLES:G_STY)[S.sy])));if(G.size)opts.push('- 크기: '+M(val('sz',G_SIZE[S.sz])));
   if(GH_FACILITY)opts.push('- 분위기: '+M(val('facMood',FACILITY_MOODS[S.facMood])));
   if(!GH_FACILITY)opts.push('- 말투: '+M(G_TONE[S.gn]));
   if(desImageKind(G))opts.push(...desLines());
