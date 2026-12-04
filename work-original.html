@@ -1580,19 +1580,15 @@ function ghEditableBlocks(blocks,key){
  return blocks;
 }
 function ghDocLines(blocks){return blocks.filter(b=>b.t==='table').flatMap(b=>b.rows.map(r=>'['+r[0].text+'] '+r[1].text));}
-function ghDocButtons(key){
- const open=ghTextEditing(key);
- return ghOutButton(key,'toggle',open?'수정 닫기':'서식 직접 수정',open)+(open&&ghDocumentDrafts.has(key)?ghOutButton(key,'doc-reset','원본으로'):'');
-}
+function ghDocButtons(){return '<span class="gh-direct-hint">내용 칸을 눌러 바로 수정</span>';}
 function ghDocView(blocks,key){
- if(!ghTextEditing(key))return blocksHTML(blocks);
  const seen=new Map();
  return blocksHTML(blocks,(cell,b,r,c,label)=>{
   const rowKey=b+':'+r, mapKey=label;
   let index=seen.get(rowKey);
   if(index===undefined){index=seen.get(mapKey)||0;seen.set(mapKey,index+1);seen.set(rowKey,index);}
   const id=JSON.stringify([label,index,c]);
-  return '<textarea class="gh-right-cell" rows="'+Math.min(10,Math.max(1,String(cell.text).split('\n').length))+'" data-gh-document="'+esc(key)+'" data-gh-cell="'+esc(id)+'" data-gh-b="'+b+'" data-gh-r="'+r+'" data-gh-c="'+c+'" aria-label="'+esc(label)+' 직접 수정">\n'+esc(cell.text)+'</textarea>';
+  return '<span class="gh-direct-cell" contenteditable="plaintext-only" tabindex="0" role="textbox" aria-multiline="true" data-gh-document="'+esc(key)+'" data-gh-cell="'+esc(id)+'" data-gh-b="'+b+'" data-gh-r="'+r+'" data-gh-c="'+c+'" aria-label="'+esc(label)+' 직접 수정">'+dcell(cell.text)+'</span>';
  });
 }
 document.addEventListener('click',e=>{
@@ -1614,9 +1610,9 @@ document.addEventListener('input',e=>{
  if(el.dataset.ghText!==undefined){ghTextDrafts.set(el.dataset.ghText,el.value);if(el.dataset.ghChannel!==undefined)W4[+el.dataset.ghChannel]=el.value;ghShowReset(el,el.dataset.ghText,'text-reset');}
  if(el.dataset.ghDocument!==undefined){const k=el.dataset.ghDocument;
   if(!ghDocumentDrafts.has(k))ghDocumentDrafts.set(k,new Map());
-  ghDocumentDrafts.get(k).set(el.dataset.ghCell,el.value);
+  const value=el.innerText.replace(/\u00a0/g," ");ghDocumentDrafts.get(k).set(el.dataset.ghCell,value);
   const cell=DOCB[+el.dataset.ghB]?.rows?.[+el.dataset.ghR]?.[+el.dataset.ghC];
-  if(cell)cell.text=el.value;
+  if(cell)cell.text=value;
   ghShowReset(el,k,'doc-reset');
  }
 });
@@ -2532,7 +2528,12 @@ const renderMonth=()=>{
 VIEWS.month=renderMonth;
 })();
 </script><script>refreshWork();</script>
-<style id="gh-work-guide-style">
+<style id="gh-direct-cells">
+#R .gh-direct-cell{display:block;min-height:1.4em;cursor:text;overflow-wrap:anywhere;white-space:pre-wrap}
+#R .gh-direct-cell:hover{background:#f1f7f4}
+#R .gh-direct-cell:focus{outline:2px solid #4e8b79;outline-offset:2px;background:#f1f7f4}
+#R .gh-direct-hint{font-size:12px;font-weight:600;color:#48645d}
+</style><style id="gh-work-guide-style">
 .gh-work-guide{margin:0 0 7px;color:#29433f}
 .gh-work-guide summary{display:inline-flex;align-items:center;gap:5px;cursor:pointer;list-style:none;font-size:12px;font-weight:750;color:#285b54;padding:4px 8px;border-radius:7px;border:1px solid #d5e4df;background:#f8fbfa}
 .gh-work-guide summary::-webkit-details-marker{display:none}
