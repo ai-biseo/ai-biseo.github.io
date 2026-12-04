@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
 <link rel="stylesheet" href="group-home-tools.css?v=20261130-73">
-<link rel="stylesheet" href="diary-workspace.css?v=20261204-4">
-<script src="diary-workspace.js?v=20261204-4"></script>
+<link rel="stylesheet" href="diary-workspace.css?v=20261204-5">
+<script src="diary-workspace.js?v=20261204-5"></script>
 <script defer src="group-home-data.js?v=20261130-1"></script>
 <script defer src="group-home-tools.js?v=20261204-3"></script>
 
@@ -5915,7 +5915,7 @@ document.querySelector(".hero2").addEventListener("click",()=>goHome());
 document.querySelector(".hero2").addEventListener("keydown",e=>{ if(e.key==="Enter") goHome(); });
 document.querySelector(".gnb").addEventListener("click",e=>{ const b=e.target.closest("[data-gn]"); if(!b) return; const g=b.dataset.gn; if(g==="home") goHome(); else go(g); });
 const EMO=/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}]\uFE0F?\s?/gu;
-function stripEmoji(root){ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest("textarea,.outs,.paper,.out-item,.gsr,script,style")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}); let n; const list=[]; while((n=w.nextNode())) if(EMO.test(n.nodeValue)) list.push(n); list.forEach(t=>{ t.nodeValue=t.nodeValue.replace(EMO,""); }); }
+function stripEmoji(root){ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest("textarea,.outs,.paper,.out-item,.gsr,.ghd-sheet,#ghd-print,script,style")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}); let n; const list=[]; while((n=w.nextNode())) if(EMO.test(n.nodeValue)) list.push(n); list.forEach(t=>{ t.nodeValue=t.nodeValue.replace(EMO,""); }); }
 const emoObs=new MutationObserver(()=>{ emoObs.disconnect(); stripEmoji(document.body); emoObs.observe(document.body,{childList:true,subtree:true}); });
 emoObs.observe(document.body,{childList:true,subtree:true});
 window.addEventListener("hashchange",route);
