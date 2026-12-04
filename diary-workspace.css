@@ -158,17 +158,17 @@ body.home-mode:has(.gh-tools) .gcols>section:nth-child(2) .qgrid>.qm{display:fle
 }
 .ghd[data-mode="diary"]{max-width:1370px}
 .ghd[data-mode="diary"] .ghd-preview-side{min-width:0;position:static;align-self:start;max-height:none;overflow:visible;scrollbar-gutter:auto;background:#eef1f0}
-.ghd[data-mode="diary"] .ghd-sheet{min-height:0;width:100%;max-width:none;margin:0;padding:clamp(12px,2vw,28px);font-size:15px;color:#263331}
-.ghd[data-mode="diary"] .ghd-sheet .d-title{margin:0 0 14px;font-size:1.45rem;letter-spacing:3px}
+.ghd[data-mode="diary"] .ghd-sheet{min-height:0;width:100%;max-width:none;margin:0;padding:clamp(12px,1.5vw,22px);font-size:15px;color:#263331}
+.ghd[data-mode="diary"] .ghd-sheet .d-title{margin:0 0 14px;font-size:1.35rem;letter-spacing:1px}
 .ghd[data-mode="diary"] .ghd-sheet .d-table{margin:6px 0 10px}
-.ghd[data-mode="diary"] .ghd-sheet .d-table th,.ghd[data-mode="diary"] .ghd-sheet .d-table td{height:28px;padding:4px 6px;font-size:14px;line-height:1.5;border-color:#666}
+.ghd[data-mode="diary"] .ghd-sheet .d-table th,.ghd[data-mode="diary"] .ghd-sheet .d-table td{height:25px;padding:2px 6px;font-size:14px;line-height:1.5;border-color:#666}
 .ghd[data-mode="diary"] .ghd-sheet .d-table th{background:#eef2ea}
 .ghd[data-mode="diary"] .ghd-paper-section{margin-top:12px}
 .ghd[data-mode="diary"] .ghd-paper-head .d-p{font-size:1rem}
 .ghd[data-mode="diary"] .ghd-sheet [data-result]>.d-p{font-size:.9rem}
 .ghd[data-mode="diary"] .ghd-paper-head button{flex:none;min-height:28px;font-size:.82rem}
 @media(min-width:900px){
- .ghd[data-mode="diary"] .ghd-split{grid-template-columns:minmax(235px,.31fr) minmax(0,.69fr);gap:16px}
+ .ghd[data-mode="diary"] .ghd-split{grid-template-columns:minmax(0,.46fr) minmax(0,.54fr);gap:16px}
 }
 @media(max-width:760px){
  .ghd[data-mode="diary"] .ghd-sheet{padding:10px;font-size:13px}
