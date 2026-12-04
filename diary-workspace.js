@@ -69,10 +69,8 @@ function controls(){
  const fx=(...k)=>'<fieldset'+(use(...k)?'':' hidden')+'>';
  const sels=[['a','상황',scene[data.topic]],['b','직원이 한 지원',tab[0]],['c','입주자의 반응',tab[1]],['d','다음 조치',tab[2]]];
  return '<div class="ghd-grid">'+input('date','일자','date')+input('staff','근무자 표기')+input('start','출근','time')+input('end','퇴근','time')+'</div>'+
- fx('work','time')+'<legend>업무사항</legend><div class="ghd-check">'+categories.map(n=>'<label><input type="checkbox" data-work value="'+esc(n)+'" '+(data.work.includes(n)?'checked':'')+'>'+n+'</label>').join('')+'</div>'+text('workNote','실제로 한 업무를 더 적기')+'</fieldset>'+
+ fx('work','time')+'<legend>업무사항</legend><div class="ghd-check">'+categories.map(n=>'<label><input type="checkbox" data-work value="'+esc(n)+'" '+(data.work.includes(n)?'checked':'')+'>'+n+'</label>').join('')+'</div>'+'</fieldset>'+
  fx('work','activity')+'<legend>입주자 개별 활동</legend>'+r.map((v,i)=>'<details><summary>'+v+'</summary><div class="ghd-check">'+[...new Set([...everyday,...optsFor(i,t)])].map(n=>'<label><input type="checkbox" data-act="'+i+'" value="'+esc(n)+'" '+((data.activity[i]||[]).includes(n)?'checked':'')+'>'+esc(n)+'</label>').join('')+'</div></details>').join('')+'</fieldset>'+
- fx('activity','notes')+'<legend>상담·정서지원 상세 기록</legend><label>대상<select data-d="resident"><option value="">선택 안 함</option>'+r.map((v,i)=>'<option value="'+i+'" '+(data.resident===i?'selected':'')+'>'+v+'</option>').join('')+'</select></label><label>상담 주제<select data-d="topic">'+sopt(Object.keys(scene),data.topic)+'</select></label>'+
- (tab.length?'<div class="ghd-grid">'+sels.map(([k,l,ss])=>'<label>'+l+'<select data-d="'+k+'">'+sopt(ss.split('|'),data[k])+'</select></label>').join('')+'</div>':'')+text('memo','선택지에 없는 사실을 직접 적기')+'</fieldset>'+
  fx('med')+'<legend>입주자 약물복용 확인</legend><p class="ghd-help">직원이 확인한 사실만 선택하세요. 빈칸은 자동으로 복용 처리되지 않습니다.</p>'+r.map((v,i)=>'<details><summary>'+v+'</summary><div class="ghd-grid">'+a.map((p,j)=>'<label>'+p+'<select data-med="'+i+'-'+j+'">'+sopt(['복용 확인','미복용','해당 없음','미확인'],data.med[i+'-'+j])+'</select></label>').join('')+'</div></details>').join('')+'</fieldset>'+
  fx('note')+'<legend>보고 및 전달사항</legend><label class="ghd-inline"><input type="checkbox" data-d="none" '+(data.none?'checked':'')+'> 특이사항 없음 (직접 확인한 경우)</label>'+text('note','전달 문구')+'</fieldset>'+
  fx('visitor')+'<legend>방문자</legend><label>방문 상태<select data-d="visitor">'+sopt(['방문자 있음','방문자 없음'],data.visitor)+'</select></label>'+(data.visitor==='방문자 있음'?text('visitorDetail','방문 목적·시간 등 필요한 내용'):'')+'</fieldset>';
@@ -137,7 +135,7 @@ function outputBlocks(){
        [cell('구분',true),...rs.map(x=>cell(x,true))],
        ...everyday.map(x=>[cell(x,true),...rs.map((n,i)=>{const on=(data.activity[i]||[]).includes(x);return {...cell(mark(on)),opt:1,tick:{id:'routine:'+i+':'+everyday.indexOf(x),label:'',title:'오른쪽 표: '+n+' '+x,on}};})])
       ])];
-   const note=changed?edits[id]:data.workNote.trim();parts.push({...direct(pp(note),id,'종사자 업무 상세 기록'),omitEmpty:true});pick(id,name,parts);
+   pick(id,name,parts);
   }else if(id==='med'){
    const parts=[tb([1.25,...rs.map(()=>1)],[
     [cell('구분',true),...rs.map(x=>cell(x,true))],
