@@ -157,15 +157,21 @@ body.home-mode:has(.gh-tools) .gcols>section:nth-child(2) .qgrid>.qm{display:fle
  #ghd-print.ghd-compact-print .d-sign p{margin:2pt 0}
 }
 .ghd[data-mode="diary"]{max-width:1370px}
-.ghd-zoom-switch{margin-left:auto}
+.ghd[data-mode="diary"] .ghd-preview-side{min-width:0;position:static;align-self:start;max-height:none;overflow:visible;scrollbar-gutter:auto;background:#eef1f0}
+.ghd[data-mode="diary"] .ghd-sheet{min-height:0;width:100%;max-width:none;margin:0;padding:clamp(12px,2vw,28px);font-size:15px;color:#263331}
+.ghd[data-mode="diary"] .ghd-sheet .d-title{margin:0 0 14px;font-size:1.45rem;letter-spacing:3px}
+.ghd[data-mode="diary"] .ghd-sheet .d-table{margin:6px 0 10px}
+.ghd[data-mode="diary"] .ghd-sheet .d-table th,.ghd[data-mode="diary"] .ghd-sheet .d-table td{height:28px;padding:4px 6px;font-size:.95em;line-height:1.5;border-color:#666}
+.ghd[data-mode="diary"] .ghd-sheet .d-table th{background:#eef2ea}
+.ghd[data-mode="diary"] .ghd-paper-section{margin-top:12px}
+.ghd[data-mode="diary"] .ghd-paper-head .d-p{font-size:1rem}
+.ghd[data-mode="diary"] .ghd-sheet [data-result]>.d-p{font-size:.9rem}
+.ghd[data-mode="diary"] .ghd-paper-head button{flex:none;min-height:28px;font-size:.82rem}
 @media(min-width:900px){
- .ghd[data-mode="diary"] .ghd-split{grid-template-columns:minmax(245px,.36fr) minmax(0,.64fr);gap:16px}
- .ghd[data-mode="diary"] .ghd-preview-side{max-height:none;overflow:visible;scrollbar-gutter:auto;align-self:start}
- .ghd[data-mode="diary"] .ghd-sheet{max-width:650px;min-height:0;margin-inline:auto;padding:13px 18px}
- .ghd[data-mode="diary"] .ghd-sheet .d-title{margin:2px 0 8px;font-size:21px}
- .ghd[data-mode="diary"] .ghd-sheet .d-table{margin:3px 0 4px}
- .ghd[data-mode="diary"] .ghd-sheet .d-table th,.ghd[data-mode="diary"] .ghd-sheet .d-table td{height:19px;padding:1px 5px;line-height:1.25;font-size:11.5px}
- .ghd[data-mode="diary"] .ghd-sheet .ghd-paper-section{margin-top:4px}
- .ghd[data-mode="diary"] .ghd-sheet .ghd-paper-head button{min-height:21px}
+ .ghd[data-mode="diary"] .ghd-split{grid-template-columns:minmax(235px,.31fr) minmax(0,.69fr);gap:16px}
 }
-@media(max-width:899px){.ghd .ghd-zoom-switch{display:none}}
+@media(max-width:760px){
+ .ghd[data-mode="diary"] .ghd-sheet{padding:10px;font-size:13px}
+ .ghd[data-mode="diary"] .ghd-sheet .d-table th,.ghd[data-mode="diary"] .ghd-sheet .d-table td{padding:3px}
+}
+.ghd[data-mode="diary"] .ghd-inline-editor{margin:8px 0;padding:8px;border:1px solid #a9bfdf;border-radius:8px;background:#f4f8ff}
