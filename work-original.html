@@ -1559,14 +1559,10 @@ function ghTextEditing(key){return ghEditOpen.has(key);}
 function ghOutButton(key,action,name,open){
  return '<button type="button" class="btn gh-right-edit-button" data-gh-edit="'+action+'" data-gh-key="'+esc(key)+'"'+(open===undefined?'':' aria-expanded="'+open+'"')+'>'+name+'</button>';
 }
-function ghTextButtons(key){
- const open=ghTextEditing(key);
- return ghOutButton(key,'toggle',open?'수정 닫기':'직접 수정',open)+(open&&ghTextDrafts.has(key)?ghOutButton(key,'text-reset','원본으로'):'');
-}
+function ghTextButtons(key){return ghOutButton(key,'focus','수정')+(ghTextDrafts.has(key)?ghOutButton(key,'text-reset','원본으로'):'');}
 function ghTextView(key,auto,preview,title,cls='out',channel){
  const current=ghResultText(key,auto);
- if(!ghTextEditing(key))return '<div class="'+cls+'">'+(ghTextDrafts.has(key)?fmt(current):preview)+'</div>';
- return '<textarea class="gh-right-text '+cls+'" data-gh-text="'+esc(key)+'"'+(channel===undefined?'':' data-gh-channel="'+channel+'"')+' aria-label="'+esc(title)+' 직접 수정" spellcheck="false" rows="9">\n'+esc(ghTextDrafts.has(key)?current:plain(auto))+'</textarea>';
+ return '<div class="gh-result-live '+cls+'" contenteditable="plaintext-only" tabindex="0" role="textbox" aria-multiline="true" aria-label="'+esc(title)+'" data-gh-text="'+esc(key)+'"'+(channel===undefined?'':' data-gh-channel="'+channel+'"')+'>'+(ghTextDrafts.has(key)||!preview?esc(ghTextDrafts.has(key)?current:plain(auto)):preview)+'</div>';
 }
 function ghEditableBlocks(blocks,key){
  const edits=ghDocumentDrafts.get(key);
@@ -1580,7 +1576,7 @@ function ghEditableBlocks(blocks,key){
  return blocks;
 }
 function ghDocLines(blocks){return blocks.filter(b=>b.t==='table').flatMap(b=>b.rows.map(r=>'['+r[0].text+'] '+r[1].text));}
-function ghDocButtons(){return '<span class="gh-direct-hint">내용 칸을 눌러 바로 수정</span>';}
+function ghDocButtons(key){return ghOutButton(key,'focus','수정');}
 function ghDocView(blocks,key){
  const seen=new Map();
  return blocksHTML(blocks,(cell,b,r,c,label)=>{
@@ -1594,6 +1590,7 @@ function ghDocView(blocks,key){
 document.addEventListener('click',e=>{
  const b=e.target.closest('#R [data-gh-edit]');if(!b)return;
  const k=b.dataset.ghKey, act=b.dataset.ghEdit;
+ if(act==='focus'){const field=[...document.querySelectorAll('#R [data-gh-text],#R [data-gh-document]')].find(el=>(el.dataset.ghText||el.dataset.ghDocument)===k);field?.focus();return;}
  if(act==='toggle'){if(ghEditOpen.has(k))ghEditOpen.delete(k);else ghEditOpen.add(k);}
  else {
   const drafts=act==='doc-reset'?ghDocumentDrafts:ghTextDrafts;
@@ -1607,7 +1604,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{
  const el=e.target;
- if(el.dataset.ghText!==undefined){ghTextDrafts.set(el.dataset.ghText,el.value);if(el.dataset.ghChannel!==undefined)W4[+el.dataset.ghChannel]=el.value;ghShowReset(el,el.dataset.ghText,'text-reset');}
+ if(el.dataset.ghText!==undefined){const value=el.innerText.replace(/\u00a0/g,' ');ghTextDrafts.set(el.dataset.ghText,value);if(el.dataset.ghChannel!==undefined)W4[+el.dataset.ghChannel]=value;}
  if(el.dataset.ghDocument!==undefined){const k=el.dataset.ghDocument;
   if(!ghDocumentDrafts.has(k))ghDocumentDrafts.set(k,new Map());
   const value=el.innerText.replace(/\u00a0/g," ");ghDocumentDrafts.get(k).set(el.dataset.ghCell,value);
@@ -1630,18 +1627,15 @@ function workPromptState(k){
 function workPromptKey(){return VIEW==='gen'?'gen:'+S.gt:VIEW==='room'?'room:'+S.p3.k:'';}
 function workPromptPanel(k,title,src,preview){
   const st=workPromptState(k);st.auto=plain(src);
-  const altered=st.edited!==undefined, labels=Object.entries(workPromptApps);
+  const altered=st.edited!==undefined,labels=Object.entries(workPromptApps);
   return '<div class="bar work-pbar"><span class="t">'+esc(title)+'</span>'+
-    '<button type="button" class="btn'+(k.startsWith('gen:')?' prompt-edit-yellow':'')+'" aria-expanded="'+st.open+'" onclick="workPromptEdit()">'+(st.open?'수정 닫기':k.startsWith('gen:')?'프롬프트 수정':'직접 수정')+'</button>'+
-    '<button type="button" class="btn p" onclick="workPromptUse()">복사</button>'+
+    '<button type="button" class="btn" onclick="document.getElementById(\'work-prompt-edit\').focus()">수정</button><button type="button" class="btn p" onclick="workPromptUse()">복사</button>'+
     labels.map(([id,[name]])=>'<button type="button" class="btn" onclick="workPromptUse(\''+id+'\')">'+aimark(id,name)+' <span>열기</span></button>').join('')+'</div>'+
-    '<p class="work-phelp" aria-live="polite" id="work-phelp">'+(altered?'수정한 문구가 적용돼요. AI로 보내기 전에 개인정보가 없는지 확인해 주세요.':'ChatGPT는 누르면 바로 전송, Claude는 로그인 후 확인, 제미나이는 복사 후 붙여넣기예요. 너무 긴 문구는 복사해서 열어요.')+'</p>'+
-    (st.open?'<div class="work-pedit"><label for="work-prompt-edit">프롬프트 수정</label><textarea spellcheck="false" id="work-prompt-edit" oninput="workPromptInput(this)">'+esc(altered?st.edited:st.auto)+'</textarea>'+
-    '<button type="button" class="btn" onclick="workPromptRestore()">자동 작성 내용으로 되돌리기</button></div>':
-    '<div class="out work-pout">'+(altered?esc(st.edited):preview)+'</div>');
+    '<p class="work-phelp" aria-live="polite" id="work-phelp">아래 문구를 눌러 고친 뒤 복사하세요. 제미나이는 연 다음 붙여 넣으세요.</p>'+
+    '<div class="out work-pout gh-result-live" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="'+esc(title)+'" tabindex="0" id="work-prompt-edit" oninput="workPromptInput(this)">'+(altered?esc(st.edited):preview)+'</div>'+
+    '<button type="button" class="btn gh-live-restore" id="work-restore" '+(altered?'':'hidden ')+'onclick="workPromptRestore()">자동 작성 내용으로 되돌리기</button>';
 }
-function workPromptEdit(){const st=workPromptState(workPromptKey());st.open=!st.open;RIGHT();if(st.open)document.getElementById('work-prompt-edit')?.focus();}
-function workPromptInput(el){workPromptState(workPromptKey()).edited=el.value;document.getElementById('work-phelp').textContent='수정한 문구가 적용돼요. AI로 보내기 전에 개인정보가 없는지 확인해 주세요.';}
+function workPromptInput(el){workPromptState(workPromptKey()).edited=el.innerText.replace(/\u00a0/g,' ');document.getElementById('work-restore').hidden=false;}
 function workPromptRestore(){const st=workPromptState(workPromptKey());if(st.edited!==undefined&&!window.confirm('직접 수정한 내용을 지우고 자동 작성 내용으로 되돌릴까요?'))return;st.edited=undefined;RIGHT();document.getElementById('work-prompt-edit')?.focus();}
 async function workPromptUse(which){
  const st=workPromptState(workPromptKey());
@@ -2521,7 +2515,7 @@ const renderMonth=()=>{
   if(I){const R=rows(I,lg),title=lg?'프로그램 일지':'프로그램 계획서';DOCB=ghEditableBlocks(docB(title,R),docKey);DOCN=title+'_'+I.t;pr='너는 장애인 공동생활가정 업무 도우미야. 다음 '+title+' 초안을 아래 사실과 서식에 맞춰 다듬어 줘. 없는 사실이나 인원은 [확인 필요]로 남겨.\n'+ghDocLines(DOCB).join('\n');}
   const getPr=()=>I?pr.split('\n')[0]+'\n'+ghDocLines(DOCB).join('\n'):pr;
   return aiBar(month+'월 추천 프로그램 5가지 · '+dval(pn),()=>ghResultText(promptKey,getPr())).replace('</div>',ghTextButtons(promptKey)+'</div>')+
-   (ghTextEditing(promptKey)?ghTextView(promptKey,getPr(),'', '추천 프로그램 프롬프트'):'')+
+   '<p class="work-phelp">아래 프롬프트를 눌러 고칠 수 있어요.</p>'+ghTextView(promptKey,getPr(),'', '추천 프로그램 프롬프트')+
    '<div class="mcards">'+list.map((x,i)=>{const activated=z.selected===i;return '<section class="mcard'+(activated?' open':'')+'"><div class="mch"><span class="no">'+(i+1)+'</span><b>'+dval(x.t)+'</b><small>'+dval(x.k)+'</small></div><div class="mcb"><div><span class="lb">진행 방법</span>'+dval(x.flow)+'</div><div><span class="lb">준비물</span>'+x.items.map(y=>'<i>'+dval(y)+'</i>').join('')+'</div></div><ol class="mst">'+x.steps.map(s=>'<li><u>'+dval(s[0])+' '+s[1]+'분</u> '+dval(s[2])+'</li>').join('')+'</ol><div class="mct"><button type="button" class="pt'+(activated&&!lg?' on':'')+'" aria-expanded="'+(activated&&!lg)+'" onclick="ghMonth28.open('+i+',0)">프로그램 계획서</button><button type="button" class="pt'+(activated&&lg?' on':'')+'" aria-expanded="'+(activated&&lg)+'" onclick="ghMonth28.open('+i+',1)">프로그램 일지</button>'+(activated?ghDocButtons(docKey)+dlBtns():'')+'</div>'+(activated?'<div class="mform"><div class="dpaper">'+ghDocView(DOCB,docKey)+'</div></div>':'')+'</section>'}).join('')+'</div>';
  }).replace('<div class="view">','<div class="view gh-month">');
 }
@@ -2530,6 +2524,10 @@ VIEWS.month=renderMonth;
 </script><script>refreshWork();</script>
 <style id="gh-direct-cells">
 #R .gh-direct-cell{display:block;min-height:1.4em;cursor:text;overflow-wrap:anywhere;white-space:pre-wrap}
+#R .gh-result-live{white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.5em;cursor:text}
+#R .gh-result-live:focus{outline:2px solid #4e8b79;outline-offset:-2px;background:#f5fbf7}
+#R .gh-live-restore{margin:5px 13px}
+#R .gh-live-restore[hidden]{display:none}
 #R .gh-direct-cell:hover{background:#f1f7f4}
 #R .gh-direct-cell:focus{outline:2px solid #4e8b79;outline-offset:2px;background:#f1f7f4}
 #R .gh-direct-hint{font-size:12px;font-weight:600;color:#48645d}

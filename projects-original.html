@@ -1557,7 +1557,7 @@ html body #dw-body .gh-ins .gh-role-key {background:none;color:inherit;text-deco
 #gh-guide-dialog .gh-guide-official{display:inline-flex;align-items:center;justify-content:center;min-height:32px;margin-left:auto;padding:4px 10px;border:1px solid #edbdc2;border-radius:7px;background:#fff0f2;color:#a12035;font-size:13px;font-weight:750;text-decoration:underline;text-underline-offset:2px}
 #gh-guide-dialog .gh-guide-official:hover{background:#ffe2e7}
 #gh-guide-dialog .gh-guide-official:focus-visible{outline:2px solid #a12035;outline-offset:2px}
-</style></head><body><nav class="extra-work-nav" aria-label="페이지 이동"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></nav><main class="wrap"><div id="v-drawer">
+</style><style>.gh-project-direct{white-space:pre-wrap;line-height:1.65;overflow-wrap:anywhere;cursor:text;padding:8px 10px;min-height:1.5em}.gh-project-direct:focus{outline:2px solid #4e8b79;outline-offset:-2px;background:#f5fbf7}</style></head><body><nav class="extra-work-nav" aria-label="페이지 이동"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></nav><main class="wrap"><div id="v-drawer">
   <div class="gh-home-center"><button type="button" class="vback" data-home>← 업무도우미 처음으로</button></div><div class="vbar"><h2 id="dw-h">업무 프로젝트</h2><button type="button" class="tag gh-guide-btn" id="dw-tag" aria-haspopup="dialog" aria-controls="gh-guide-dialog">업무 프로젝트 사용 안내서</button><span class="sp"></span><button type="button" class="btn mini" id="dw-swap">홍보물 프로젝트로 ›</button></div>
   <div class="dw-tabs" id="dw-tabs" role="tablist"></div>
   <div class="dw-in" id="dw-in">
@@ -2442,15 +2442,12 @@ dwInstr=function(d){var h=_dwInstr1109b(d);if(!d.fullT&&!d.full)return h;return 
  function editorTitle(key){return titles[key]||(/^n[0-9]+$/.test(key)?'이어 가기 프롬프트':'');}
  function id(project,kind){return project+':'+kind;}
  function wrap(d,kind,html){
-  var key=id(d.id,kind), draft=drafts.get(key), title=editorTitle(kind), editing=editors.has(key);
-  return html.replace(/^<div class="ins">([\s\S]*)<\/div>$/,function(_,content){
+  var key=id(d.id,kind),draft=drafts.get(key),title=editorTitle(kind);
+  return html.replace(/^<div class="ins">([\s\S]*)<\/div>$/,function(){
    return '<div class="ins gh-project-edit" data-project-edit="'+esc(d.id)+'" data-edit-kind="'+kind+'">'+
-    '<div class="gh-project-edit-actions"><button type="button" class="btn mini" data-project-action="edit" aria-expanded="'+editing+'">'+(editing?'수정 닫기':title+' 직접 수정')+'</button>'+
-    '<button type="button" class="btn mini" data-project-action="reset"'+(!draft?' hidden':'')+'>자동 생성 원본으로 되돌리기</button>'+
-    '<span class="gh-project-edit-status" role="status">'+(editing?'직접 수정 중 · 사업명이나 소스를 바꿔도 수정 내용을 유지합니다.':'자동 생성 원본')+'</span></div>'+
-    '<div class="gh-project-generated" aria-label="'+title+' 미리보기"'+(editing?' hidden':'')+'>'+(draft?row(esc(draft.text).replace(/\n/g,'<br>'),''):content)+'</div>'+
-    '<textarea class="gh-project-editor f" data-project-text aria-label="'+title+' 수정" spellcheck="false" rows="8"'+(!editing?' hidden':'')+'>\n'+(editing?esc(draft?draft.text:DWTXT[kind]||''):'')+'</textarea>'+
-    '</div>';
+    '<div class="gh-project-edit-actions"><button type="button" class="btn mini" data-project-action="focus">수정</button><span class="gh-project-edit-status" role="status">본문을 눌러 바로 수정하세요.</span>'+
+    '<button type="button" class="btn mini" data-project-action="reset"'+(!draft?' hidden':'')+'>자동 생성 원본으로 되돌리기</button></div>'+
+    '<div class="gh-project-generated gh-project-direct" data-project-text tabindex="0" role="textbox" aria-multiline="true" contenteditable="plaintext-only" aria-label="'+title+'">'+esc(draft?draft.text:DWTXT[kind]||'')+'</div></div>';
   });
  }
  var oldIns=dwInstr,oldFirst=dwFirst,oldRev=dwRev,oldNext=dwNext;
@@ -2518,34 +2515,18 @@ function ghAutoLink(url,text,custom){
   if(!e.target.hasAttribute('data-project-text'))return;
   var root=e.target.closest('[data-project-edit]');
   if(root){
-   drafts.set(id(root.dataset.projectEdit,root.dataset.editKind),{text:e.target.value});
+   drafts.set(id(root.dataset.projectEdit,root.dataset.editKind),{text:e.target.innerText.replace(/\u00a0/g," ")});
    root.querySelector('[data-project-action="reset"]').hidden=false;
    root.querySelector('[role="status"]').textContent='수정한 문구가 복사에 적용돼요.';
-   fitEditor(e.target);
+
   }
  });
  document.addEventListener('click',function(e){
   var btn=e.target.closest('[data-project-action]');
   if(btn){
-   var root=btn.closest('[data-project-edit]'),area=root.querySelector('[data-project-text]'),key=id(root.dataset.projectEdit,root.dataset.editKind);
-   var edit=root.querySelector('[data-project-action="edit"]'), reset=root.querySelector('[data-project-action="reset"]'),original=root.querySelector('.gh-project-generated'),status=root.querySelector('[role="status"]');
-   var kind=root.dataset.editKind,title=editorTitle(kind);
-   if(btn.dataset.projectAction==='reset'){
-    if(!window.confirm('직접 수정한 내용을 지우고 자동 생성 원본으로 되돌릴까요?'))return;
-    drafts.delete(key);editors.delete(key);dwRender();
-    Array.from(document.querySelectorAll('[data-project-edit][data-edit-kind]')).find(function(n){return id(n.dataset.projectEdit,n.dataset.editKind)===key;})?.querySelector('[data-project-action="edit"]')?.focus({preventScroll:true});
-    return;
-   }
-   var editing=!editors.has(key);
-   if(editing){editors.add(key);area.value=active(kind);}else{
-    editors.delete(key);
-    if(drafts.has(key))original.innerHTML=row(esc(active(kind)).replace(/\n/g,'<br>'),'');
-   }
-   edit.textContent=editing?'수정 닫기':title+' 직접 수정';
-   edit.setAttribute('aria-expanded',String(editing));
-   reset.hidden=!drafts.has(key);original.hidden=editing;area.hidden=!editing;
-   status.textContent=editing?'오른쪽에서 문구를 직접 수정하세요.':drafts.has(key)?'수정한 문구가 복사에 적용돼요.':'자동 생성 원본';
-   if(editing){fitEditor(area);area.focus();}else edit.focus();
+   var root=btn.closest('[data-project-edit]'),key=id(root.dataset.projectEdit,root.dataset.editKind);
+   if(btn.dataset.projectAction==='focus'){root.querySelector('[data-project-text]').focus();return;}
+   if(btn.dataset.projectAction==='reset'&&window.confirm('직접 수정한 내용을 지우고 자동 생성 원본으로 되돌릴까요?')){drafts.delete(key);dwRender();}
    return;
   }
   var cp=e.target.closest('[data-cp]'),go=e.target.closest('[data-project-chatgpt]');
