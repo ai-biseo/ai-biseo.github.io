@@ -64,14 +64,16 @@ function values(){
 }
 const valFor=(f,v)=>Object.hasOwn(edits,f.id)?edits[f.id]:(data.extra[f.id]??v[f.source]??'');
 function controls(){
- const t=from(), r=scopes(), a=['아침','점심','저녁','취침 전'], tab=choices[data.topic]||[];
- const use=(...k)=>templateFields().some(f=>k.includes(f.source));
- const fx=(...k)=>'<fieldset'+(use(...k)?'':' hidden')+'>';
- const sels=[['a','상황',scene[data.topic]],['b','직원이 한 지원',tab[0]],['c','입주자의 반응',tab[1]],['d','다음 조치',tab[2]]];
+ const work=()=>'<div class="ghd-check">'+categories.map(n=>'<label><input type="checkbox" data-work value="'+esc(n)+'" '+(data.work.includes(n)?'checked':'')+'>'+n+'</label>').join('')+'</div>';
+ const note=()=>'<label class="ghd-inline"><input type="checkbox" data-d="none" '+(data.none?'checked':'')+'> 특이사항 없음 (직접 확인한 경우)</label>'+text('note','전달 문구');
+ const visitor=()=>'<label>방문 상태<select data-d="visitor">'+sopt(['방문자 있음','방문자 없음'],data.visitor)+'</select></label>'+(data.visitor==='방문자 있음'?text('visitorDetail','방문 목적·시간 등 필요한 내용'):'');
+ const contents={work, note,visitor,med:()=>'<p class="ghd-help">오른쪽 표에서 복용 상태를 고르세요.</p>',activity:()=>'<p class="ghd-help">오른쪽 표에서 해당 활동을 체크하세요.</p>'};
  return '<div class="ghd-grid">'+input('date','일자','date')+input('staff','근무자 표기')+input('start','출근','time')+input('end','퇴근','time')+'</div>'+
- fx('work','time')+'<legend>업무사항</legend><div class="ghd-check">'+categories.map(n=>'<label><input type="checkbox" data-work value="'+esc(n)+'" '+(data.work.includes(n)?'checked':'')+'>'+n+'</label>').join('')+'</div>'+'</fieldset>'+
- fx('note')+'<legend>보고 및 전달사항</legend><label class="ghd-inline"><input type="checkbox" data-d="none" '+(data.none?'checked':'')+'> 특이사항 없음 (직접 확인한 경우)</label>'+text('note','전달 문구')+'</fieldset>'+
- fx('visitor')+'<legend>방문자</legend><label>방문 상태<select data-d="visitor">'+sopt(['방문자 있음','방문자 없음'],data.visitor)+'</select></label>'+(data.visitor==='방문자 있음'?text('visitorDetail','방문 목적·시간 등 필요한 내용'):'')+'</fieldset>';
+ from().fields.map(f=>{
+   if(f.hidden)return '<div class="ghd-quick-hidden"><span>'+esc(f.label)+' (서식에서 뺌)</span>'+atSection('quick-show',f,'다시 넣기')+'</div>';
+   const body=f.source===f.id&&contents[f.id]?contents[f.id]():!f.source?'<label>항목 내용'+(f.opts?.length?'<select data-extra="'+esc(f.id)+'">'+sopt(f.opts,data.extra[f.id])+'</select>':'<textarea aria-label="'+esc(f.label)+' 내용" data-extra="'+esc(f.id)+'" rows="2">'+esc(data.extra[f.id])+'</textarea>')+'</label>':'<p class="ghd-help">오른쪽 서식에서 해당 칸을 고칠 수 있어요.</p>';
+   return '<section class="ghd-left-field"><div class="ghd-left-field-head"><h3>'+esc(f.label)+'</h3><div class="ghd-quick-row">'+atSection('quick-add',f,'항목 추가')+atSection('quick-hide',f,'항목 빼기')+'</div></div>'+body+'</section>';
+ }).join('');
 }
 function renderSettings(t){
  const src=active==='diary'?sourceList:[['','직접 입력'],...(window.GHBridge.fieldOptions?.(active)||[])];
@@ -99,10 +101,9 @@ function update(){
   const head=bs.slice(0,2), tail=bs.filter(b=>b.t==='sign');
   o.innerHTML=plain(head,view)+from().fields.map(f=>{
    const id=esc(f.id),b=parts.get(f.id);
-   if(f.hidden)return '<div class="ghd-quick-hidden"><span>'+esc(f.label)+' (서식에서 뺌)</span>'+atSection('quick-show',f,'다시 넣기')+'</div>';
    if(!b)return '';
    const cap=plain([{t:'p',text:b.field==='note'?b.caption.split('    ')[0]:b.caption,bold:1}]);
-   return '<section class="ghd-paper-section"><div class="ghd-paper-head">'+cap+(b.field==='note'?tick('none','특이사항 없음','오른쪽 표: 특이사항 없음',data.none):'')+'<div class="ghd-quick-row">'+atSection('quick-add',f,'항목 추가')+atSection('quick-hide',f,'항목 빼기')+'</div></div><div data-result="'+id+'">'+plain(b.parts||[b],view)+'</div></section>';
+   return '<section class="ghd-paper-section"><div class="ghd-paper-head">'+cap+(b.field==='note'?tick('none','특이사항 없음','오른쪽 표: 특이사항 없음',data.none):'')+'</div><div data-result="'+id+'">'+plain(b.parts||[b],view)+'</div></section>';
   }).join('')+plain(tail,view);
 
  }else{
@@ -196,8 +197,8 @@ function render(section){
  '<div class="ghd-row ghd-actions">'+(active==='diary'?'':'<button class="ghd-primary" data-do="settings">+ 항목 추가 / 항목 빼기</button>')+(active==='diary'?'<label class="ghd-inline"><input type="checkbox" data-approve '+(signOpts().approval?'checked':'')+'>결재란 넣기</label><label class="ghd-inline"><input type="checkbox" data-sign '+(signOpts().sign?'checked':'')+'>서명란 넣기</label>':'<button data-do="rules">지침·프롬프트 편집</button><button data-do="print">PDF 저장 · 인쇄</button><button data-do="hwpout">한글 받기</button><button data-do="docout">워드 받기</button>')+''+(t.sourceType==='pdf'?'<button data-do="original">원본 PDF 위치 맞추기</button>':['docx','hwpx'].includes(t.sourceType)?'<button data-do="native">기관 원본으로 받기</button>':'')+'</div>'+
  '<div class="ghd-split"><div><h3>'+(active==='diary'?'① 업무 기록 입력':'① 추가 항목·직접 입력')+'</h3>'+
  (active==='diary'?controls():'<p class="ghd-help">기존 문서 입력을 자동으로 가져옵니다. 오른쪽 결과의 내용 칸을 눌러 바로 고칠 수 있습니다.</p>')+
- templateFields().filter(f=>!f.source).map(f=>'<label>'+esc(f.label)+(f.opts?.length?'<select data-extra="'+f.id+'">'+sopt(f.opts,data.extra[f.id])+'</select>':'<textarea data-extra="'+f.id+'" rows="2">'+esc(data.extra[f.id])+'</textarea>')+'</label>').join('')+
- '</div><div class="'+(active==='diary'?'ghd-preview-side':'')+'"><div class="ghd-preview-head"><h3>'+(active==='diary'?'업무일지 서식':'② 자동 채우기 결과')+'</h3>'+(active==='diary'?'<div class="ghd-paper-download" aria-label="서식 수정 및 다운로드"><button type="button" data-do="focus-output">수정</button><button type="button" class="ghd-dlx w" data-do="docout" title="워드(.docx)로 받기"><i aria-hidden="true">W</i>워드</button><button type="button" class="ghd-dlx h" data-do="hwpout" title="한글(.hwpx)로 받기"><i aria-hidden="true">ㅎ</i>한글</button><button type="button" class="ghd-dlx p" data-do="print" title="PDF로 저장 또는 인쇄"><i aria-hidden="true">PDF</i>PDF</button></div>':'')+'</div><p class="ghd-help">'+(active==='diary'?'오른쪽 표에서 바로 체크하거나 내용을 고치세요. 제목 옆에서 항목을 추가하거나 뺄 수 있어요.':'수정한 칸은 다시 입력해도 덮어쓰지 않아요.')+'</p>'+'<div id="ghd-out" class="'+(active==='diary'?'ghd-sheet':'')+'"></div>'+'</div></div>';
+ (active==='diary'?[]:templateFields().filter(f=>!f.source)).map(f=>'<label>'+esc(f.label)+(f.opts?.length?'<select data-extra="'+f.id+'">'+sopt(f.opts,data.extra[f.id])+'</select>':'<textarea data-extra="'+f.id+'" rows="2">'+esc(data.extra[f.id])+'</textarea>')+'</label>').join('')+
+ '</div><div class="'+(active==='diary'?'ghd-preview-side':'')+'"><div class="ghd-preview-head"><h3>'+(active==='diary'?'업무일지 서식':'② 자동 채우기 결과')+'</h3>'+(active==='diary'?'<div class="ghd-paper-download" aria-label="서식 수정 및 다운로드"><button type="button" data-do="focus-output">수정</button><button type="button" class="ghd-dlx w" data-do="docout" title="워드(.docx)로 받기"><i aria-hidden="true">W</i>워드</button><button type="button" class="ghd-dlx h" data-do="hwpout" title="한글(.hwpx)로 받기"><i aria-hidden="true">ㅎ</i>한글</button><button type="button" class="ghd-dlx p" data-do="print" title="PDF로 저장 또는 인쇄"><i aria-hidden="true">PDF</i>PDF</button></div>':'')+'</div><p class="ghd-help">'+(active==='diary'?'왼쪽에서 항목을 넣거나 빼면 바로 반영됩니다. 내용과 체크는 표에서 직접 고칠 수 있어요.':'수정한 칸은 다시 입력해도 덮어쓰지 않아요.')+'</p>'+'<div id="ghd-out" class="'+(active==='diary'?'ghd-sheet':'')+'"></div>'+'</div></div>';
  if(active==='diary'){
   const left=el.querySelector('.ghd-split>div:first-child');
   left.classList.add('ghd-entry-side');
@@ -269,7 +270,7 @@ function listen(el){
   const input=f.elements.namedItem('label'),label=input.value.trim();if(!label){input.focus();return;}
   const t=diaryTemplate(),index=t.fields.findIndex(x=>x.id===f.dataset.addAfter),field={id:uid(),source:'',label};
   t.fields.splice(index+1,0,field);persist();render();
-  el.querySelector('[data-direct="'+CSS.escape(field.id)+'"]')?.focus();
+  el.querySelector('[data-extra="'+CSS.escape(field.id)+'"]')?.focus();
  });
  el.addEventListener('input',e=>{const x=e.target,d=x.dataset;
   if(d.direct!==undefined){edits[d.direct]=x.innerText.replace(/\u00a0/g,' ');return;}
@@ -307,7 +308,7 @@ function listen(el){
  el.addEventListener('click',async e=>{
   const x=e.target.closest('button');if(!x)return;const d=x.dataset,k=d.do;
   if(d.quickCancel!==undefined){const f=x.closest('form'),s=f?.closest('section');f?.remove();s?.querySelector('[data-quick-add]')?.focus();return;}
-  if(d.quickAdd!==undefined){const s=x.closest('section');let f=s.querySelector('.ghd-quick-add');if(!f){s.querySelector('.ghd-paper-head').insertAdjacentHTML('afterend',quickAdd({id:d.quickAdd}));f=s.querySelector('.ghd-quick-add');}f.elements.namedItem('label').focus();return;}
+  if(d.quickAdd!==undefined){const s=x.closest('section');let f=s.querySelector('.ghd-quick-add');if(!f){s.querySelector('.ghd-left-field-head').insertAdjacentHTML('afterend',quickAdd({id:d.quickAdd}));f=s.querySelector('.ghd-quick-add');}f.elements.namedItem('label').focus();return;}
   if(d.quickHide!==undefined||d.quickShow!==undefined){
    const id=d.quickHide??d.quickShow,t=diaryTemplate(),f=t.fields.find(x=>x.id===id);if(!f)return;
    if(d.quickHide!==undefined&&templateFields().length<=1){tell('서식에 항목을 하나 이상 남겨 주세요.');return;}
