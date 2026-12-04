@@ -185,3 +185,11 @@ body.home-mode:has(.gh-tools) .gcols>section:nth-child(2) .qgrid>.qm{display:fle
 .ghd .ghd-sheet label.ghd-sheet-tick:hover{background:#eaf5ef}
 .ghd .ghd-sheet label.ghd-sheet-tick input{margin:0;width:15px;height:15px}
 .ghd .ghd-sheet .ghd-paper-head label.ghd-sheet-tick{font-size:.85rem}
+
+.ghd .ghd-paper-head{flex-wrap:wrap;justify-content:flex-start}
+.ghd .ghd-quick-row{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.ghd .ghd-quick-row button,.ghd .ghd-quick-hidden button{padding:2px 7px;font-size:.78rem;font-weight:650;min-height:28px;border-radius:6px}
+.ghd .ghd-quick-row [data-quick-hide]{color:#71403f}
+.ghd .ghd-quick-add,.ghd .ghd-quick-hidden{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:6px 0;padding:6px;background:#eef5f2;border-radius:6px}
+.ghd .ghd-quick-add input{flex:1 1 9em;width:auto}
+.ghd .ghd-quick-hidden{justify-content:space-between;font-size:.85rem;color:#465859}
