@@ -760,7 +760,10 @@ html.gh-facility-promo-mode body #app .view:has(.gh-generator-primary) .qrow .ch
 #R textarea.gh-right-text{min-height:10em}.gh-right-cell:focus-visible,.gh-right-text:focus-visible{outline:2px solid #277c68;outline-offset:1px}
 #R .box .gh-right-edit-button{font-size:.75rem}.mct{flex-wrap:wrap}
 </style>
-</head><body><div class="wrap"><header class="work-nav"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></header><main id="app"></main></div><div class="toast" id="toast"></div><script>/* 2026.11.29 기흥 v2 · 엔터 한 칸 입력 개편 (v2: 오른쪽 입력칸에 왼쪽 항목 줄과 맞춘 연한 가로줄)
+<style id="result-edit-color">
+button:is(.app-result-edit,.gh-edit-cue,[data-gh-edit="focus"],[data-project-action="focus"],[data-do="focus-output"]){background:#e3f3e8!important;border:1px solid #a9cdb6!important;color:#225238!important}
+button:is(.app-result-edit,.gh-edit-cue,[data-gh-edit="focus"],[data-project-action="focus"],[data-do="focus-output"]):hover{background:#d3eadb!important;border-color:#87b49a!important}
+</style></head><body><div class="wrap"><header class="work-nav"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></header><main id="app"></main></div><div class="toast" id="toast"></div><script>/* 2026.11.29 기흥 v2 · 엔터 한 칸 입력 개편 (v2: 오른쪽 입력칸에 왼쪽 항목 줄과 맞춘 연한 가로줄)
    - 왼쪽 항목 라벨 + 오른쪽 하나의 큰 textarea(엔터로 줄바꿈) + 가상 예시 넣기
    - 계획서·일지 공통 구조, 오른쪽 상단 서식 보기 / 결재란·서명란 / 항목 빼기·추가
    - dubaero.kr/giheung/v2/ 전용 (홈·/lectures/·/giheung/ v1은 건드리지 않음) */
@@ -1630,7 +1633,7 @@ function workPromptPanel(k,title,src,preview){
   const st=workPromptState(k);st.auto=plain(src);
   const altered=st.edited!==undefined,labels=Object.entries(workPromptApps);
   return '<div class="bar work-pbar"><span class="t">'+esc(title)+'</span>'+
-    '<button type="button" class="btn" onclick="document.getElementById(\'work-prompt-edit\').focus()">수정</button><button type="button" class="btn p" onclick="workPromptUse()">복사</button>'+
+    '<button type="button" class="btn gh-edit-cue" onclick="document.getElementById(\'work-prompt-edit\').focus()">수정</button><button type="button" class="btn p" onclick="workPromptUse()">복사</button>'+
     labels.map(([id,[name]])=>'<button type="button" class="btn" onclick="workPromptUse(\''+id+'\')">'+aimark(id,name)+' <span>열기</span></button>').join('')+'</div>'+
     '<p class="work-phelp" aria-live="polite" id="work-phelp">아래 문구를 눌러 고친 뒤 복사하세요. 제미나이는 연 다음 붙여 넣으세요.</p>'+
     '<div class="out work-pout gh-result-live" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="'+esc(title)+'" tabindex="0" id="work-prompt-edit" oninput="workPromptInput(this)">'+(altered?esc(st.edited):preview)+'</div>'+
