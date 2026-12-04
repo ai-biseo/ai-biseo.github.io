@@ -22,7 +22,7 @@ const refRoute={'photo-cards':'work-original.html?v=20261201-80#photo','generato
 const link=(key,label,cl='')=>'<a class="gh-btn '+cl+'" href="'+(refRoute[key]||'#gh-'+key)+'">'+label+'</a>';
 const btn=(act,text,cls='')=>'<button class="gh-btn '+cls+'" type="button" data-gh="'+act+'">'+text+'</button>';
 const tabTone=k=>({ 'entry-progplan':'program','entry-program':'program',channel:'social',generator:'generator','photo-cards':'generator' }[k]||'project');
-function tabbar(key){return make('nav','<b>업무별 메뉴</b><div><a class="gh-btn ghd-nav" href="#diary">업무일지 <small class="ghd-new">신규</small></a><span class="ghd-nav-note">우리 서식 등록 · 자동 채우기 · 결과 수정</span>'+tabs.map(([n,k])=>link(k,n,'gh-tab-'+tabTone(k)+(key===k?' gh-sel':''))).join('')+'</div>','gh-tabs');}
+function tabbar(key){return make('nav','<b>업무별 프로젝트</b><div>'+tabs.map(([n,k])=>link(k,n,'gh-tab-'+tabTone(k)+(key===k?' gh-sel':''))).join('')+'</div>','gh-tabs');}
 function home(){
  const h=$('.ghome',app), columns=h?.querySelector('.gcols');
  if(location.hash==='#diary'||!h||!columns||$('.gh-tabs',h))return;
