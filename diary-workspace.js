@@ -75,16 +75,53 @@ function generalValues(){
  return result;
 }
 function update(){
- const root=$('#ghd');if(!root || !from())return;
- const t=from(), v=active==='diary'?values():generalValues(), o=$('#ghd-out',root);if(!o)return;
+ const root=$('#ghd');if(!root||!from())return;
+ const v=active==='diary'?values():generalValues(),o=$('#ghd-out',root);if(!o)return;
  const pending=[...o.querySelectorAll('[data-result] textarea')].map(box=>[box.closest('[data-result]').dataset.result,box.value]);
- o.innerHTML=templateFields().map(f=>'<section class="ghd-output"><header><strong>'+esc(f.label)+'</strong><button type="button" data-edit="'+esc(f.id)+'" class="ghd-edit">문구 수정</button></header><div data-result="'+esc(f.id)+'">'+(esc(valFor(f,v))||'<span class="ghd-help">아직 입력되지 않음</span>')+'</div></section>').join('')||'<p>항목을 먼저 추가해 주세요.</p>';
+ if(active==='diary'){
+  const bs=outputBlocks(), plain=window.GHBridge.blockHTML;
+  const headings=new Map(templateFields().map(f=>[f.id,f]));
+  o.innerHTML=bs.map(b=>{
+   if(!b.field)return plain([b]);
+   const id=esc(b.field), label=esc(headings.get(b.field)?.label||'');
+   return '<section class="ghd-paper-section"><div class="ghd-paper-head">'+plain([{t:'p',text:b.caption,bold:1}])+'<button type="button" class="ghd-edit" data-edit="'+id+'" aria-label="'+label+' 문구 수정">문구 수정</button></div><div data-result="'+id+'">'+plain([b])+'</div></section>';
+  }).join('');
+ }else{
+  o.innerHTML=templateFields().map(f=>'<section class="ghd-output"><header><strong>'+esc(f.label)+'</strong><button type="button" data-edit="'+esc(f.id)+'" class="ghd-edit">문구 수정</button></header><div data-result="'+esc(f.id)+'">'+(esc(valFor(f,v))||'<span class="ghd-help">아직 입력되지 않음</span>')+'</div></section>').join('')||'<p>항목을 먼저 추가해 주세요.</p>';
+ }
  pending.forEach(([id,v])=>{edit(id,false);const x=[...o.querySelectorAll('[data-result]')].find(n=>n.dataset.result===id)?.querySelector('textarea');if(x)x.value=v;});
 }
+const cell=(text,label=false)=>({text:text??'',...label?{label:1}:{}});
+const rowspec=(id,caption,w,rows)=>({t:'table',field:id,caption,w,rows});
 function outputBlocks(){
- const t=from(), v=active==='diary'?values():generalValues();
- const rows=t.fields.map((f,i)=>[{text:(active==='diary'&&f.id===f.source?(i+1)+'. ':'')+f.label,label:1},{text:valFor(f,v)}]);
- return [{t:'title',text:active==='diary'&&t.id==='base'?'업 무 일 지':t.name},...(active==='diary'?[{t:'table',w:[1,2,1,2],rows:[[{text:'일자',label:1},{text:data.date},{text:'근무자',label:1},{text:data.staff}]]}]:[]),{t:'table',w:[1,3],rows}];
+ const t=from(),v=active==='diary'?values():generalValues();
+ if(active!=='diary')return [{t:'title',text:t.name},{t:'table',w:[1,3],rows:t.fields.map(f=>[cell(f.label,true),cell(valFor(f,v))])}];
+ const rs=scopes(), grouped=[], title=t.id==='base'?'업 무 일 지':t.name;
+ const baseKeys=new Set(B.map(f=>f.id));
+ t.fields.forEach((f,i)=>{
+  const name=(i+1)+'. '+f.label, id=f.id;
+  if(Object.hasOwn(edits,id)||!baseKeys.has(id)||f.source!==id){grouped.push(rowspec(id,name,[1],[[cell(valFor(f,v))]]));return;}
+  if(id==='work')grouped.push(rowspec(id,name,[1,3],[
+    [cell('종사자 일과',true),cell([v.time,data.workNote.trim()].filter(Boolean).join('\n'))],
+    [cell('업무 구분',true),cell(categories.map(x=>(data.work.includes(x)?'☑':'□')+' '+x).join('   '))],
+    [cell('입주자 일과',true),cell(rs.map((r,n)=>data.activity[n]?.length?r+': '+data.activity[n].join(', '):'').filter(Boolean).join('\n'))]
+   ]));
+  else if(id==='med')grouped.push(rowspec(id,name,[1.1,...rs.map(()=>1)],[
+    [cell('구분',true),...rs.map(x=>cell(x,true))],
+    ...['아침','점심','저녁','취침 전'].map((x,j)=>[cell(x,true),...rs.map((_,i)=>cell(data.med[i+'-'+j]))])
+   ]));
+  else if(id==='activity'){
+   const notes=consult();
+   const r=rs.map((name,j)=>[cell(name,true),cell([data.activity[j]?.join(', ')||'',data.resident===j&&notes?'상담·정서지원: '+notes:''].filter(Boolean).join('\n'))]);
+   if(notes&&!Number.isInteger(data.resident))r.push([cell('상담·정서지원',true),cell(notes)]);
+   grouped.push(rowspec(id,name,[1,3],[[cell('구분',true),cell('개별 활동 내용',true)],...r]));
+  }else if(id==='note')grouped.push(rowspec(id,name,[1],[[cell((data.none?'☑':'□')+' 특이사항 없음'+(!data.none&&data.note.trim()?'\n'+data.note.trim():''))]]));
+  else if(id==='visitor')grouped.push(rowspec(id,name,[1],[[cell((data.visitor==='방문자 있음'?'☑':'□')+' 방문자 있음     '+(data.visitor==='방문자 없음'?'☑':'□')+' 방문자 없음'+(data.visitor==='방문자 있음'&&data.visitorDetail.trim()?'\n'+data.visitorDetail.trim():''))]]));
+ });
+ return [{t:'title',text:title},{t:'approval',labels:['담당','시설장']},{t:'table',w:[1,2,1,2],rows:[[cell('일자',true),cell(data.date),cell('근무자',true),cell(data.staff)]]},...grouped];
+}
+function flattenedBlocks(){
+ return outputBlocks().flatMap(b=>b.caption?[{t:'p',text:b.caption,bold:1},b]:[b]);
 }
 function appendPrint(html,which=''){
  const div=document.createElement('div');div.id='ghd-print';div.className=which;div.innerHTML=html;
@@ -92,10 +129,10 @@ function appendPrint(html,which=''){
  window.addEventListener('afterprint',()=>{div.remove();document.title=old},{once:true});window.print();
 }
 function print(){
- appendPrint(window.GHBridge.blockHTML(outputBlocks()));
+ appendPrint(window.GHBridge.blockHTML(flattenedBlocks()));
 }
 async function download(kind){
- const statusEl=$('#ghd-status');const bs=outputBlocks(),s=from().name.replace(/[\/:*?"<>|]/g,'_');
+ const statusEl=$('#ghd-status');const bs=flattenedBlocks(),s=from().name.replace(/[\/:*?"<>|]/g,'_');
  const blob=kind==='docx'?window.GHBridge.wordBlocks(bs):window.GHBridge.hwpxBlocks(bs);
  await window.GHBridge.save(s+'.'+kind,blob,statusEl);
 }
@@ -112,11 +149,11 @@ function render(section){
  const scroll=window.scrollY;
  el.innerHTML='<header class="ghd-top"><div><h2>'+esc(active==='diary'?'업무일지':'내 서식 · 결과 편집')+'</h2><p>우리 서식 등록 · 항목 자동 채우기 · 결과 수정</p></div>'+(active==='diary'?'<div class="ghd-row"><a class="ghd-open" href="#">처음 화면</a><button data-do="reset">새 일지 시작</button></div>':'')+'</header><div class="ghd-row"><button data-do="base">기본 서식으로 시작</button><label class="ghd-file">우리 기관 서식 올리기<input type="file" id="ghd-file" accept=".docx,.hwpx,.hwp,.pdf,.txt"></label><label class="ghd-inline">사용할 서식 <select id="ghd-select">'+profiles.map(([id,n])=>'<option value="'+id+'" '+(lib().selected===id?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label></div><p id="ghd-status" role="status" class="ghd-status">'+esc(status||'빈 서식만 올리세요. 선택과 기록 내용은 외부 AI로 전송되지 않습니다.')+'</p>'+
  (section==='settings'?renderSettings(view):section==='rules'?rules(t):'')+
- '<div class="ghd-row ghd-actions"><button class="ghd-primary" data-do="settings">+ 항목 추가 / 항목 빼기</button><button data-do="rules">지침·프롬프트 편집</button><button data-do="print">PDF 저장 · 인쇄</button><button data-do="hwpout">한글 받기</button><button data-do="docout">워드 받기</button>'+(t.sourceType==='pdf'?'<button data-do="original">원본 PDF 위치 맞추기</button>':['docx','hwpx'].includes(t.sourceType)?'<button data-do="native">기관 원본으로 받기</button>':'')+'</div>'+
+ '<div class="ghd-row ghd-actions"><button class="ghd-primary" data-do="settings">+ 항목 추가 / 항목 빼기</button><button data-do="rules">지침·프롬프트 편집</button>'+(active==='diary'?'':'<button data-do="print">PDF 저장 · 인쇄</button><button data-do="hwpout">한글 받기</button><button data-do="docout">워드 받기</button>')+''+(t.sourceType==='pdf'?'<button data-do="original">원본 PDF 위치 맞추기</button>':['docx','hwpx'].includes(t.sourceType)?'<button data-do="native">기관 원본으로 받기</button>':'')+'</div>'+
  '<div class="ghd-split"><div><h3>'+(active==='diary'?'① 업무 기록 입력':'① 추가 항목·직접 입력')+'</h3>'+
  (active==='diary'?controls():'<p class="ghd-help">기존 문서 입력을 자동으로 가져옵니다. 외부 AI 결과는 기존 방식으로 붙여 넣거나 오른쪽 ‘문구 수정’을 사용하세요.</p>')+
  templateFields().filter(f=>!f.source).map(f=>'<label>'+esc(f.label)+(f.opts?.length?'<select data-extra="'+f.id+'">'+sopt(f.opts,data.extra[f.id])+'</select>':'<textarea data-extra="'+f.id+'" rows="2">'+esc(data.extra[f.id])+'</textarea>')+'</label>').join('')+
- '</div><div><h3>② 자동 채우기 결과</h3><p class="ghd-help">수정한 칸은 다시 입력해도 덮어쓰지 않아요.</p><div id="ghd-out"></div></div></div>';
+ '</div><div class="'+(active==='diary'?'ghd-preview-side':'')+'"><h3>'+(active==='diary'?'② 일지 서식 미리보기':'② 자동 채우기 결과')+'</h3><p class="ghd-help">'+(active==='diary'?'왼쪽에서 고르면 아래 서식의 해당 칸이 바로 채워집니다.':'수정한 칸은 다시 입력해도 덮어쓰지 않아요.')+'</p>'+(active==='diary'?'<div class="ghd-row ghd-paper-download"><button class="ghd-primary" data-do="hwpout">한글 다운로드</button><button data-do="docout">워드 다운로드</button><button data-do="print">PDF 저장 · 인쇄</button></div>':'')+'<div id="ghd-out" class="'+(active==='diary'?'ghd-sheet':'')+'"></div></div></div>';
  update(); if(scroll)window.scrollTo(0,scroll);
 }
 function captureSettings(){

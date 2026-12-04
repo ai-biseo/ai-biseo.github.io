@@ -105,3 +105,20 @@
  .gh-fridge-menu-title,.gh-fridge-selected{flex:none}
  .gh-fridge-scroll{flex:1 1 auto;min-height:0;max-height:none}
 }
+.ghd-preview-side{min-width:0;background:#f5f8f7;border:1px solid #dbe6e2;border-radius:12px;padding:12px}
+.ghd-paper-download{margin-bottom:10px}
+.ghd-sheet{background:#fff;border:1px solid #aebdb6;box-shadow:0 3px 11px #21362e14;min-height:580px;padding:clamp(10px,1.55vw,22px);font-size:12px;color:#1c2630}
+.ghd-sheet .d-title{text-align:center;font-size:1.35rem;margin:8px 0 14px;color:#192c33}
+.ghd-sheet .d-appr{margin:0 0 10px auto;border-collapse:collapse}
+.ghd-sheet .d-appr td,.ghd-sheet .d-appr th{padding:3px 7px;font-size:.7rem;min-width:36px}
+.ghd-sheet .d-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:5px 0 8px}
+.ghd-sheet .d-table th,.ghd-sheet .d-table td{width:auto;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;min-height:22px;height:24px;padding:4px 5px;font-size:.78rem;line-height:1.45;border:1px solid #718079}
+.ghd-sheet .d-table th{background:#eef2f0;color:#243c38}
+.ghd-sheet .d-table td{color:#153d65}
+.ghd-paper-section{margin-top:8px}
+.ghd-paper-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ghd-paper-head .d-p{margin:0;font-weight:750;color:#203e36;font-size:.84rem}
+.ghd-paper-head button.ghd-edit{font-size:.74rem;min-height:25px;padding:1px 6px}
+.ghd-paper-section textarea{font-size:.85rem}
+@media(min-width:950px){.ghd-preview-side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-gutter:stable}}
+@media(max-width:760px){.ghd-preview-side{padding:8px}.ghd-sheet{min-height:0}.ghd-paper-download button{font-size:.85rem;min-height:34px}.ghd-sheet .d-table td,.ghd-sheet .d-table th{font-size:.7rem;padding:3px}}
