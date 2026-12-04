@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
 <link rel="stylesheet" href="group-home-tools.css?v=20261130-73">
-<link rel="stylesheet" href="diary-workspace.css?v=20261204-14">
-<script src="diary-workspace.js?v=20261204-17"></script>
+<link rel="stylesheet" href="diary-workspace.css?v=20261204-18">
+<script src="diary-workspace.js?v=20261204-18"></script>
 <script defer src="group-home-data.js?v=20261130-1"></script>
 <script defer src="group-home-tools.js?v=20261204-17"></script>
 
@@ -2866,7 +2866,7 @@ function blocksHTML(B,preview){
     if(b.t==="line") return `<hr class="d-line">`;
     if(b.t==="gap") return `<div class="d-gap"></div>`;
     if(b.t==="p") return `<p class="d-p${b.bold?" b":""}" style="padding-left:${(b.indent||0)*0.9}em">${preview&&b.direct?preview(b):esc(b.text)}</p>`;
-    if(b.t==="table") return `<table class="d-table">${b.w?`<colgroup>${b.w.map(x=>`<col style="width:${(100*x/b.w.reduce((a,y)=>a+y,0)).toFixed(1)}%">`).join("")}</colgroup>`:""}${b.rows.map(r=>`<tr>${r.map(c=>`<${c.label?"th":"td"}${c.span?` colspan="${c.span}"`:""}${c.q?' class="d-q"':c.opt?' class="d-opt"':c.tall?' class="d-tall"':""}>${preview&&(c.direct||c.tick)?preview(c):esc(c.text||"").replace(/\n/g,"<br>")}</${c.label?"th":"td"}>`).join("")}</tr>`).join("")}</table>`;
+    if(b.t==="table") return `<table class="d-table">${b.w?`<colgroup>${b.w.map(x=>`<col style="width:${(100*x/b.w.reduce((a,y)=>a+y,0)).toFixed(1)}%">`).join("")}</colgroup>`:""}${b.rows.map(r=>`<tr>${r.map(c=>`<${c.label?"th":"td"}${c.span?` colspan="${c.span}"`:""}${c.q?' class="d-q"':c.opt?' class="d-opt"':c.tall?' class="d-tall"':""}>${preview&&(c.direct||c.tick||c.ticks)?preview(c):esc(c.text||"").replace(/\n/g,"<br>")}</${c.label?"th":"td"}>`).join("")}</tr>`).join("")}</table>`;
     return "";
   }).join("");
 }

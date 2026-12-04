@@ -94,7 +94,7 @@ function update(){
   const bs=outputBlocks(), plain=window.GHBridge.blockHTML;
   const direct=b=>'<span class="ghd-direct-cell" role="textbox" aria-multiline="true" tabindex="0" contenteditable="plaintext-only" data-direct="'+esc(b.direct)+'" aria-label="'+esc(b.hint||'내용 직접 수정')+'">'+esc(b.text||'').replace(/\n/g,'<br>')+'</span>';
   const tick=(id,label,title,on)=>'<label class="ghd-sheet-tick"><input type="checkbox" data-tick="'+esc(id)+'" aria-label="'+esc(title)+'" '+(on?'checked':'')+'>'+esc(label)+'</label>';
-  const view=b=>b.tick?tick(b.tick.id,b.tick.label,b.tick.title,b.tick.on):direct(b);
+  const view=b=>b.ticks?'<div class="ghd-activity-ticks">'+b.ticks.map(x=>tick(x.id,x.label,x.title,x.on)).join('')+'</div>':b.tick?tick(b.tick.id,b.tick.label,b.tick.title,b.tick.on):direct(b);
   const parts=new Map(bs.filter(b=>b.field).map(b=>[b.field,b]));
   const head=bs.slice(0,2), tail=bs.filter(b=>b.t==='sign');
   o.innerHTML=plain(head,view)+from().fields.map(f=>{
@@ -144,9 +144,10 @@ function outputBlocks(){
    if(changed&&edits[id])parts.push(pp(edits[id]));pick(id,name,parts);
   }else if(id==='activity'){
    const notes=changed?edits[id]:consult(), per=rs.map((n,j)=>{
-    const selected=data.activity[j]||[], allowed=[...(residentOptions[j]||[]),...selected.filter(x=>!everyday.includes(x))];
-    const picks=[...new Set(allowed)].map(x=>mark(selected.includes(x))+' '+x).join('   ');
-    return [cell(n,true),direct(cell([picks,(data.resident===j&&notes)?'상담·정서지원: '+notes:''].filter(Boolean).join('\n')),'activity:'+j,n+' 활동 내용 직접 수정')];
+    const selected=data.activity[j]||[], allowed=[...new Set([...(residentOptions[j]||[]),...selected.filter(x=>!everyday.includes(x))])];
+    const ticks=allowed.map(x=>({id:'activity:'+j+':'+x,label:x,title:'오른쪽 표: '+n+' '+x,on:selected.includes(x)}));
+    const picks=ticks.map(x=>mark(x.on)+' '+x.label).join('   ');
+    return [cell(n,true),{...cell([picks,(data.resident===j&&notes)?'상담·정서지원: '+notes:''].filter(Boolean).join('\n')),ticks}];
    });
    if(notes&&!Number.isInteger(data.resident))per.push([cell('상담·정서지원',true),cell(notes)]);
    pick(id,name,[tb([1,4.8],[[cell('구분',true),cell('개별 활동 내용',true)],...per])]);
@@ -197,6 +198,13 @@ function render(section){
  (active==='diary'?controls():'<p class="ghd-help">기존 문서 입력을 자동으로 가져옵니다. 오른쪽 결과의 내용 칸을 눌러 바로 고칠 수 있습니다.</p>')+
  templateFields().filter(f=>!f.source).map(f=>'<label>'+esc(f.label)+(f.opts?.length?'<select data-extra="'+f.id+'">'+sopt(f.opts,data.extra[f.id])+'</select>':'<textarea data-extra="'+f.id+'" rows="2">'+esc(data.extra[f.id])+'</textarea>')+'</label>').join('')+
  '</div><div class="'+(active==='diary'?'ghd-preview-side':'')+'"><div class="ghd-preview-head"><h3>'+(active==='diary'?'업무일지 서식':'② 자동 채우기 결과')+'</h3>'+(active==='diary'?'<div class="ghd-paper-download" aria-label="서식 수정 및 다운로드"><button type="button" data-do="focus-output">수정</button><button type="button" class="ghd-dlx w" data-do="docout" title="워드(.docx)로 받기"><i aria-hidden="true">W</i>워드</button><button type="button" class="ghd-dlx h" data-do="hwpout" title="한글(.hwpx)로 받기"><i aria-hidden="true">ㅎ</i>한글</button><button type="button" class="ghd-dlx p" data-do="print" title="PDF로 저장 또는 인쇄"><i aria-hidden="true">PDF</i>PDF</button></div>':'')+'</div><p class="ghd-help">'+(active==='diary'?'오른쪽 표에서 바로 체크하거나 내용을 고치세요. 제목 옆에서 항목을 추가하거나 뺄 수 있어요.':'수정한 칸은 다시 입력해도 덮어쓰지 않아요.')+'</p>'+'<div id="ghd-out" class="'+(active==='diary'?'ghd-sheet':'')+'"></div>'+'</div></div>';
+ if(active==='diary'){
+  const left=el.querySelector('.ghd-split>div:first-child');
+  left.classList.add('ghd-entry-side');
+  const label=left.querySelector('h3');if(label)label.remove();
+  left.prepend(el.querySelector('.ghd-top'),el.querySelector('.ghd-actions'),el.querySelector('#ghd-status'));
+  const hp=el.querySelector('.ghd-preview-side>.ghd-help');if(hp)hp.classList.add('ghd-preview-guide');
+ }
  update(); if(scroll)window.scrollTo(0,scroll);
 }
 function captureSettings(){
@@ -276,6 +284,7 @@ function listen(el){
    const select=(values,value)=>on?[...new Set([...values,value])]:values.filter(v=>v!==value);
    if(kind==='work'&&categories[+key]){const v=categories[+key];data.work=select(data.work,v);left=[...el.querySelectorAll('[data-work]')].find(p=>p.value===v);}
    if(kind==='routine'&&everyday[+item]){const v=everyday[+item];data.activity[+key]=select(data.activity[+key]||[],v);left=[...el.querySelectorAll('[data-act]')].find(p=>p.dataset.act===key&&p.value===v);}
+   if(kind==='activity'&&item){const v=d.tick.split(':').slice(2).join(':');data.activity[+key]=select(data.activity[+key]||[],v);left=[...el.querySelectorAll('[data-act]')].find(p=>p.dataset.act===key&&p.value===v);}
    if(kind==='none'){data.none=on;left=el.querySelector('[data-d="none"]');}
    if(left)left.checked=on;
    update();el.querySelector('[data-tick="'+CSS.escape(d.tick)+'"]')?.focus({preventScroll:true});return;
@@ -311,7 +320,7 @@ function listen(el){
   if(d.rm!==undefined||d.up!==undefined||d.down!==undefined){captureSettings();const n=+(d.rm??d.up??d.down);if(d.rm!==undefined)view.fields.splice(n,1);else{const g=n+(d.up!==undefined?-1:1);[view.fields[n],view.fields[g]]=[view.fields[g],view.fields[n]];}render('settings');return;}
   if(k==='base'){lib().selected='base';edits={};persist();render();return;}
   if(k==='reset'){if((Object.keys(edits).length||data.work.length||Object.values(values()).some(x=>x&&x!==data.date)||Object.keys(data.extra).length)&&!confirm('지금 작성 중인 일지를 비울까요? PDF로 저장하지 않은 내용은 사라집니다.'))return;data=blank();data.date=localDate();edits={};render();return;}
-  if(k==='focus-output'){el.querySelector('[data-direct]')?.focus();return;}
+  if(k==='focus-output'){(el.querySelector('[data-direct]')||el.querySelector('[data-tick]'))?.focus();return;}
   if(k==='settings'){view=structuredClone(from());render('settings');return;}
   if(k==='cancel'){view=null;importing=null;render();return;}
   if(k==='add'){captureSettings();const n=$('#ghd-new').value.trim();if(!n){$('#ghd-new').focus();return;}view.fields.push({id:uid(),label:n,source:''});render('settings');$('#ghd-new').focus();return;}
