@@ -2529,7 +2529,8 @@ VIEWS.month=renderMonth;
 <style id="gh-direct-cells">
 #R td.gh-direct-cell{cursor:text;overflow-wrap:anywhere}
 #R .gh-result-live{white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.5em;cursor:text}
-#R .gh-result-live:focus{outline:2px solid #4e8b79;outline-offset:-2px;background:#f5fbf7}
+#R .gh-result-live:focus,#R .gh-direct-cell:focus{outline:none!important;background:inherit}
+#R .gh-result-live:focus,#R .dpaper:has([data-gh-document]:focus){box-shadow:inset 0 0 0 2px #a9cdb6!important}
 #R .gh-live-restore{margin:5px 13px}
 #R .gh-live-restore[hidden]{display:none}
 #R td.gh-direct-cell:focus{outline:0;background:inherit}

@@ -18,7 +18,7 @@ const modes=[
 ];
 function make(tag,html='',cls=''){const e=document.createElement(tag);if(cls)e.className=cls;e.innerHTML=html;return e;}
 const icon=k=>k==='settings'?'<svg class="gh-home-app-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#164454" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10.4 3h3.2l.65 2.45 2.08 1.2 2.43-.65 1.6 2.77-1.78 1.78v2.4l1.78 1.78-1.6 2.77-2.43-.65-2.08 1.2-.65 2.45h-3.2l-.65-2.45-2.08-1.2-2.43.65-1.6-2.77 1.78-1.78v-2.4L3.64 8.77 5.24 6l2.43.65 2.08-1.2z"/></svg>':k==='desktop'?'<svg class="gh-home-app-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#164454" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="4" width="18.8" height="12.4" rx="2"/><path d="M12 16.5v3.3m-4 0h8M6 13h12"/></svg>':k==='canva'?'<img class="gh-canva-logo" alt="" width="22" height="22" src="./canva-icon.svg">':logos[k]?'<img class="gh-logo" alt="" src="'+logos[k]+'">':'';
-const refRoute={'photo-cards':'work-original.html?v=20261204-22#photo','generator':'work-original.html?v=20261204-22#gen','design':'work-original.html?v=20261204-22#room','entry-progplan':'work-original.html?v=20261204-22#plan','entry-program':'work-original.html?v=20261204-22#journal','channel':'work-original.html?v=20261204-22#promo','project-plan':'projects-original.html?v=20261204-22#dw-plan','project-result':'projects-original.html?v=20261204-22#dw-result','project-impact':'projects-original.html?v=20261204-22#dw-perf','project-promo':'projects-original.html?v=20261204-22#dw-all','guide':'ai-apps-original.html?v=20261130-72#guide','app-0':'ai-apps-original.html?v=20261130-72#gpt','app-1':'ai-apps-original.html?v=20261130-72#gem','app-2':'ai-apps-original.html?v=20261130-72#cla','app-3':'ai-apps-original.html?v=20261130-72#canva','app-5':'ai-apps-original.html?v=20261130-72#desktop','vent':'mind-tools-original.html?v=20261130-73#vent','rest':'mind-tools-original.html?v=20261130-73#heart','photo':'mind-tools-original.html?v=20261130-73#studio','gemini':'mind-tools-original.html?v=20261130-73#gbiz','music':'mind-tools-original.html?v=20261130-73#song'};
+const refRoute={'photo-cards':'work-original.html?v=20261204-23#photo','generator':'work-original.html?v=20261204-23#gen','design':'work-original.html?v=20261204-23#room','entry-progplan':'work-original.html?v=20261204-23#plan','entry-program':'work-original.html?v=20261204-23#journal','channel':'work-original.html?v=20261204-23#promo','project-plan':'projects-original.html?v=20261204-23#dw-plan','project-result':'projects-original.html?v=20261204-23#dw-result','project-impact':'projects-original.html?v=20261204-23#dw-perf','project-promo':'projects-original.html?v=20261204-23#dw-all','guide':'ai-apps-original.html?v=20261130-72#guide','app-0':'ai-apps-original.html?v=20261130-72#gpt','app-1':'ai-apps-original.html?v=20261130-72#gem','app-2':'ai-apps-original.html?v=20261130-72#cla','app-3':'ai-apps-original.html?v=20261130-72#canva','app-5':'ai-apps-original.html?v=20261130-72#desktop','vent':'mind-tools-original.html?v=20261130-73#vent','rest':'mind-tools-original.html?v=20261130-73#heart','photo':'mind-tools-original.html?v=20261130-73#studio','gemini':'mind-tools-original.html?v=20261130-73#gbiz','music':'mind-tools-original.html?v=20261130-73#song'};
 const link=(key,label,cl='')=>'<a class="gh-btn '+cl+'" href="'+(refRoute[key]||'#gh-'+key)+'">'+label+'</a>';
 const btn=(act,text,cls='')=>'<button class="gh-btn '+cls+'" type="button" data-gh="'+act+'">'+text+'</button>';
 const tabTone=k=>({ 'entry-progplan':'program','entry-program':'program',channel:'social',generator:'generator','photo-cards':'generator' }[k]||'project');
@@ -121,8 +121,18 @@ function adapter(){
    let cells=inline?[inline]:[...node.querySelectorAll('td,.d-p,.d-title,.d-center,[contenteditable]')].filter(x=>!x.closest('.d-appr')&&!x.querySelector('table')&&!x.classList.contains('gh-export')&&!x.querySelector('td,.d-p'));
    if(!cells.length&&!node.querySelector('button,a,input,select'))cells=[node];
    for(const c of cells){if(c.matches('textarea'))c.readOnly=false;else{c.setAttribute('contenteditable','plaintext-only');c.setAttribute('tabindex','0');}c.classList.add('gh-live-result');}
-   const focusEdit=make('button','수정','gh-btn gh-edit-cue');focusEdit.type='button';focusEdit.onclick=()=>cells[0]?.focus();if(cells.length)bar.prepend(focusEdit);
-   node.addEventListener('input',()=>{edited=true;});
+   const focusEdit=make('button','수정','gh-btn gh-edit-cue');focusEdit.type='button';focusEdit.onclick=()=>cells[0]?.focus();
+   const original=cells.map(c=>c.matches('textarea')?c.value:c.innerHTML);
+   const reset=make('button','원래 결과로 되돌리기','gh-btn');reset.type='button';reset.dataset.ghFrameRestore='';reset.hidden=true;
+   reset.onclick=()=>{
+    for(const [i,c] of cells.entries()){
+     if(c.matches('textarea')){c.value=original[i];c.dispatchEvent(new Event('input',{bubbles:true}));}
+     else c.innerHTML=original[i];
+    }
+    edited=false;reset.hidden=true;focusEdit.focus({preventScroll:true});
+   };
+   if(cells.length){bar.prepend(focusEdit,reset);node.classList.add('gh-edit-result-frame');}
+   node.addEventListener('input',()=>{edited=true;reset.hidden=false;});
   }
   node.before(bar);
 
@@ -442,14 +452,14 @@ function project(key){
  const bar=make('div',btn('instr','지침','gh-mint')+btn('first','첫 대화')+btn('sources','첨부 자료'),'gh-headrow');
  const out=make('pre','','gh-output');
  const edits={};
- out.setAttribute('contenteditable','plaintext-only');out.setAttribute('tabindex','0');out.setAttribute('role','textbox');out.setAttribute('aria-multiline','true');out.classList.add('gh-live-result');
- out.addEventListener('input',()=>{if(mode!=='sources')edits[mode]=out.innerText;});
- const focusEdit=make('button','수정','gh-btn gh-edit-cue');focusEdit.type='button';focusEdit.onclick=()=>out.focus();right.append(bar,focusEdit,actions(true,()=>out.innerText,null,false),make('p','지침과 첫 대화는 아래 본문을 눌러 고친 뒤 복사하세요. 복사한 문구는 만든 프로젝트에 붙여 넣으세요.','gh-guide-note'),out);
+ out.setAttribute('contenteditable','plaintext-only');out.setAttribute('tabindex','0');out.setAttribute('role','textbox');out.setAttribute('aria-multiline','true');out.classList.add('gh-live-result','gh-edit-result-frame');
+ out.addEventListener('input',()=>{if(mode!=='sources'){edits[mode]=out.innerText;revert.hidden=false;}});
+ const focusEdit=make('button','수정','gh-btn gh-edit-cue');focusEdit.type='button';focusEdit.onclick=()=>out.focus();const revert=make('button','원래 결과로 되돌리기','gh-btn');revert.type='button';revert.dataset.ghFrameRestore='';revert.hidden=true;revert.onclick=()=>{delete edits[mode];update();focusEdit.focus({preventScroll:true});};right.append(bar,focusEdit,revert,actions(true,()=>out.innerText,null,false),make('p','지침과 첫 대화는 아래 본문을 눌러 고친 뒤 복사하세요. 복사한 문구는 만든 프로젝트에 붙여 넣으세요.','gh-guide-note'),out);
  let mode='instr';
  function update(){const list=readLines(labels,st);const scope= list.length?'\n\n[이번 사업 정보]\n'+list.join('\n'):'';
   out.textContent=mode==='sources'?'첨부할 자료 · '+d[0]+'\n\n'+d[2].split(' / ').map((x,i)=>(i+1)+'. '+x).join('\n')+'\n\n실명, 주민번호, 진단명, 상담일지 원본이나 동의 없는 사진은 첨부하지 않는다.':mode==='first'?'공동생활가정의 '+d[0]+'를 만들려고 해.\n저장된 프로젝트 지침과 첨부한 빈 서식을 먼저 읽어 줘.\n'+d[3]+'\n이미 전달한 것은 다시 묻지 말고 비어 있는 부분만 [확인 필요]로 표시해 줘.'+scope:
   '# 공동생활가정 '+d[0]+' 작성 지침\n\n## 서식과 역할\n너는 공동생활가정의 실무 문서를 작성하는 보조자다. 해당 문서만 작성하고, 첨부한 기관 빈 서식의 항목·순서·표를 그대로 따른다.\n\n## 작성 기준\n'+d[1]+'\n\n## 작업 순서\n1. 첨부 자료에서 확정 정보와 빠진 정보를 구분한다.\n2. 확인이 필요한 날짜·수치·근거만 묻는다.\n3. 본문 초안을 작성하고 근거 자료를 명시한다.\n4. 숫자·계산식·기관명·오탈자를 확인할 항목으로 나눈다.\n\n## 보호 원칙\n확인되지 않은 숫자나 활동을 꾸며내지 않는다. 실명, 연락처, 진단명, 건강정보를 사용하지 않는다.'+scope;
-  if(Object.hasOwn(edits,mode))out.textContent=edits[mode];
+  if(Object.hasOwn(edits,mode))out.textContent=edits[mode];revert.hidden=!Object.hasOwn(edits,mode);
  }
  function setMode(target){mode=target;focusEdit.hidden=target==='sources';out.setAttribute('contenteditable',target==='sources'?'false':'plaintext-only');for(const p of bar.children){const active=p.dataset.gh===target;p.classList.toggle('gh-mint',active);p.setAttribute('aria-pressed',String(active));}update();}
  bar.addEventListener('click',e=>{const b=e.target.closest('[data-gh]');if(b)setMode(b.dataset.gh);});
@@ -539,7 +549,7 @@ function fpShortcuts(){
   const id=$('[data-form]',slot)?.dataset.form;
   if(id!=='yesan')return;
   const li=slot.closest('li'),title=$('.bd-t',li),write=$('[data-form]',slot);
-  const url='work-original.html?v=20261204-22&mode=facility-promo';
+  const url='work-original.html?v=20261204-23&mode=facility-promo';
   title.removeAttribute('data-form');title.textContent='우리 시설 홍보물 만들기';
   title.addEventListener('click',()=>location.assign(url+'#gen'));
   let help=$('.bd-man',slot);
@@ -614,7 +624,7 @@ function fpControls(rows){
  return {out,bar,setPrompt};
 }
 function fpPage(id){
- if(id==='facility-promo'||id==='facility-promo-guide'){location.replace('work-original.html?v=20261204-22&mode=facility-promo'+(id.endsWith('-guide')?'&guide=1':'')+'#gen');return true;}
+ if(id==='facility-promo'||id==='facility-promo-guide'){location.replace('work-original.html?v=20261204-23&mode=facility-promo'+(id.endsWith('-guide')?'&guide=1':'')+'#gen');return true;}
  if(id!=='facility-promo'&&id!=='facility-promo-guide'&&B.form(id)){location.replace('#form-'+id);return true;}
  const promo=id==='facility-promo'||id==='facility-promo-guide',f=promo?null:B.form(id);
  if(!promo&&!f)return false;
@@ -728,7 +738,7 @@ function routeNew(){
 }
 let currentHash;
 function sync(){
- if(location.hash==='#month'){location.replace('work-original.html?v=20261204-22#month');return;}
+ if(location.hash==='#month'){location.replace('work-original.html?v=20261204-23#month');return;}
  if(currentHash!==location.hash){currentHash=location.hash;if(routeNew())return;}
  if(location.hash.startsWith('#gh-')&&$('.gh-new',app))return;
  home();fpShortcuts();categoryLinks();adapter();

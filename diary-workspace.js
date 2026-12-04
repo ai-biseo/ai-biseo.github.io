@@ -198,7 +198,7 @@ function render(section){
  '<div class="ghd-split"><div><h3>'+(active==='diary'?'① 업무 기록 입력':'① 추가 항목·직접 입력')+'</h3>'+
  (active==='diary'?controls():'<p class="ghd-help">기존 문서 입력을 자동으로 가져옵니다. 오른쪽 결과의 내용 칸을 눌러 바로 고칠 수 있습니다.</p>')+
  (active==='diary'?[]:templateFields().filter(f=>!f.source)).map(f=>'<label>'+esc(f.label)+(f.opts?.length?'<select data-extra="'+f.id+'">'+sopt(f.opts,data.extra[f.id])+'</select>':'<textarea data-extra="'+f.id+'" rows="2">'+esc(data.extra[f.id])+'</textarea>')+'</label>').join('')+
- '</div><div class="'+(active==='diary'?'ghd-preview-side':'')+'"><div class="ghd-preview-head"><h3>'+(active==='diary'?'업무일지 서식':'② 자동 채우기 결과')+'</h3>'+(active==='diary'?'<div class="ghd-paper-download" aria-label="서식 수정 및 다운로드"><button type="button" data-do="focus-output">수정</button><button type="button" class="ghd-dlx w" data-do="docout" title="워드(.docx)로 받기"><i aria-hidden="true">W</i>워드</button><button type="button" class="ghd-dlx h" data-do="hwpout" title="한글(.hwpx)로 받기"><i aria-hidden="true">ㅎ</i>한글</button><button type="button" class="ghd-dlx p" data-do="print" title="PDF로 저장 또는 인쇄"><i aria-hidden="true">PDF</i>PDF</button></div>':'')+'</div><p class="ghd-help">'+(active==='diary'?'왼쪽에서 항목을 넣거나 빼면 바로 반영됩니다. 내용과 체크는 표에서 직접 고칠 수 있어요.':'수정한 칸은 다시 입력해도 덮어쓰지 않아요.')+'</p>'+'<div id="ghd-out" class="'+(active==='diary'?'ghd-sheet':'')+'"></div>'+'</div></div>';
+ '</div><div class="'+(active==='diary'?'ghd-preview-side':'')+'"><div class="ghd-preview-head"><h3>'+(active==='diary'?'업무일지 서식':'② 자동 채우기 결과')+'</h3>'+(active==='diary'?'<div class="ghd-paper-download" aria-label="서식 수정 및 다운로드"><button type="button" data-do="focus-output">수정</button><button type="button" data-do="restore-output"' +(Object.keys(edits).length?'':' hidden')+'>원래 결과로 되돌리기</button><button type="button" class="ghd-dlx w" data-do="docout" title="워드(.docx)로 받기"><i aria-hidden="true">W</i>워드</button><button type="button" class="ghd-dlx h" data-do="hwpout" title="한글(.hwpx)로 받기"><i aria-hidden="true">ㅎ</i>한글</button><button type="button" class="ghd-dlx p" data-do="print" title="PDF로 저장 또는 인쇄"><i aria-hidden="true">PDF</i>PDF</button></div>':'')+'</div><p class="ghd-help">'+(active==='diary'?'왼쪽에서 항목을 넣거나 빼면 바로 반영됩니다. 내용과 체크는 표에서 직접 고칠 수 있어요.':'수정한 칸은 다시 입력해도 덮어쓰지 않아요.')+'</p>'+'<div id="ghd-out" class="'+(active==='diary'?'ghd-sheet':'')+'"></div>'+'</div></div>';
  if(active==='diary'){
   const left=el.querySelector('.ghd-split>div:first-child');
   left.classList.add('ghd-entry-side');
@@ -273,7 +273,7 @@ function listen(el){
   el.querySelector('[data-extra="'+CSS.escape(field.id)+'"]')?.focus();
  });
  el.addEventListener('input',e=>{const x=e.target,d=x.dataset;
-  if(d.direct!==undefined){edits[d.direct]=x.innerText.replace(/\u00a0/g,' ');return;}
+  if(d.direct!==undefined){edits[d.direct]=x.innerText.replace(/\u00a0/g,' ');const reset=$('[data-do=restore-output]',el);if(reset)reset.hidden=false;return;}
   if(d.label!==undefined&&view){view.fields[d.label].label=x.value;return;}
   if(d.extra!==undefined){data.extra[d.extra]=x.value;update();return;}
   if(d.d&&x.type!=='checkbox'&&x.tagName!=='SELECT'){data[d.d]=x.value;update();}
@@ -321,6 +321,7 @@ function listen(el){
   if(d.rm!==undefined||d.up!==undefined||d.down!==undefined){captureSettings();const n=+(d.rm??d.up??d.down);if(d.rm!==undefined)view.fields.splice(n,1);else{const g=n+(d.up!==undefined?-1:1);[view.fields[n],view.fields[g]]=[view.fields[g],view.fields[n]];}render('settings');return;}
   if(k==='base'){lib().selected='base';edits={};persist();render();return;}
   if(k==='reset'){if((Object.keys(edits).length||data.work.length||Object.values(values()).some(x=>x&&x!==data.date)||Object.keys(data.extra).length)&&!confirm('지금 작성 중인 일지를 비울까요? PDF로 저장하지 않은 내용은 사라집니다.'))return;data=blank();data.date=localDate();edits={};render();return;}
+  if(k==='restore-output'){edits={};x.hidden=true;update();$('[data-do=focus-output]',el)?.focus({preventScroll:true});return;}
   if(k==='focus-output'){(el.querySelector('[data-direct]')||el.querySelector('[data-tick]'))?.focus();return;}
   if(k==='settings'){view=structuredClone(from());render('settings');return;}
   if(k==='cancel'){view=null;importing=null;render();return;}
