@@ -18,7 +18,7 @@ const modes=[
 ];
 function make(tag,html='',cls=''){const e=document.createElement(tag);if(cls)e.className=cls;e.innerHTML=html;return e;}
 const icon=k=>k==='settings'?'<svg class="gh-home-app-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#164454" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10.4 3h3.2l.65 2.45 2.08 1.2 2.43-.65 1.6 2.77-1.78 1.78v2.4l1.78 1.78-1.6 2.77-2.43-.65-2.08 1.2-.65 2.45h-3.2l-.65-2.45-2.08-1.2-2.43.65-1.6-2.77 1.78-1.78v-2.4L3.64 8.77 5.24 6l2.43.65 2.08-1.2z"/></svg>':k==='desktop'?'<svg class="gh-home-app-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#164454" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="4" width="18.8" height="12.4" rx="2"/><path d="M12 16.5v3.3m-4 0h8M6 13h12"/></svg>':k==='canva'?'<img class="gh-canva-logo" alt="" width="22" height="22" src="./canva-icon.svg">':logos[k]?'<img class="gh-logo" alt="" src="'+logos[k]+'">':'';
-const refRoute={'photo-cards':'work-original.html?v=20261201-80#photo','generator':'work-original.html?v=20261201-80#gen','design':'work-original.html?v=20261130-73#room','entry-progplan':'work-original.html?v=20261130-73#plan','entry-program':'work-original.html?v=20261130-73#journal','channel':'work-original.html?v=20261130-73#promo','project-plan':'projects-original.html?v=20261130-69#dw-plan','project-result':'projects-original.html?v=20261130-69#dw-result','project-impact':'projects-original.html?v=20261130-69#dw-perf','project-promo':'projects-original.html?v=20261201-80#dw-all','guide':'ai-apps-original.html?v=20261130-72#guide','app-0':'ai-apps-original.html?v=20261130-72#gpt','app-1':'ai-apps-original.html?v=20261130-72#gem','app-2':'ai-apps-original.html?v=20261130-72#cla','app-3':'ai-apps-original.html?v=20261130-72#canva','app-5':'ai-apps-original.html?v=20261130-72#desktop','vent':'mind-tools-original.html?v=20261130-73#vent','rest':'mind-tools-original.html?v=20261130-73#heart','photo':'mind-tools-original.html?v=20261130-73#studio','gemini':'mind-tools-original.html?v=20261130-73#gbiz','music':'mind-tools-original.html?v=20261130-73#song'};
+const refRoute={'photo-cards':'work-original.html?v=20261204-6#photo','generator':'work-original.html?v=20261204-6#gen','design':'work-original.html?v=20261204-6#room','entry-progplan':'work-original.html?v=20261204-6#plan','entry-program':'work-original.html?v=20261204-6#journal','channel':'work-original.html?v=20261204-6#promo','project-plan':'projects-original.html?v=20261204-6#dw-plan','project-result':'projects-original.html?v=20261204-6#dw-result','project-impact':'projects-original.html?v=20261204-6#dw-perf','project-promo':'projects-original.html?v=20261204-6#dw-all','guide':'ai-apps-original.html?v=20261130-72#guide','app-0':'ai-apps-original.html?v=20261130-72#gpt','app-1':'ai-apps-original.html?v=20261130-72#gem','app-2':'ai-apps-original.html?v=20261130-72#cla','app-3':'ai-apps-original.html?v=20261130-72#canva','app-5':'ai-apps-original.html?v=20261130-72#desktop','vent':'mind-tools-original.html?v=20261130-73#vent','rest':'mind-tools-original.html?v=20261130-73#heart','photo':'mind-tools-original.html?v=20261130-73#studio','gemini':'mind-tools-original.html?v=20261130-73#gbiz','music':'mind-tools-original.html?v=20261130-73#song'};
 const link=(key,label,cl='')=>'<a class="gh-btn '+cl+'" href="'+(refRoute[key]||'#gh-'+key)+'">'+label+'</a>';
 const btn=(act,text,cls='')=>'<button class="gh-btn '+cls+'" type="button" data-gh="'+act+'">'+text+'</button>';
 const tabTone=k=>({ 'entry-progplan':'program','entry-program':'program',channel:'social',generator:'generator','photo-cards':'generator' }[k]||'project');
@@ -112,7 +112,28 @@ function adapter(){
   if(sel==='#outs .out-text'&&node.closest('.out-item'))continue;
   // Position outside the result so rerenders cannot make the toolbar part of exported content.
   if(node.previousElementSibling?.classList.contains('gh-export'))continue;
-  const bar=actions(false,()=>B.read(node,label),null,true,()=>structure(node,label));
+  // Edit in the same right-hand preview; preserve its tables and use edited content for these buttons.
+  let edited=false, editing=false, cells=[];
+  const resultText=()=>node.matches('textarea')?node.value:(node.querySelector('.out-text')?.value??node.innerText?.trim()??'');
+  const bar=actions(false,()=>edited||editing?resultText():B.read(node,label),null,true,()=>structure(node,label));
+  if(node.id!=='fresults'){
+   const edit=make('button','문구 수정','gh-btn gh-inline-edit');
+   edit.type='button';edit.setAttribute('aria-pressed','false');const help=make('span','','gh-status');help.setAttribute('role','status');
+   edit.addEventListener('click',()=>{
+    if(!editing){
+     const inline=node.matches('textarea')?node:node.querySelector('.out-text');
+     cells=inline?[inline]:[...node.querySelectorAll('td,.d-p,.d-title,.d-center,[contenteditable]')].filter(x=>!x.closest('.d-appr')&&!x.querySelector('table')&&!x.classList.contains('gh-export')&&!x.querySelector('td,.d-p'));
+     if(!cells.length&&!node.querySelector('button,a,input,select')) cells=[node];
+     if(!cells.length){help.textContent='여기에는 직접 수정할 문구가 없어요.';return;}
+     editing=true;for(const c of cells){if(c.matches('textarea'))c.readOnly=false;else c.setAttribute('contenteditable','plaintext-only');c.classList.add('gh-right-active');}
+     edit.textContent='수정 적용';edit.setAttribute('aria-pressed','true');cells[0].focus({preventScroll:true});help.textContent='오른쪽 문구를 고치고 수정 적용을 누르세요.';
+    }else{
+     editing=false;edited=true;for(const c of cells){if(!c.matches('textarea'))c.removeAttribute('contenteditable');c.classList.remove('gh-right-active');}
+     edit.textContent='문구 수정';edit.setAttribute('aria-pressed','false');help.textContent='이 줄의 복사·다운로드는 수정한 문구를 사용해요.';
+    }
+   });
+   bar.insertBefore(edit,bar.firstChild);bar.append(help);
+  }
   node.before(bar);
 
  }
@@ -718,7 +739,7 @@ function routeNew(){
 }
 let currentHash;
 function sync(){
- if(location.hash==='#month'){location.replace('work-original.html?v=20261130-73#month');return;}
+ if(location.hash==='#month'){location.replace('work-original.html?v=20261204-6#month');return;}
  if(currentHash!==location.hash){currentHash=location.hash;if(routeNew())return;}
  if(location.hash.startsWith('#gh-')&&$('.gh-new',app))return;
  home();fpShortcuts();categoryLinks();adapter();

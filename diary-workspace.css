@@ -131,3 +131,19 @@
 .ghd .ghd-paper-download .ghd-dlx.h{background:#1E9BE9}.ghd .ghd-paper-download .ghd-dlx.h i{color:#1E9BE9;font-size:13px}
 .ghd .ghd-paper-download .ghd-dlx.p{background:#D93025}.ghd .ghd-paper-download .ghd-dlx.p i{color:#D93025;font-size:9.5px}
 .ghd .ghd-paper-download button.ghd-dlx:hover{filter:brightness(1.08)}
+.ghd .ghd-status[hidden]{display:none}
+.ghd .ghd-actions .ghd-inline{margin:0;padding:5px 8px;background:#f4f9f6;border:1px solid #d9e8df;border-radius:6px}
+.ghd-side-tabs{margin:4px 0 8px}
+.ghd button[aria-pressed="true"]{background:#e0f0e7;border-color:#709c88;font-weight:750}
+.ghd .ghd-sheet [data-result="work"] .d-table:first-of-type td,.ghd .ghd-sheet [data-result="med"] td{text-align:center}
+.ghd .ghd-sheet [data-result="work"] .d-table:nth-of-type(2) td{text-align:center}
+.ghd-sheet [data-result]>.d-p{font-size:.76rem;margin:4px 0}
+.ghd-sheet [data-result="note"] td{height:19px}
+.ghd-sheet .d-opt{text-align:center}
+body.home-mode:has(.gh-tools) .gcols>section:nth-child(2) .qgrid>.qm{display:flex!important;justify-content:center!important;align-items:center!important;text-align:center}
+.gh-inline-edit{border-color:#94b4d1!important;background:#edf4fc!important;color:#194773!important}
+.gh-inline-edit[aria-pressed="true"]{background:#d7e9fc!important}
+.gh-right-active{outline:1px dashed #3e6d9b!important;background:#f0f7ff!important;min-height:1.25em;cursor:text}
+.bd li[data-diary-row] .bd-t{display:inline-flex!important;align-items:center;min-width:0}
+.ghd-row-title{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.bd .ghd-added{display:inline-block;white-space:nowrap;font-size:.64em!important;line-height:1.25;color:#fafffb!important;background:#375d50;padding:2px 5px;border-radius:4px;font-weight:600}

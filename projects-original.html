@@ -2437,22 +2437,23 @@ dwInstr=function(d){var h=_dwInstr1109b(d);if(!d.fullT&&!d.full)return h;return 
 })();
 </script>
 <script>(function(){
- var drafts=new Map();
- var titles={ins:'지침',first:'첫 대화'};
+ var drafts=new Map(), editors=new Set();
+ var titles={ins:'지침',first:'첫 대화',rev:'마무리 검토'};
+ function editorTitle(key){return titles[key]||(/^n[0-9]+$/.test(key)?'이어 가기 프롬프트':'');}
  function id(project,kind){return project+':'+kind;}
  function wrap(d,kind,html){
-  var draft=drafts.get(id(d.id,kind)), title=titles[kind], editing=!!draft;
+  var key=id(d.id,kind), draft=drafts.get(key), title=editorTitle(kind), editing=editors.has(key);
   return html.replace(/^<div class="ins">([\s\S]*)<\/div>$/,function(_,content){
    return '<div class="ins gh-project-edit" data-project-edit="'+esc(d.id)+'" data-edit-kind="'+kind+'">'+
-    '<div class="gh-project-edit-actions"><button type="button" class="btn mini" data-project-action="edit"'+(editing?' hidden':'')+'>'+title+' 직접 수정</button>'+
-    '<button type="button" class="btn mini" data-project-action="reset"'+(!editing?' hidden':'')+'>자동 생성 원본으로 되돌리기</button>'+
+    '<div class="gh-project-edit-actions"><button type="button" class="btn mini" data-project-action="edit" aria-expanded="'+editing+'">'+(editing?'수정 닫기':title+' 직접 수정')+'</button>'+
+    '<button type="button" class="btn mini" data-project-action="reset"'+(!draft?' hidden':'')+'>자동 생성 원본으로 되돌리기</button>'+
     '<span class="gh-project-edit-status" role="status">'+(editing?'직접 수정 중 · 사업명이나 소스를 바꿔도 수정 내용을 유지합니다.':'자동 생성 원본')+'</span></div>'+
-    '<div class="gh-project-generated" aria-label="'+title+' 미리보기"'+(editing?' hidden':'')+'>'+content+'</div>'+
-    '<textarea class="gh-project-editor f" data-project-text aria-label="'+title+' 수정" spellcheck="false" rows="8"'+(!editing?' hidden':'')+'>\n'+(editing?esc(draft.text):'')+'</textarea>'+
+    '<div class="gh-project-generated" aria-label="'+title+' 미리보기"'+(editing?' hidden':'')+'>'+(draft?row(esc(draft.text).replace(/\n/g,'<br>'),''):content)+'</div>'+
+    '<textarea class="gh-project-editor f" data-project-text aria-label="'+title+' 수정" spellcheck="false" rows="8"'+(!editing?' hidden':'')+'>\n'+(editing?esc(draft?draft.text:DWTXT[kind]||''):'')+'</textarea>'+
     '</div>';
   });
  }
- var oldIns=dwInstr,oldFirst=dwFirst;
+ var oldIns=dwInstr,oldFirst=dwFirst,oldRev=dwRev,oldNext=dwNext;
  var photoQuestion='시작하기 전에 “사용할 사진을 첨부해 주실까요?”라고 한 번만 물어보고, 답을 받은 뒤 진행해 줘. 이미 사진을 받았다면 다시 묻지 마.';
 
  function compactPrompt(d,kind,renderer,args){
@@ -2475,6 +2476,15 @@ dwInstr=function(d){var h=_dwInstr1109b(d);if(!d.fullT&&!d.full)return h;return 
  }
  dwInstr=function(d){return compactPrompt(d,'ins',oldIns,arguments);};
  dwFirst=function(d){return compactPrompt(d,'first',oldFirst,arguments);};
+ dwRev=function(d){return wrap(d,'rev',oldRev.apply(this,arguments));};
+ dwNext=function(d){
+  var html=oldNext.apply(this,arguments), box=document.createElement('template');box.innerHTML=html;
+  box.content.querySelectorAll('.it').forEach(function(item){
+   var control=item.querySelector('[data-cp]'),p=item.querySelector('p');
+   if(control&&p&&editorTitle(control.dataset.cp))p.outerHTML=wrap(d,control.dataset.cp,'<div class="ins">'+row(p.innerHTML,'')+'</div>');
+  });
+  var cont=document.createElement('div');cont.append(box.content);return cont.innerHTML;
+ };
  function active(kind){
   var d=drafts.get(id(DWT,kind));
   return d?d.text:String(DWTXT[kind]||'');
@@ -2507,25 +2517,42 @@ function ghAutoLink(url,text,custom){
  document.addEventListener('input',function(e){
   if(!e.target.hasAttribute('data-project-text'))return;
   var root=e.target.closest('[data-project-edit]');
-  if(root){drafts.set(id(root.dataset.projectEdit,root.dataset.editKind),{text:e.target.value});fitEditor(e.target);}
+  if(root){
+   drafts.set(id(root.dataset.projectEdit,root.dataset.editKind),{text:e.target.value});
+   root.querySelector('[data-project-action="reset"]').hidden=false;
+   root.querySelector('[role="status"]').textContent='수정한 문구가 복사에 적용돼요.';
+   fitEditor(e.target);
+  }
  });
  document.addEventListener('click',function(e){
   var btn=e.target.closest('[data-project-action]');
   if(btn){
    var root=btn.closest('[data-project-edit]'),area=root.querySelector('[data-project-text]'),key=id(root.dataset.projectEdit,root.dataset.editKind);
    var edit=root.querySelector('[data-project-action="edit"]'), reset=root.querySelector('[data-project-action="reset"]'),original=root.querySelector('.gh-project-generated'),status=root.querySelector('[role="status"]');
-   var editing=btn.dataset.projectAction==='edit';
-   if(editing){area.value=active(root.dataset.editKind);drafts.set(key,{text:area.value});}else{drafts.delete(key);area.value='';}
-   edit.hidden=editing;reset.hidden=!editing;original.hidden=editing;area.hidden=!editing;
-   status.textContent=editing?'직접 수정 중 · 사업명이나 소스를 바꿔도 수정 내용을 유지합니다.':'자동 생성 원본';
+   var kind=root.dataset.editKind,title=editorTitle(kind);
+   if(btn.dataset.projectAction==='reset'){
+    if(!window.confirm('직접 수정한 내용을 지우고 자동 생성 원본으로 되돌릴까요?'))return;
+    drafts.delete(key);editors.delete(key);dwRender();
+    Array.from(document.querySelectorAll('[data-project-edit][data-edit-kind]')).find(function(n){return id(n.dataset.projectEdit,n.dataset.editKind)===key;})?.querySelector('[data-project-action="edit"]')?.focus({preventScroll:true});
+    return;
+   }
+   var editing=!editors.has(key);
+   if(editing){editors.add(key);area.value=active(kind);}else{
+    editors.delete(key);
+    if(drafts.has(key))original.innerHTML=row(esc(active(kind)).replace(/\n/g,'<br>'),'');
+   }
+   edit.textContent=editing?'수정 닫기':title+' 직접 수정';
+   edit.setAttribute('aria-expanded',String(editing));
+   reset.hidden=!drafts.has(key);original.hidden=editing;area.hidden=!editing;
+   status.textContent=editing?'오른쪽에서 문구를 직접 수정하세요.':drafts.has(key)?'수정한 문구가 복사에 적용돼요.':'자동 생성 원본';
    if(editing){fitEditor(area);area.focus();}else edit.focus();
    return;
   }
   var cp=e.target.closest('[data-cp]'),go=e.target.closest('[data-project-chatgpt]');
   var kind=go?go.dataset.projectChatgpt:cp?cp.dataset.cp:'';
-  if(!titles[kind])return;
+  if(!editorTitle(kind))return;
   e.preventDefault();e.stopImmediatePropagation();
-  var text=active(kind),title=titles[kind];
+  var text=active(kind),title=editorTitle(kind);
   if(!text.trim()){toast(title+' 내용이 비어 있어요. 입력하거나 자동 생성 원본으로 되돌려 주세요.');return;}
   var ai=go&&({gpt:{url:'https://chatgpt.com/',where:'ChatGPT의 '+(kind==='ins'?'프로젝트 지침':'프로젝트 새 채팅')},gem:{url:'https://gemini.google.com/app',where:'제미나이 채팅 입력창'},cla:{url:'https://claude.ai/new',where:'Claude 채팅 입력창'}}[go.dataset.aiBrand]);
   if(ai && go.dataset.aiBrand!=='gem'){

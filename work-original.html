@@ -754,7 +754,13 @@ html.gh-facility-promo-mode body #app .view:has(.gh-generator-primary) .qrow .ch
 .fac-advanced summary small{padding-left:4px;color:#5e5749;font-size:12px;font-weight:400}
 .fac-extra{padding:3px 8px 7px}
 .fac-audience{display:inline-flex;gap:6px;align-items:center;margin:5px 0 1px;color:#594627;font-size:13px}.fac-audience select{font:inherit;color:#364740;background:#fff;border:1px solid #d8dfd9;border-radius:6px;padding:4px 9px;max-width:100%}
-</style><link rel="stylesheet" id="group-home-shared-frame" href="group-home-layout.css?v=20261130-56"></head><body><div class="wrap"><header class="work-nav"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></header><main id="app"></main></div><div class="toast" id="toast"></div><script>/* 2026.11.29 기흥 v2 · 엔터 한 칸 입력 개편 (v2: 오른쪽 입력칸에 왼쪽 항목 줄과 맞춘 연한 가로줄)
+</style><link rel="stylesheet" id="group-home-shared-frame" href="group-home-layout.css?v=20261130-56"><style id="group-direct-output-edit">
+#R .gh-right-edit-button{white-space:nowrap}
+#R textarea.gh-right-text,#R textarea.gh-right-cell{display:block;width:100%;box-sizing:border-box;resize:vertical;min-height:2.6em;padding:7px 9px;font:inherit;line-height:1.45;color:inherit;background:#fff;border:1px solid #87a69c;border-radius:7px}
+#R textarea.gh-right-text{min-height:10em}.gh-right-cell:focus-visible,.gh-right-text:focus-visible{outline:2px solid #277c68;outline-offset:1px}
+#R .box .gh-right-edit-button{font-size:.75rem}.mct{flex-wrap:wrap}
+</style>
+</head><body><div class="wrap"><header class="work-nav"><button type="button" onclick="if(document.referrer.startsWith(location.origin))history.back();else location.href='./'">← 뒤로 가기</button><a href="./">⌂ 홈으로</a></header><main id="app"></main></div><div class="toast" id="toast"></div><script>/* 2026.11.29 기흥 v2 · 엔터 한 칸 입력 개편 (v2: 오른쪽 입력칸에 왼쪽 항목 줄과 맞춘 연한 가로줄)
    - 왼쪽 항목 라벨 + 오른쪽 하나의 큰 textarea(엔터로 줄바꿈) + 가상 예시 넣기
    - 계획서·일지 공통 구조, 오른쪽 상단 서식 보기 / 결재란·서명란 / 항목 빼기·추가
    - dubaero.kr/giheung/v2/ 전용 (홈·/lectures/·/giheung/ v1은 건드리지 않음) */
@@ -1224,14 +1230,15 @@ html.gh-facility-promo-mode body #app .view:has(.gh-generator-primary) .qrow .ch
     var key = 'pl' + pl;
     var labs = rows.map(function (r) { return r[0]; });
     rows = rowsMod(key, rows);
-    DOCB = docB(ttl, rows);
     DOCN = ttl + '_' + p;
+    const docKey=ghOutputKey('work-form:'+pl);
+    DOCB = ghEditableBlocks(docB(ttl, rows),docKey);
     CUR = null;
 
     var tool = document.getElementById('work-extra');
     if(tool&&!tool.matches(':focus-within'))tool.innerHTML='<details '+(tool.querySelector('details')?.open?'open':'')+'><summary>서식 항목 빼기·추가</summary>'+itemPanel(key,labs)+'</details>';
-    var bar = '<div class="bar"><span class="t">' + ttl + ' 서식</span>' + dlBtns() + '</div>';
-    return bar + '<div class="out docv" style="white-space:normal"><div class="dpaper">' + blocksHTML(DOCB) + '</div></div>';
+    var bar = '<div class="bar"><span class="t">' + ttl + ' 서식</span>' + ghDocButtons(docKey) + dlBtns() + '</div>';
+    return bar + '<div class="out docv" style="white-space:normal"><div class="dpaper">' + ghDocView(DOCB,docKey) + '</div></div>';
   }
 
   /* ---------------- 문자·소통 왼쪽 ---------------- */
@@ -1510,7 +1517,10 @@ const RSTKEYS={
 };
 function v2reset(){
  if(VIEW==='gen'&&GH_FACILITY){workPrompts.clear();window.facAdvanceOpen=false;S={b:0,p:0};save();render();toast('홍보물 선택과 입력을 지웠어요');return;}
- if(VIEW==='month'){delete S.month28;save();render();toast('이달의 추천 선택과 입력을 지웠어요');return;}
+ if(VIEW==='month'){ghClearEdits('month-');delete S.month28;save();render();toast('이달의 추천 선택과 입력을 지웠어요');return;}
+ if(VIEW==='plan')ghClearEdits('work-form:');
+ if(VIEW==='promo'){ghClearEdits('channel:');ghClearEdits('output:promo:');}
+ if(VIEW==='photo')ghClearEdits('output:photo:');
  if(VIEW==='gen'||VIEW==='room'){workPrompts.delete(workPromptKey());delete S.reason;delete S.evidence;delete S.nextAct;}
  const ks=(RSTKEYS[VIEW]||[]).concat(/^(plan|promo|gen)$/.test(VIEW)?['workBiz','workBizOpen','pnameOpen','manualKind','observed','prepNote','support','staff','tel','more','actualEval','b','p','custom','name']:[]);
  ks.forEach(k=>{delete S[k];delete S[k+'O'];delete S[k+'X']});
@@ -1520,7 +1530,11 @@ function v2reset(){
 }
 function pane(title,body){return `<section class="pane"><div class="hd"><button class="back" onclick="go('home')">← 홈</button><h2>${title}</h2>${RSTV[VIEW]?'<button class="rst" onclick="v2reset()" title="입력한 내용과 고른 항목을 모두 지우고 처음 상태로 돌아갑니다">↻ 지우기</button>':''}</div><div class="bd">${body}</div></section>`}
 function rpane(inner){return `<section class="pane" id="R">${inner}</section>`}
-function outBox(title,txt){return aiBar(title,()=>txt)+`<div class="out">${fmt(tight(txt))}</div>`}
+function outBox(title,txt){
+ const normalized=tight(txt), key=ghOutputKey('output:'+VIEW+':'+(VIEW==='promo'?S.pr:VIEW==='photo'?S.ph1??0:''));
+ const bar=aiBar(title,()=>ghResultText(key,normalized));
+ return bar.replace('</div>',ghTextButtons(key)+'</div>')+ghTextView(key,normalized,fmt(normalized),title);
+}
 const pick=(a,seed)=>a[Math.abs(seed)%a.length];
 const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return h};
 
@@ -1536,6 +1550,81 @@ function view(title,leftBody,rightFn){leftBody=leftBody.replace('%%IBOX%%',ibox(
 
 /* ================= 홈 ================= */
 const SV={mail:'<path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/>',mega:'<path d="M3 11v2l13 5V6L3 11z"/><path d="M16 9a3 3 0 0 1 0 6"/><path d="M6 13v4h3"/>',heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',fire:'<path d="M12 21c4 0 6-3 6-6 0-4-3-6-4-9-1 3-3 4-3 4s-1-2-1-4c-3 2-4 6-4 9 0 3 2 6 6 6z"/>',leaf:'<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19 13 11"/>',link:'<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v6H4V6h6"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',sprout:'<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 14c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'};
+/* Right side edits are local to the current tab and selection; never alter the template shape. */
+const ghTextDrafts=new Map(),ghDocumentDrafts=new Map(),ghEditOpen=new Set();
+function ghOutputKey(part){return JSON.stringify([part,S.b,S.p,P(),BN()]);}
+function ghClearEdits(prefix){for(const set of [ghTextDrafts,ghDocumentDrafts,ghEditOpen])for(const k of set.keys())if(JSON.parse(k)[0].startsWith(prefix))set.delete(k);}
+function ghResultText(key,auto){return ghTextDrafts.get(key)??auto;}
+function ghTextEditing(key){return ghEditOpen.has(key);}
+function ghOutButton(key,action,name,open){
+ return '<button type="button" class="btn gh-right-edit-button" data-gh-edit="'+action+'" data-gh-key="'+esc(key)+'"'+(open===undefined?'':' aria-expanded="'+open+'"')+'>'+name+'</button>';
+}
+function ghTextButtons(key){
+ const open=ghTextEditing(key);
+ return ghOutButton(key,'toggle',open?'수정 닫기':'직접 수정',open)+(open&&ghTextDrafts.has(key)?ghOutButton(key,'text-reset','원본으로'):'');
+}
+function ghTextView(key,auto,preview,title,cls='out',channel){
+ const current=ghResultText(key,auto);
+ if(!ghTextEditing(key))return '<div class="'+cls+'">'+(ghTextDrafts.has(key)?fmt(current):preview)+'</div>';
+ return '<textarea class="gh-right-text '+cls+'" data-gh-text="'+esc(key)+'"'+(channel===undefined?'':' data-gh-channel="'+channel+'"')+' aria-label="'+esc(title)+' 직접 수정" spellcheck="false" rows="9">\n'+esc(ghTextDrafts.has(key)?current:plain(auto))+'</textarea>';
+}
+function ghEditableBlocks(blocks,key){
+ const edits=ghDocumentDrafts.get(key);
+ if(!edits)return blocks;
+ for(const b of blocks)if(b.t==='table'){
+  const seen=new Map();
+  for(const r of b.rows){const label=r[0]?.text??'',count=seen.get(label)||0;seen.set(label,count+1);
+   r.forEach((c,ci)=>{const id=JSON.stringify([label,count,ci]);if(!c.label&&edits.has(id))c.text=edits.get(id);});
+  }
+ }
+ return blocks;
+}
+function ghDocLines(blocks){return blocks.filter(b=>b.t==='table').flatMap(b=>b.rows.map(r=>'['+r[0].text+'] '+r[1].text));}
+function ghDocButtons(key){
+ const open=ghTextEditing(key);
+ return ghOutButton(key,'toggle',open?'수정 닫기':'서식 직접 수정',open)+(open&&ghDocumentDrafts.has(key)?ghOutButton(key,'doc-reset','원본으로'):'');
+}
+function ghDocView(blocks,key){
+ if(!ghTextEditing(key))return blocksHTML(blocks);
+ const seen=new Map();
+ return blocksHTML(blocks,(cell,b,r,c,label)=>{
+  const rowKey=b+':'+r, mapKey=label;
+  let index=seen.get(rowKey);
+  if(index===undefined){index=seen.get(mapKey)||0;seen.set(mapKey,index+1);seen.set(rowKey,index);}
+  const id=JSON.stringify([label,index,c]);
+  return '<textarea class="gh-right-cell" rows="'+Math.min(10,Math.max(1,String(cell.text).split('\n').length))+'" data-gh-document="'+esc(key)+'" data-gh-cell="'+esc(id)+'" data-gh-b="'+b+'" data-gh-r="'+r+'" data-gh-c="'+c+'" aria-label="'+esc(label)+' 직접 수정">\n'+esc(cell.text)+'</textarea>';
+ });
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('#R [data-gh-edit]');if(!b)return;
+ const k=b.dataset.ghKey, act=b.dataset.ghEdit;
+ if(act==='toggle'){if(ghEditOpen.has(k))ghEditOpen.delete(k);else ghEditOpen.add(k);}
+ else {
+  const drafts=act==='doc-reset'?ghDocumentDrafts:ghTextDrafts;
+  if(drafts.has(k)&&!window.confirm('직접 수정한 내용을 지우고 자동 작성 원본으로 되돌릴까요?'))return;
+  drafts.delete(k);
+ }
+ RIGHT();
+ const root=document.getElementById('R');
+ const dest=ghEditOpen.has(k)?Array.from(root.querySelectorAll('[data-gh-text],[data-gh-document]')).find(x=>(x.dataset.ghText||x.dataset.ghDocument)===k):Array.from(root.querySelectorAll('[data-gh-edit="toggle"]')).find(x=>x.dataset.ghKey===k);
+ dest?.focus({preventScroll:true});
+});
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.dataset.ghText!==undefined){ghTextDrafts.set(el.dataset.ghText,el.value);if(el.dataset.ghChannel!==undefined)W4[+el.dataset.ghChannel]=el.value;ghShowReset(el,el.dataset.ghText,'text-reset');}
+ if(el.dataset.ghDocument!==undefined){const k=el.dataset.ghDocument;
+  if(!ghDocumentDrafts.has(k))ghDocumentDrafts.set(k,new Map());
+  ghDocumentDrafts.get(k).set(el.dataset.ghCell,el.value);
+  const cell=DOCB[+el.dataset.ghB]?.rows?.[+el.dataset.ghR]?.[+el.dataset.ghC];
+  if(cell)cell.text=el.value;
+  ghShowReset(el,k,'doc-reset');
+ }
+});
+function ghShowReset(el,k,action){
+ const root=el.closest('#R');if(!root)return;
+ const toggle=Array.from(root.querySelectorAll('[data-gh-edit="toggle"]')).find(x=>x.dataset.ghKey===k);
+ if(toggle&&!Array.from(root.querySelectorAll('[data-gh-edit="'+action+'"]')).some(x=>x.dataset.ghKey===k))toggle.insertAdjacentHTML('afterend',ghOutButton(k,action,'원본으로'));
+}
 const workPrompts = new Map();
 const workPromptApps={gpt:['ChatGPT','https://chatgpt.com/'],gem:['제미나이','https://gemini.google.com/app'],cla:['Claude','https://claude.ai/new']};
 function workPromptState(k){
@@ -1669,7 +1758,7 @@ function apprDocx(labels){
 
 /* 서식 칸 글자: ⟦…⟧ 는 노란 형광펜, [ ] 칸은 주황으로 */
 function dcell(t){return esc(String(t==null?'':t)).replace(/\n/g,'<br>').replace(/⟦([^⟧]*)⟧/g,'<mark>$1</mark>')}
-function blocksHTML(B){  return B.map(b=>{
+function blocksHTML(B,previewCell){  return B.map((b,bi)=>{
     if(b.t==="title") return `<h3 class="d-title">${esc(b.text)}</h3>`;
     if(b.t==="approval") return `<table class="d-appr"><tr><th rowspan="2" class="d-appr-h">결<br>재</th>${b.labels.map(l=>`<th>${esc(l)}</th>`).join("")}</tr><tr>${b.labels.map(()=>"<td></td>").join("")}</tr></table>`;
     if(b.t==="sign") return `<div class="d-sign"><p>${esc(b.date)}</p><p>작성자 <span class="d-sign-n">${esc(b.name||"")}</span> (서명)</p></div>`;
@@ -1677,7 +1766,7 @@ function blocksHTML(B){  return B.map(b=>{
     if(b.t==="line") return `<hr class="d-line">`;
     if(b.t==="gap") return `<div class="d-gap"></div>`;
     if(b.t==="p") return `<p class="d-p${b.bold?" b":""}" style="padding-left:${(b.indent||0)*0.9}em">${esc(b.text)}</p>`;
-    if(b.t==="table") return `<table class="d-table">${b.w?`<colgroup>${b.w.map(x=>`<col style="width:${(100*x/b.w.reduce((a,y)=>a+y,0)).toFixed(1)}%">`).join("")}</colgroup>`:""}${b.rows.map(r=>`<tr>${r.map(c=>`<${c.label?"th":"td"}${c.span?` colspan="${c.span}"`:""}${c.q?' class="d-q"':c.opt?' class="d-opt"':c.tall?' class="d-tall"':""}>${dcell(c.text)}</${c.label?"th":"td"}>`).join("")}</tr>`).join("")}</table>`;
+    if(b.t==="table") return `<table class="d-table">${b.w?`<colgroup>${b.w.map(x=>`<col style="width:${(100*x/b.w.reduce((a,y)=>a+y,0)).toFixed(1)}%">`).join("")}</colgroup>`:""}${b.rows.map((r,ri)=>`<tr>${r.map((c,ci)=>`<${c.label?"th":"td"}${c.span?` colspan="${c.span}"`:""}${c.q?' class="d-q"':c.opt?' class="d-opt"':c.tall?' class="d-tall"':""}>${previewCell&&!c.label?previewCell(c,bi,ri,ci,r[0]?.text):dcell(c.text)}</${c.label?"th":"td"}>`).join("")}</tr>`).join("")}</table>`;
     return "";
   }).join("");
 }
@@ -1873,10 +1962,10 @@ function promoText(){const s=S.pr??0,p=P(),bn=BN();
  return M2[s]}
 VIEWS.promo=()=>{S.pr=S.pr??1;S.md=S.md??0;S.ln=S.ln??1;S.wi=S.wi||[0];const sns=S.pr<=1;return view('홍보·안내',
  v2PromoLeft(),
- ()=>{if(S.pr<=1){const bl=blog(),ig=insta(),kk=kakao(),hm=home();const prm=`너는 ${ORG} 홍보 담당자야. 활동 후기나 진행 소식에 사진을 넣는 경우, 사진이 아직 없다면 먼저 “실제 활동 사진을 첨부해 주실까요?”라고 한 번만 물어보고 답을 받은 뒤 진행해 줘. 이미 받았다면 다시 묻지 마. 아래 블로그 초안을 ${M(MOOD[S.md])}, ${M(['약 500자','약 1000자','약 1500자'][S.ln])}로 자연스럽게 다듬어 줘. [ ] 칸은 그대로 두고 사진 자리 표시 유지.\n\n`+bl;
- W4=[bl,ig,kk,hm];CUR=()=>prm;
+ ()=>{if(S.pr<=1){const originals=[blog(),insta(),kakao(),home()];const keys=originals.map((_,i)=>ghOutputKey('channel:'+S.pr+':'+i));W4=originals.map((t,i)=>ghResultText(keys[i],t));const prm=`너는 ${ORG} 홍보 담당자야. 활동 후기나 진행 소식에 사진을 넣는 경우, 사진이 아직 없다면 먼저 “실제 활동 사진을 첨부해 주실까요?”라고 한 번만 물어보고 답을 받은 뒤 진행해 줘. 이미 받았다면 다시 묻지 마. 아래 블로그 초안을 ${M(MOOD[S.md])}, ${M(['약 500자','약 1000자','약 1500자'][S.ln])}로 자연스럽게 다듬어 줘. [ ] 칸은 그대로 두고 사진 자리 표시 유지.\n\n`;
+ CUR=()=>prm+W4[0];
  return `<div class="bar"><span class="t">${PROMOS[S.pr]} · 채널별 원고</span><button class="btn" onclick="openAI('gpt',CUR())">${aimark('gpt','블로그 AI로 다듬기')}</button><button class="btn" onclick="openAI('gemini',CUR())">${aimark('gem','제미나이')}</button><button class="btn" onclick="openAI('claude',CUR())">${aimark('cla','Claude')}</button></div>
- <div class="grid4">${[['네이버 블로그',bl],['인스타그램',ig],['카카오톡 채널',kk],['홈페이지 게시글',hm]].map(([n,t],i)=>`<div class="box ch${i}"><div class="bh"><span class="chn">${n}</span><button class="sm sp" onclick="copyTxt(W4[${i}])">복사</button></div><div class="bb">${fmt(t)}</div></div>`).join('')}</div>`}
+ <div class="grid4">${['네이버 블로그','인스타그램','카카오톡 채널','홈페이지 게시글'].map((n,i)=>`<div class="box ch${i}"><div class="bh"><span class="chn">${n}</span><button class="sm sp" onclick="copyTxt(W4[${i}])">복사</button>${ghTextButtons(keys[i])}</div>${ghTextView(keys[i],originals[i],fmt(originals[i]),n,'bb',i)}</div>`).join('')}</div>`}
  const t=promoText();return outBox(PROMOS[S.pr],t)})};
 let W4=[];
 const DTASKS=[
@@ -2431,9 +2520,13 @@ const renderMonth=()=>{
   };
   const I=list[z.selected],lg=!!z.log;
   let pr='너는 장애인 공동생활가정 프로그램 기획 도우미야. '+month+'월 '+bs+' / '+pn+'에 맞는 추천 프로그램을 비교해 줘. 자료에 없는 실제 운영 내용은 만들지 마.\n'+list.map(x=>x.t+': '+x.flow).join('\n');
-  if(I){const R=rows(I,lg),title=lg?'프로그램 일지':'프로그램 계획서';DOCB=docB(title,R);DOCN=title+'_'+I.t;pr='너는 장애인 공동생활가정 업무 도우미야. 다음 '+title+' 초안을 아래 사실과 서식에 맞춰 다듬어 줘. 없는 사실이나 인원은 [확인 필요]로 남겨.\n'+R.map(x=>'['+x[0]+'] '+x[1]).join('\n');}
-  return aiBar(month+'월 추천 프로그램 5가지 · '+dval(pn),()=>pr)+
-   '<div class="mcards">'+list.map((x,i)=>{const activated=z.selected===i;return '<section class="mcard'+(activated?' open':'')+'"><div class="mch"><span class="no">'+(i+1)+'</span><b>'+dval(x.t)+'</b><small>'+dval(x.k)+'</small></div><div class="mcb"><div><span class="lb">진행 방법</span>'+dval(x.flow)+'</div><div><span class="lb">준비물</span>'+x.items.map(y=>'<i>'+dval(y)+'</i>').join('')+'</div></div><ol class="mst">'+x.steps.map(s=>'<li><u>'+dval(s[0])+' '+s[1]+'분</u> '+dval(s[2])+'</li>').join('')+'</ol><div class="mct"><button type="button" class="pt'+(activated&&!lg?' on':'')+'" aria-expanded="'+(activated&&!lg)+'" onclick="ghMonth28.open('+i+',0)">프로그램 계획서</button><button type="button" class="pt'+(activated&&lg?' on':'')+'" aria-expanded="'+(activated&&lg)+'" onclick="ghMonth28.open('+i+',1)">프로그램 일지</button>'+(activated?dlBtns():'')+'</div>'+(activated?'<div class="mform"><div class="dpaper">'+blocksHTML(DOCB)+'</div></div>':'')+'</section>'}).join('')+'</div>';
+  const docKey=JSON.stringify(['month-form',z.m,z.b,z.p,z.t,z.g,z.a,z.selected,z.log,pn]);
+  const promptKey=JSON.stringify(['month-prompt',z.m,z.b,z.p,z.t,z.g,z.a,z.selected,z.log,pn]);
+  if(I){const R=rows(I,lg),title=lg?'프로그램 일지':'프로그램 계획서';DOCB=ghEditableBlocks(docB(title,R),docKey);DOCN=title+'_'+I.t;pr='너는 장애인 공동생활가정 업무 도우미야. 다음 '+title+' 초안을 아래 사실과 서식에 맞춰 다듬어 줘. 없는 사실이나 인원은 [확인 필요]로 남겨.\n'+ghDocLines(DOCB).join('\n');}
+  const getPr=()=>I?pr.split('\n')[0]+'\n'+ghDocLines(DOCB).join('\n'):pr;
+  return aiBar(month+'월 추천 프로그램 5가지 · '+dval(pn),()=>ghResultText(promptKey,getPr())).replace('</div>',ghTextButtons(promptKey)+'</div>')+
+   (ghTextEditing(promptKey)?ghTextView(promptKey,getPr(),'', '추천 프로그램 프롬프트'):'')+
+   '<div class="mcards">'+list.map((x,i)=>{const activated=z.selected===i;return '<section class="mcard'+(activated?' open':'')+'"><div class="mch"><span class="no">'+(i+1)+'</span><b>'+dval(x.t)+'</b><small>'+dval(x.k)+'</small></div><div class="mcb"><div><span class="lb">진행 방법</span>'+dval(x.flow)+'</div><div><span class="lb">준비물</span>'+x.items.map(y=>'<i>'+dval(y)+'</i>').join('')+'</div></div><ol class="mst">'+x.steps.map(s=>'<li><u>'+dval(s[0])+' '+s[1]+'분</u> '+dval(s[2])+'</li>').join('')+'</ol><div class="mct"><button type="button" class="pt'+(activated&&!lg?' on':'')+'" aria-expanded="'+(activated&&!lg)+'" onclick="ghMonth28.open('+i+',0)">프로그램 계획서</button><button type="button" class="pt'+(activated&&lg?' on':'')+'" aria-expanded="'+(activated&&lg)+'" onclick="ghMonth28.open('+i+',1)">프로그램 일지</button>'+(activated?ghDocButtons(docKey)+dlBtns():'')+'</div>'+(activated?'<div class="mform"><div class="dpaper">'+ghDocView(DOCB,docKey)+'</div></div>':'')+'</section>'}).join('')+'</div>';
  }).replace('<div class="view">','<div class="view gh-month">');
 }
 VIEWS.month=renderMonth;
@@ -2616,7 +2709,7 @@ try{RSTV.photo=1;RSTKEYS.photo=['ph1','ph2','ph3','ph4','ph5','ph6','phPages','p
 window.ghPhotoOpenGPT=function(){
   if(VIEW!=='photo'||typeof CUR!=='function')return;
   var custom=PHROWS.some(function(row){return !!V(row[1]);})||['ph1','ph2','ph3','ph4','ph5','ph6'].some(function(key){return !!X(key);});
-  return workCopyLaunch(plain(CUR()),'gpt',custom);
+  const key=ghOutputKey('output:photo:'+(S.ph1??0));return workCopyLaunch(plain(CUR()),'gpt',custom||ghTextDrafts.has(key));
 };
 function phCardMode(){return !X('ph1')&&[0,1,5].includes(Number(S.ph1??0))}
 function phCardCount(){return phCardMode()?(['1','2','3','4'][Number(S.phPages??0)]||'1'):'1'}
