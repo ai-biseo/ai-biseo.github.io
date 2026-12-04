@@ -147,3 +147,25 @@ body.home-mode:has(.gh-tools) .gcols>section:nth-child(2) .qgrid>.qm{display:fle
 .bd li[data-diary-row] .bd-t{display:inline-flex!important;align-items:center;min-width:0}
 .ghd-row-title{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .bd .ghd-added{display:inline-block;white-space:nowrap;font-size:.64em!important;line-height:1.25;color:#fafffb!important;background:#375d50;padding:2px 5px;border-radius:4px;font-weight:600}
+@media print{
+ #ghd-print.ghd-compact-print{font:9pt/1.22 "Malgun Gothic","Noto Sans KR",sans-serif}
+ #ghd-print.ghd-compact-print .d-title{font-size:15pt;line-height:1.12;margin:0 0 5pt!important}
+ #ghd-print.ghd-compact-print .d-p{margin:2pt 0;font-size:9pt;line-height:1.18}
+ #ghd-print.ghd-compact-print .d-p.b{break-after:avoid}
+ #ghd-print.ghd-compact-print .d-table{margin:0 auto 3pt}
+ #ghd-print.ghd-compact-print .d-table th,#ghd-print.ghd-compact-print .d-table td{font-size:9pt;line-height:1.16;padding:2pt 3pt;height:13.3pt}
+ #ghd-print.ghd-compact-print .d-sign p{margin:2pt 0}
+}
+.ghd[data-mode="diary"]{max-width:1370px}
+.ghd-zoom-switch{margin-left:auto}
+@media(min-width:900px){
+ .ghd[data-mode="diary"] .ghd-split{grid-template-columns:minmax(245px,.36fr) minmax(0,.64fr);gap:16px}
+ .ghd[data-mode="diary"] .ghd-preview-side{max-height:none;overflow:visible;scrollbar-gutter:auto;align-self:start}
+ .ghd[data-mode="diary"] .ghd-sheet{max-width:650px;min-height:0;margin-inline:auto;padding:13px 18px}
+ .ghd[data-mode="diary"] .ghd-sheet .d-title{margin:2px 0 8px;font-size:21px}
+ .ghd[data-mode="diary"] .ghd-sheet .d-table{margin:3px 0 4px}
+ .ghd[data-mode="diary"] .ghd-sheet .d-table th,.ghd[data-mode="diary"] .ghd-sheet .d-table td{height:19px;padding:1px 5px;line-height:1.25;font-size:11.5px}
+ .ghd[data-mode="diary"] .ghd-sheet .ghd-paper-section{margin-top:4px}
+ .ghd[data-mode="diary"] .ghd-sheet .ghd-paper-head button{min-height:21px}
+}
+@media(max-width:899px){.ghd .ghd-zoom-switch{display:none}}

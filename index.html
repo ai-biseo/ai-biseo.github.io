@@ -2,10 +2,10 @@
 <html lang="ko">
 <head>
 <link rel="stylesheet" href="group-home-tools.css?v=20261130-73">
-<link rel="stylesheet" href="diary-workspace.css?v=20261204-6">
-<script src="diary-workspace.js?v=20261204-6"></script>
+<link rel="stylesheet" href="diary-workspace.css?v=20261204-7">
+<script src="diary-workspace.js?v=20261204-7"></script>
 <script defer src="group-home-data.js?v=20261130-1"></script>
-<script defer src="group-home-tools.js?v=20261204-6"></script>
+<script defer src="group-home-tools.js?v=20261204-7"></script>
 
 <link rel="stylesheet" id="group-home-shared-frame" href="group-home-layout.css?v=20261130-56">
 
@@ -2877,24 +2877,25 @@ function wRun(text,{bold,size}={}){
   const rpr=`<w:rPr><w:rFonts w:ascii="맑은 고딕" w:eastAsia="맑은 고딕" w:hAnsi="맑은 고딕"/>${bold?"<w:b/>":""}${size?`<w:sz w:val="${size}"/><w:szCs w:val="${size}"/>`:""}</w:rPr>`;
   return String(text).split("\n").map((t,i)=>`${i?"<w:r><w:br/></w:r>":""}<w:r>${rpr}<w:t xml:space="preserve">${xe(t)}</w:t></w:r>`).join("");
 }
-function wP(text,{bold,size,align,indent,spacing,pad}={}){
-  return `<w:p><w:pPr>${pad?`<w:spacing w:before="${pad}" w:after="${pad}"/>`:spacing!==undefined?`<w:spacing w:after="${spacing}"/>`:""}${align?`<w:jc w:val="${align}"/>`:""}${indent?`<w:ind w:left="${indent*220}"/>`:""}</w:pPr>${wRun(text,{bold,size})}</w:p>`;
+function wP(text,{bold,size,align,indent,spacing,pad,compact,keep}={}){
+  return `<w:p><w:pPr>${keep?'<w:keepNext/>':""}${compact?`<w:spacing w:before="0" w:after="${spacing??0}" w:line="235" w:lineRule="auto"/>`:pad?`<w:spacing w:before="${pad}" w:after="${pad}"/>`:spacing!==undefined?`<w:spacing w:after="${spacing}"/>`:""}${align?`<w:jc w:val="${align}"/>`:""}${indent?`<w:ind w:left="${indent*220}"/>`:""}</w:pPr>${wRun(text,{bold,size})}</w:p>`;
 }
 function blocksDocx(B){
   return B.map(b=>{
-    if(b.t==="title") return wP(b.text,{bold:1,size:34,align:"center",spacing:200});
+    if(b.t==="title") return wP(b.text,{bold:1,size:b.compact?30:34,align:"center",spacing:b.compact?90:200,compact:b.compact,keep:b.compact});
     if(b.t==="approval") return apprDocx(b.labels);
+    if(b.t==="sign"&&b.compact) return wP(`${b.date}   작성자  ${b.name||"          "}  (서명)`,{align:"right",spacing:0,size:18,compact:1});
     if(b.t==="sign") return wP(b.date,{align:"right",spacing:60})+wP(`작성자  ${b.name||"            "}  (서명)`,{align:"right",spacing:0});
     if(b.t==="center") return wP(b.text,{bold:b.bold,size:b.size||22,align:"center"});
     if(b.t==="line") return `<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="8" w:space="1" w:color="333333"/></w:pBdr></w:pPr></w:p>`;
     if(b.t==="gap") return `<w:p/>`;
-    if(b.t==="p") return wP(b.text,{bold:b.bold,size:22,indent:b.indent});
+    if(b.t==="p") return wP(b.text,{bold:b.bold,size:b.compact?18:22,indent:b.indent,compact:b.compact,keep:b.keep,spacing:b.compact?28:undefined});
     if(b.t==="table"){
       const cols=Math.max(...b.rows.map(r=>r.reduce((n,c)=>n+(c.span||1),0)));
       const W=9638, weights=b.w?.length===cols?b.w:Array(cols).fill(1), units=weights.reduce((a,x)=>a+x,0), WS=weights.map(x=>Math.floor(W*x/units)); WS[cols-1]+=W-WS.reduce((a,x)=>a+x,0);
       const grid=`<w:tblGrid>${WS.map(x=>`<w:gridCol w:w="${x}"/>`).join("")}</w:tblGrid>`;
       const bd=`<w:tblBorders>${["top","left","bottom","right","insideH","insideV"].map(s=>`<w:${s} w:val="single" w:sz="6" w:space="0" w:color="555555"/>`).join("")}</w:tblBorders>`;
-      return `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:jc w:val="center"/>${bd}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="75" w:type="dxa"/><w:left w:w="115" w:type="dxa"/><w:bottom w:w="75" w:type="dxa"/><w:right w:w="115" w:type="dxa"/></w:tblCellMar></w:tblPr>${grid}${b.rows.map(r=>`<w:tr>${r.map((c,ci)=>`<w:tc><w:tcPr><w:tcW w:w="${(()=>{const at=r.slice(0,ci).reduce((n,x)=>n+(x.span||1),0);return WS.slice(at,at+(c.span||1)).reduce((n,x)=>n+x,0);})()}" w:type="dxa"/>${c.span?`<w:gridSpan w:val="${c.span}"/>`:""}${c.label?`<w:shd w:val="clear" w:color="auto" w:fill="EEF2EA"/><w:vAlign w:val="center"/>`:""}${c.q?`<w:shd w:val="clear" w:color="auto" w:fill="E6F4EE"/>`:""}${c.opt?`<w:vAlign w:val="center"/>`:""}</w:tcPr>${wP(c.text||"",{bold:c.label||c.q,size:c.q?26:c.opt?22:20,align:(c.label||c.opt)?"center":undefined,spacing:0,pad:c.q?100:c.opt?80:c.tall?110:0})}</w:tc>`).join("")}</w:tr>`).join("")}</w:tbl><w:p/>`;
+      return `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:jc w:val="center"/>${bd}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="${b.compact?30:75}" w:type="dxa"/><w:left w:w="115" w:type="dxa"/><w:bottom w:w="${b.compact?30:75}" w:type="dxa"/><w:right w:w="115" w:type="dxa"/></w:tblCellMar></w:tblPr>${grid}${b.rows.map(r=>`<w:tr>${r.map((c,ci)=>`<w:tc><w:tcPr><w:tcW w:w="${(()=>{const at=r.slice(0,ci).reduce((n,x)=>n+(x.span||1),0);return WS.slice(at,at+(c.span||1)).reduce((n,x)=>n+x,0);})()}" w:type="dxa"/>${c.span?`<w:gridSpan w:val="${c.span}"/>`:""}${c.label?`<w:shd w:val="clear" w:color="auto" w:fill="EEF2EA"/><w:vAlign w:val="center"/>`:""}${c.q?`<w:shd w:val="clear" w:color="auto" w:fill="E6F4EE"/>`:""}${c.opt?`<w:vAlign w:val="center"/>`:""}</w:tcPr>${wP(c.text||"",{bold:c.label||c.q,size:b.compact?18:c.q?26:c.opt?22:20,align:(c.label||c.opt)?"center":undefined,spacing:0,compact:b.compact,pad:c.q?100:c.opt?80:c.tall?110:0})}</w:tc>`).join("")}</w:tr>`).join("")}</w:tbl>${b.compact?"":"<w:p/>"}`;
     }
     return "";
   }).join("");
