@@ -1584,7 +1584,7 @@ function ghDocView(blocks,key){
   let index=seen.get(rowKey);
   if(index===undefined){index=seen.get(mapKey)||0;seen.set(mapKey,index+1);seen.set(rowKey,index);}
   const id=JSON.stringify([label,index,c]);
-  return '<span class="gh-direct-cell" contenteditable="plaintext-only" tabindex="0" role="textbox" aria-multiline="true" data-gh-document="'+esc(key)+'" data-gh-cell="'+esc(id)+'" data-gh-b="'+b+'" data-gh-r="'+r+'" data-gh-c="'+c+'" aria-label="'+esc(label)+' 직접 수정">'+dcell(cell.text)+'</span>';
+  return ' class="gh-direct-cell" contenteditable="plaintext-only" tabindex="0" role="textbox" aria-multiline="true" data-gh-document="'+esc(key)+'" data-gh-cell="'+esc(id)+'" data-gh-b="'+b+'" data-gh-r="'+r+'" data-gh-c="'+c+'" aria-label="'+esc(label)+' 직접 수정"';
  });
 }
 document.addEventListener('click',e=>{
@@ -1756,7 +1756,7 @@ function blocksHTML(B,previewCell){  return B.map((b,bi)=>{
     if(b.t==="line") return `<hr class="d-line">`;
     if(b.t==="gap") return `<div class="d-gap"></div>`;
     if(b.t==="p") return `<p class="d-p${b.bold?" b":""}" style="padding-left:${(b.indent||0)*0.9}em">${esc(b.text)}</p>`;
-    if(b.t==="table") return `<table class="d-table">${b.w?`<colgroup>${b.w.map(x=>`<col style="width:${(100*x/b.w.reduce((a,y)=>a+y,0)).toFixed(1)}%">`).join("")}</colgroup>`:""}${b.rows.map((r,ri)=>`<tr>${r.map((c,ci)=>`<${c.label?"th":"td"}${c.span?` colspan="${c.span}"`:""}${c.q?' class="d-q"':c.opt?' class="d-opt"':c.tall?' class="d-tall"':""}>${previewCell&&!c.label?previewCell(c,bi,ri,ci,r[0]?.text):dcell(c.text)}</${c.label?"th":"td"}>`).join("")}</tr>`).join("")}</table>`;
+    if(b.t==="table") return `<table class="d-table">${b.w?`<colgroup>${b.w.map(x=>`<col style="width:${(100*x/b.w.reduce((a,y)=>a+y,0)).toFixed(1)}%">`).join("")}</colgroup>`:""}${b.rows.map((r,ri)=>`<tr>${r.map((c,ci)=>`<${c.label?"th":"td"}${c.span?` colspan="${c.span}"`:""}${previewCell&&!c.label?previewCell(c,bi,ri,ci,r[0]?.text):(c.q?' class="d-q"':c.opt?' class="d-opt"':c.tall?' class="d-tall"':"")}>${dcell(c.text)}</${c.label?"th":"td"}>`).join("")}</tr>`).join("")}</table>`;
     return "";
   }).join("");
 }
@@ -2523,13 +2523,12 @@ VIEWS.month=renderMonth;
 })();
 </script><script>refreshWork();</script>
 <style id="gh-direct-cells">
-#R .gh-direct-cell{display:block;min-height:1.4em;cursor:text;overflow-wrap:anywhere;white-space:pre-wrap}
+#R td.gh-direct-cell{cursor:text;overflow-wrap:anywhere}
 #R .gh-result-live{white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.5em;cursor:text}
 #R .gh-result-live:focus{outline:2px solid #4e8b79;outline-offset:-2px;background:#f5fbf7}
 #R .gh-live-restore{margin:5px 13px}
 #R .gh-live-restore[hidden]{display:none}
-#R .gh-direct-cell:hover{background:#f1f7f4}
-#R .gh-direct-cell:focus{outline:2px solid #4e8b79;outline-offset:2px;background:#f1f7f4}
+#R td.gh-direct-cell:focus{outline:0;background:inherit}
 #R .gh-direct-hint{font-size:12px;font-weight:600;color:#48645d}
 </style><style id="gh-work-guide-style">
 .gh-work-guide{margin:0 0 7px;color:#29433f}
