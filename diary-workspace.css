@@ -180,3 +180,8 @@ body.home-mode:has(.gh-tools) .gcols>section:nth-child(2) .qgrid>.qm{display:fle
 .ghd-sheet .ghd-direct-cell:hover,.ghd-sheet .ghd-direct-cell:focus{background:#eff7f3}
 .ghd-sheet .ghd-direct-cell:focus{outline:2px solid #4e8b79;outline-offset:1px}
 .ghd-sheet p>.ghd-direct-cell:empty::before{content:"상세 내용 직접 입력";color:#4d6470}
+
+.ghd .ghd-sheet label.ghd-sheet-tick{display:flex;align-items:center;justify-content:center;gap:5px;min-height:24px;margin:0;padding:1px 3px;font:inherit;font-weight:400;cursor:pointer}
+.ghd .ghd-sheet label.ghd-sheet-tick:hover{background:#eaf5ef}
+.ghd .ghd-sheet label.ghd-sheet-tick input{margin:0;width:15px;height:15px}
+.ghd .ghd-sheet .ghd-paper-head label.ghd-sheet-tick{font-size:.85rem}
