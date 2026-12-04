@@ -70,8 +70,6 @@ function controls(){
  const sels=[['a','상황',scene[data.topic]],['b','직원이 한 지원',tab[0]],['c','입주자의 반응',tab[1]],['d','다음 조치',tab[2]]];
  return '<div class="ghd-grid">'+input('date','일자','date')+input('staff','근무자 표기')+input('start','출근','time')+input('end','퇴근','time')+'</div>'+
  fx('work','time')+'<legend>업무사항</legend><div class="ghd-check">'+categories.map(n=>'<label><input type="checkbox" data-work value="'+esc(n)+'" '+(data.work.includes(n)?'checked':'')+'>'+n+'</label>').join('')+'</div>'+'</fieldset>'+
- fx('work','activity')+'<legend>입주자 개별 활동</legend>'+r.map((v,i)=>'<details><summary>'+v+'</summary><div class="ghd-check">'+[...new Set([...everyday,...optsFor(i,t)])].map(n=>'<label><input type="checkbox" data-act="'+i+'" value="'+esc(n)+'" '+((data.activity[i]||[]).includes(n)?'checked':'')+'>'+esc(n)+'</label>').join('')+'</div></details>').join('')+'</fieldset>'+
- fx('med')+'<legend>입주자 약물복용 확인</legend><p class="ghd-help">직원이 확인한 사실만 선택하세요. 빈칸은 자동으로 복용 처리되지 않습니다.</p>'+r.map((v,i)=>'<details><summary>'+v+'</summary><div class="ghd-grid">'+a.map((p,j)=>'<label>'+p+'<select data-med="'+i+'-'+j+'">'+sopt(['복용 확인','미복용','해당 없음','미확인'],data.med[i+'-'+j])+'</select></label>').join('')+'</div></details>').join('')+'</fieldset>'+
  fx('note')+'<legend>보고 및 전달사항</legend><label class="ghd-inline"><input type="checkbox" data-d="none" '+(data.none?'checked':'')+'> 특이사항 없음 (직접 확인한 경우)</label>'+text('note','전달 문구')+'</fieldset>'+
  fx('visitor')+'<legend>방문자</legend><label>방문 상태<select data-d="visitor">'+sopt(['방문자 있음','방문자 없음'],data.visitor)+'</select></label>'+(data.visitor==='방문자 있음'?text('visitorDetail','방문 목적·시간 등 필요한 내용'):'')+'</fieldset>';
 }
@@ -94,7 +92,9 @@ function update(){
   const bs=outputBlocks(), plain=window.GHBridge.blockHTML;
   const direct=b=>'<span class="ghd-direct-cell" role="textbox" aria-multiline="true" tabindex="0" contenteditable="plaintext-only" data-direct="'+esc(b.direct)+'" aria-label="'+esc(b.hint||'내용 직접 수정')+'">'+esc(b.text||'').replace(/\n/g,'<br>')+'</span>';
   const tick=(id,label,title,on)=>'<label class="ghd-sheet-tick"><input type="checkbox" data-tick="'+esc(id)+'" aria-label="'+esc(title)+'" '+(on?'checked':'')+'>'+esc(label)+'</label>';
-  const view=b=>b.ticks?'<div class="ghd-activity-ticks">'+b.ticks.map(x=>tick(x.id,x.label,x.title,x.on)).join('')+'</div>':b.tick?tick(b.tick.id,b.tick.label,b.tick.title,b.tick.on):direct(b);
+  const medChoices=[['','□','선택 안 함'],['복용 확인','✓','복용 확인'],['미복용','×','미복용'],['해당 없음','–','해당 없음'],['미확인','?','미확인']];
+  const medSelect=b=>'<select class="ghd-med-in-table" aria-label="'+esc(b.title)+'" data-med="'+esc(b.id)+'">'+medChoices.map(([value,mark,meaning])=>'<option value="'+value+'" label="'+esc(mark+' '+meaning)+'" '+(b.value===value?'selected':'')+'>'+mark+' '+meaning+'</option>').join('')+'</select>';
+  const view=b=>b.medPick?medSelect(b.medPick):b.ticks?'<div class="ghd-activity-ticks">'+b.ticks.map(x=>tick(x.id,x.label,x.title,x.on)).join('')+'</div>':b.tick?tick(b.tick.id,b.tick.label,b.tick.title,b.tick.on):direct(b);
   const parts=new Map(bs.filter(b=>b.field).map(b=>[b.field,b]));
   const head=bs.slice(0,2), tail=bs.filter(b=>b.t==='sign');
   o.innerHTML=plain(head,view)+from().fields.map(f=>{
@@ -139,7 +139,7 @@ function outputBlocks(){
   }else if(id==='med'){
    const parts=[tb([1.25,...rs.map(()=>1)],[
     [cell('구분',true),...rs.map(x=>cell(x,true))],
-    ...['아침','점심','저녁','취침 전'].map((x,j)=>[cell(x,true),...rs.map((_,i)=>({...cell(medMark[data.med[i+'-'+j]]||'□'),opt:1}))])
+    ...['아침','점심','저녁','취침 전'].map((x,j)=>[cell(x,true),...rs.map((n,i)=>{const id=i+'-'+j,value=data.med[id]||'';return {...cell(medMark[value]||'□'),opt:1,medPick:{id,value,title:n+' '+x+' 복용 상태'}};})])
    ]),pp('※ 복용 확인: ✓ / 미복용: × / 해당 없음: – / 미확인: ? (특이사항은 아래 기록)')];
    if(changed&&edits[id])parts.push(pp(edits[id]));pick(id,name,parts);
   }else if(id==='activity'){
@@ -294,7 +294,7 @@ function listen(el){
   if(d.link!==undefined&&view){view.fields[d.link].source=x.value;return;}
   if(d.work!==undefined){data.work=[...el.querySelectorAll('[data-work]:checked')].map(x=>x.value);update();return;}
   if(d.act!==undefined){data.activity[d.act]=[...el.querySelectorAll('[data-act="'+d.act+'"]:checked')].map(x=>x.value);update();return;}
-  if(d.med!==undefined){data.med[d.med]=x.value;update();return;}
+  if(d.med!==undefined){data.med[d.med]=x.value;update();el.querySelector('[data-med="'+CSS.escape(d.med)+'"]')?.focus({preventScroll:true});return;}
   if(d.d&&(x.type==='checkbox'||x.tagName==='SELECT')){const n=d.d;data[n]=n==='resident'?(x.value===''?null:+x.value):x.type==='checkbox'?x.checked:x.value;
     if(n==='topic'){for(const k of ['a','b','c','d'])data[k]='';render();}else if(n==='visitor')render();else update();return;}
   if(x.id==='ghd-select'){lib().selected=x.value;edits={};persist();render();return;}

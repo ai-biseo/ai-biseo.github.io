@@ -1559,7 +1559,7 @@ function ghTextEditing(key){return ghEditOpen.has(key);}
 function ghOutButton(key,action,name,open){
  return '<button type="button" class="btn gh-right-edit-button" data-gh-edit="'+action+'" data-gh-key="'+esc(key)+'"'+(open===undefined?'':' aria-expanded="'+open+'"')+'>'+name+'</button>';
 }
-function ghTextButtons(key){return ghOutButton(key,'focus','수정')+(ghTextDrafts.has(key)?ghOutButton(key,'text-reset','원본으로'):'');}
+function ghTextButtons(key){return ghOutButton(key,'focus','수정')+(ghTextDrafts.has(key)?ghOutButton(key,'text-reset','원래 결과로 되돌리기'):'');}
 function ghTextView(key,auto,preview,title,cls='out',channel){
  const current=ghResultText(key,auto);
  return '<div class="gh-result-live '+cls+'" contenteditable="plaintext-only" tabindex="0" role="textbox" aria-multiline="true" aria-label="'+esc(title)+'" data-gh-text="'+esc(key)+'"'+(channel===undefined?'':' data-gh-channel="'+channel+'"')+'>'+(ghTextDrafts.has(key)||!preview?esc(ghTextDrafts.has(key)?current:plain(auto)):preview)+'</div>';
@@ -1576,7 +1576,7 @@ function ghEditableBlocks(blocks,key){
  return blocks;
 }
 function ghDocLines(blocks){return blocks.filter(b=>b.t==='table').flatMap(b=>b.rows.map(r=>'['+r[0].text+'] '+r[1].text));}
-function ghDocButtons(key){return ghOutButton(key,'focus','수정');}
+function ghDocButtons(key){return ghOutButton(key,'focus','수정')+(ghDocumentDrafts.has(key)?ghOutButton(key,'doc-reset','원래 결과로 되돌리기'):'');}
 function ghDocView(blocks,key){
  const seen=new Map();
  return blocksHTML(blocks,(cell,b,r,c,label)=>{
@@ -1594,17 +1594,18 @@ document.addEventListener('click',e=>{
  if(act==='toggle'){if(ghEditOpen.has(k))ghEditOpen.delete(k);else ghEditOpen.add(k);}
  else {
   const drafts=act==='doc-reset'?ghDocumentDrafts:ghTextDrafts;
-  if(drafts.has(k)&&!window.confirm('직접 수정한 내용을 지우고 자동 작성 원본으로 되돌릴까요?'))return;
+  if(!drafts.has(k))return;
   drafts.delete(k);
  }
  RIGHT();
+ if(act==='doc-reset'||act==='text-reset'){toast('원래 결과로 되돌렸어요.');return;}
  const root=document.getElementById('R');
  const dest=ghEditOpen.has(k)?Array.from(root.querySelectorAll('[data-gh-text],[data-gh-document]')).find(x=>(x.dataset.ghText||x.dataset.ghDocument)===k):Array.from(root.querySelectorAll('[data-gh-edit="toggle"]')).find(x=>x.dataset.ghKey===k);
  dest?.focus({preventScroll:true});
 });
 document.addEventListener('input',e=>{
  const el=e.target;
- if(el.dataset.ghText!==undefined){const value=el.innerText.replace(/\u00a0/g,' ');ghTextDrafts.set(el.dataset.ghText,value);if(el.dataset.ghChannel!==undefined)W4[+el.dataset.ghChannel]=value;}
+ if(el.dataset.ghText!==undefined){const value=el.innerText.replace(/\u00a0/g,' ');ghTextDrafts.set(el.dataset.ghText,value);if(el.dataset.ghChannel!==undefined)W4[+el.dataset.ghChannel]=value;ghShowReset(el,el.dataset.ghText,'text-reset');}
  if(el.dataset.ghDocument!==undefined){const k=el.dataset.ghDocument;
   if(!ghDocumentDrafts.has(k))ghDocumentDrafts.set(k,new Map());
   const value=el.innerText.replace(/\u00a0/g," ");ghDocumentDrafts.get(k).set(el.dataset.ghCell,value);
@@ -1615,8 +1616,8 @@ document.addEventListener('input',e=>{
 });
 function ghShowReset(el,k,action){
  const root=el.closest('#R');if(!root)return;
- const toggle=Array.from(root.querySelectorAll('[data-gh-edit="toggle"]')).find(x=>x.dataset.ghKey===k);
- if(toggle&&!Array.from(root.querySelectorAll('[data-gh-edit="'+action+'"]')).some(x=>x.dataset.ghKey===k))toggle.insertAdjacentHTML('afterend',ghOutButton(k,action,'원본으로'));
+ const toggle=Array.from(root.querySelectorAll('[data-gh-edit="focus"]')).find(x=>x.dataset.ghKey===k);
+ if(toggle&&!Array.from(root.querySelectorAll('[data-gh-edit="'+action+'"]')).some(x=>x.dataset.ghKey===k))toggle.insertAdjacentHTML('afterend',ghOutButton(k,action,'원래 결과로 되돌리기'));
 }
 const workPrompts = new Map();
 const workPromptApps={gpt:['ChatGPT','https://chatgpt.com/'],gem:['제미나이','https://gemini.google.com/app'],cla:['Claude','https://claude.ai/new']};

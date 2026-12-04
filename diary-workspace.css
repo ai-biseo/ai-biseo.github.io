@@ -215,3 +215,6 @@ body:has(.ghd[data-mode="diary"]:not([hidden])){background:#edf4ee}
 .ghd[data-mode="diary"] .ghd-activity-ticks .ghd-sheet-tick{justify-content:flex-start;white-space:nowrap}
 @media(min-width:900px){.ghd[data-mode="diary"] .ghd-split{grid-template-columns:minmax(0,48%) minmax(0,1fr)}}
 @media(max-width:760px){.ghd[data-mode="diary"] .ghd-sheet{width:calc(100% - 14px);padding:10px}.ghd[data-mode="diary"] .ghd-preview-head{padding:8px}}
+
+.ghd .ghd-sheet select.ghd-med-in-table{width:100%;height:26px;max-width:110px;padding:1px 2px;font-size:.82em;color:#263331;cursor:pointer;border-color:#bccfc4}
+@media(max-width:520px){.ghd .ghd-sheet select.ghd-med-in-table{padding:0;font-size:10px}}
