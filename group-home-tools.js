@@ -22,10 +22,10 @@ const refRoute={'photo-cards':'work-original.html?v=20261201-80#photo','generato
 const link=(key,label,cl='')=>'<a class="gh-btn '+cl+'" href="'+(refRoute[key]||'#gh-'+key)+'">'+label+'</a>';
 const btn=(act,text,cls='')=>'<button class="gh-btn '+cls+'" type="button" data-gh="'+act+'">'+text+'</button>';
 const tabTone=k=>({ 'entry-progplan':'program','entry-program':'program',channel:'social',generator:'generator','photo-cards':'generator' }[k]||'project');
-function tabbar(key){return make('nav','<b>업무별 프로젝트</b><div>'+tabs.map(([n,k])=>link(k,n,'gh-tab-'+tabTone(k)+(key===k?' gh-sel':''))).join('')+'</div>','gh-tabs');}
+function tabbar(key){return make('nav','<b>업무별 메뉴</b><div><a class="gh-btn ghd-nav" href="#diary">업무일지 <small class="ghd-new">신규</small></a><span class="ghd-nav-note">우리 서식 등록 · 자동 채우기 · 결과 수정</span>'+tabs.map(([n,k])=>link(k,n,'gh-tab-'+tabTone(k)+(key===k?' gh-sel':''))).join('')+'</div>','gh-tabs');}
 function home(){
  const h=$('.ghome',app), columns=h?.querySelector('.gcols');
- if(!h||!columns||$('.gh-tabs',h))return;
+ if(location.hash==='#diary'||!h||!columns||$('.gh-tabs',h))return;
  columns.before(tabbar(''));
  const mid=columns.children[1],right=columns.children[2], rows=$('.gboard .bd',columns);
  const duplicate=rows?.querySelector('li:first-child:has([data-form="gongmun"])');
@@ -165,9 +165,9 @@ function hxSection(B){
  const tbl=(rows,ws,al,asChar)=>{ /* rows: [[{text,label,span,rs,skip}]] ws: 열 너비 */
   const rc=rows.length,cc=ws.length,RH=2600;
   const trs=rows.map((r,ri)=>{let ci=0;return '<hp:tr>'+r.map(c=>{while(c._at!=null&&ci<c._at)ci++;const sp=c.span||1,w=ws.slice(ci,ci+sp).reduce((a,x)=>a+x,0),rs=c.rs||1;
-   const x=`<hp:tc name="" header="0" hasMargin="1" protect="0" editable="0" dirty="0" borderFillIDRef="${c.label?3:2}"><hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="${c.label?'CENTER':'TOP'}" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">${P(c.text,{al:c.label||c.center?5:4,cp:c.label?(c.small?3:1):0})}</hp:subList><hp:cellAddr colAddr="${ci}" rowAddr="${ri}"/><hp:cellSpan colSpan="${sp}" rowSpan="${rs}"/><hp:cellSz width="${w}" height="${(c.h||RH)*rs}"/><hp:cellMargin left="567" right="567" top="425" bottom="425"/></hp:tc>`;ci+=sp;return x}).join('')+'</hp:tr>'}).join('');
+   const x=`<hp:tc name="" header="0" hasMargin="1" protect="0" editable="0" dirty="0" borderFillIDRef="${c.label?3:2}"><hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="${c.label?'CENTER':'TOP'}" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">${P(c.text,{al:c.label||c.center?5:3,cp:c.label?(c.small?3:1):0})}</hp:subList><hp:cellAddr colAddr="${ci}" rowAddr="${ri}"/><hp:cellSpan colSpan="${sp}" rowSpan="${rs}"/><hp:cellSz width="${w}" height="${(c.h||RH)*rs}"/><hp:cellMargin left="567" right="567" top="425" bottom="425"/></hp:tc>`;ci+=sp;return x}).join('')+'</hp:tr>'}).join('');
   const W=ws.reduce((a,x)=>a+x,0),H=rows.reduce((a,r)=>a+(r[0]&&r[0].h||RH),0);
-  return `<hp:p id="${pid++}" paraPrIDRef="${al||0}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="0"><hp:tbl id="${tid++}" zOrder="0" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="0" rowCnt="${rc}" colCnt="${cc}" cellSpacing="0" borderFillIDRef="2" noAdjust="0"><hp:sz width="${W}" widthRelTo="ABSOLUTE" height="${H}" heightRelTo="ABSOLUTE" protect="0"/><hp:pos treatAsChar="${asChar?1:0}" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/><hp:outMargin left="0" right="0" top="0" bottom="0"/><hp:inMargin left="567" right="567" top="425" bottom="425"/>${trs}</hp:tbl><hp:t/></hp:run></hp:p>`;
+  return `<hp:p id="${pid++}" paraPrIDRef="${al||0}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="0"><hp:tbl id="${tid++}" zOrder="0" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="0" rowCnt="${rc}" colCnt="${cc}" cellSpacing="0" borderFillIDRef="2" noAdjust="0"><hp:sz width="${W}" widthRelTo="ABSOLUTE" height="${H}" heightRelTo="ABSOLUTE" protect="0"/><hp:pos treatAsChar="${asChar?1:0}" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="${asChar?'LEFT':'CENTER'}" vertOffset="0" horzOffset="0"/><hp:outMargin left="0" right="0" top="0" bottom="0"/><hp:inMargin left="567" right="567" top="425" bottom="425"/>${trs}</hp:tbl><hp:t/></hp:run></hp:p>`;
  };
  const body=B.map(b=>{
   if(b.t==='title')return P(b.text,{al:1,cp:2})+P('');
@@ -181,8 +181,12 @@ function hxSection(B){
    const tw=b.w&&b.w.length===cols?b.w.reduce((a,x)=>a+x,0):cols;const ws=(b.w&&b.w.length===cols?b.w:Array(cols).fill(1)).map(x=>Math.floor(TW*x/tw)); if(cols===2&&b.w?.[0]===1&&b.w?.[1]===4)ws[0]=8504; ws[cols-1]=TW-ws.slice(0,-1).reduce((a,x)=>a+x,0);
    return tbl(b.rows.map(r=>r.map(c=>({text:c.label?c.text:String(c.text||'').replace(/^· /gm,'○ ').replace(/^- /gm,'  - '),label:c.label||c.q,span:c.span,center:c.opt}))),ws,0)}
   return '';}).join('');
- const sec=`<hp:p id="0" paraPrIDRef="0" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="0"><hp:secPr id="" textDirection="HORIZONTAL" spaceColumns="1134" tabStop="8000" tabStopVal="4000" tabStopUnit="HWPUNIT" outlineShapeIDRef="0" memoShapeIDRef="0" textVerticalWidthHead="0" masterPageCnt="0"><hp:grid lineGrid="0" charGrid="0" wonggojiFormat="0"/><hp:startNum pageStartsOn="BOTH" page="0" pic="0" tbl="0" equation="0"/><hp:visibility hideFirstHeader="0" hideFirstFooter="0" hideFirstMasterPage="0" border="SHOW_ALL" fill="SHOW_ALL" hideFirstPageNum="0" hideFirstEmptyLine="0" showLineNumber="0"/><hp:lineNumberShape restartType="0" countBy="0" distance="0" startNumber="0"/><hp:pagePr landscape="WIDELY" width="59528" height="84186" gutterType="LEFT_ONLY"><hp:margin header="2834" footer="2834" gutter="0" left="${HX_SIDE}" right="${HX_SIDE}" top="5669" bottom="4252"/></hp:pagePr><hp:pageBorderFill type="BOTH" borderFillIDRef="1" textBorder="PAPER" headerInside="0" footerInside="0" fillArea="PAPER"><hp:offset left="1417" right="1417" top="1417" bottom="1417"/></hp:pageBorderFill></hp:secPr><hp:t/></hp:run></hp:p>`;
- return `<?xml version="1.0" encoding="UTF-8" standalone="yes" ?><hs:sec ${HXNS}>${sec}${body}</hs:sec>`;
+ // Keep the native section controls and line geometry so Hancom applies the page setup.
+ const native=H['Contents/section0.xml'].trim();
+ const sec=native.replace(/<hp:margin(?=\s)[^>]*\/>/, '<hp:margin header="2834" footer="2834" gutter="0" left="5669" right="5669" top="5669" bottom="5669"/>')
+   .replace('outlineShapeIDRef="1"','outlineShapeIDRef="0"')
+   .replace(/horzsize="42520"/g,String(TW).replace(/^(\d+)$/,'horzsize="$1"'));
+ return sec.replace(/<\/hs:sec>\s*$/,body+'</hs:sec>');
 }
 function structure(node,label){
  const blocks=[];
@@ -215,25 +219,24 @@ function structure(node,label){
 }
 function structuredPDF(name,blocks){
  const w=window.open('','_blank');if(!w)throw Error('popup blocked');
- const style='@page{size:A4;margin:15mm}body{font:12pt "Malgun Gothic","Noto Sans KR",sans-serif;color:#111}.d-title{text-align:center}.d-table{width:100%;border-collapse:collapse}.d-table td,.d-table th,.d-appr td,.d-appr th{border:1px solid #555;padding:6px;white-space:pre-wrap;overflow-wrap:anywhere}.d-table th,.d-appr th{background:#eef2ea}.d-appr{margin:0 0 8px auto;border-collapse:collapse}.d-appr td{min-width:50px;height:32px}.d-sign{text-align:right}.d-p{white-space:pre-wrap}.d-center{text-align:center}tr{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}';
+ const style='@page{size:A4;margin:20mm}body{margin:0;font:11pt "Malgun Gothic","Noto Sans KR",sans-serif;color:#111}.d-title{text-align:center}.d-table{width:100%;border-collapse:collapse}.d-table td,.d-table th,.d-appr td,.d-appr th{border:1px solid #555;padding:6px;white-space:pre-wrap;overflow-wrap:anywhere}.d-table th,.d-appr th{background:#eef2ea}.d-appr{margin:0 0 8px auto;border-collapse:collapse}.d-appr td{min-width:50px;height:32px}.d-sign{text-align:right}.d-p{white-space:pre-wrap}.d-center{text-align:center}tr{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}';
  w.document.write('<!doctype html><html lang="ko"><meta charset="utf-8"><title>'+esc(name)+'</title><style>'+style+'</style><body>'+B.blockHTML(blocks)+'</body></html>');w.document.close();
  setTimeout(()=>w.print(),420);
 }
-function hwpx(text){
- const pp=text.split('\n').map((l,i)=>'<hp:p id="'+(i+2)+'" paraPrIDRef="0" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="0"><hp:t>'+esc(l.replace(/[\u0000-\u0008\u000b-\u001f]/g,''))+'</hp:t></hp:run></hp:p>').join('');
- return B.zip(Object.entries(H).map(([file,x])=>[file,file==='Contents/section0.xml'?x.replace(/(<hp:margin[^>]*?)left="8504" right="8504"/,'$1left="5669" right="5669"').replace('</hs:sec>',pp+'</hs:sec>'):x]));
-}
+function hwpxBlocks(bs){return B.zip(Object.entries(H).map(([f,x])=>[f,f==='Contents/section0.xml'?hxSection(bs):f==='Contents/header.xml'?hxHeader():x]));}
+B.hwpxBlocks=hwpxBlocks;
+function hwpx(text){return hwpxBlocks(text.split('\n').map(line=>({t:'p',text:line})));}
 function pdf(text){
  const can=document.createElement('canvas');can.width=1240;can.height=1754;const ctx=can.getContext('2d'), lines=[];
  const font='28px "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
  ctx.font=font;
  for(const l of text.split('\n')){
-  let z='';for(const ch of Array.from(l)){if(z&&ctx.measureText(z+ch).width>1074){lines.push(z);z=ch;}else z+=ch;}lines.push(z);
+  let z='';for(const ch of Array.from(l)){if(z&&ctx.measureText(z+ch).width>1004){lines.push(z);z=ch;}else z+=ch;}lines.push(z);
  }
  const images=[];
- for(let off=0;off<lines.length;off+=39){
+ for(let off=0;off<lines.length;off+=37){
   ctx.fillStyle='#fff';ctx.fillRect(0,0,1240,1754);ctx.font=font;ctx.fillStyle='#162b25';ctx.textBaseline='top';
-  lines.slice(off,off+39).forEach((l,i)=>ctx.fillText(l,84,86+i*40));
+  lines.slice(off,off+37).forEach((l,i)=>ctx.fillText(l,118,118+i*40));
   images.push(Uint8Array.from(atob(can.toDataURL('image/jpeg',.91).split(',')[1]),c=>c.charCodeAt(0)));
  }
  const enc=new TextEncoder(), a=[], offsets=[0];let size=0;
@@ -426,13 +429,19 @@ function project(key){
  right.firstElementChild.textContent='프로젝트에 넣을 자료';
  const bar=make('div',btn('instr','지침','gh-mint')+btn('first','첫 대화')+btn('sources','첨부 자료'),'gh-headrow');
  const out=make('pre','','gh-output');
- right.append(bar,actions(true,()=>out.textContent,null,false),make('p','위의 AI 버튼은 새 채팅을 열어요. 만든 프로젝트에 넣으려면 복사 버튼을 누른 다음, 해당 프로젝트를 직접 열어 붙여 넣으세요.','gh-guide-note'),out);
+ const edits={}, editBox=make('textarea','','ghd-project-input');editBox.hidden=true;editBox.rows=10;editBox.setAttribute('aria-label','지침·첫 대화 문구 수정');
+ const editBtn=make('button','문구 수정','ghd-project-edit');editBtn.type='button';
+ const applyBtn=make('button','수정 적용','ghd-project-edit');applyBtn.type='button';applyBtn.hidden=true;
+ editBtn.onclick=()=>{editBox.hidden=false;applyBtn.hidden=false;editBox.value=out.textContent;editBox.focus();};
+ applyBtn.onclick=()=>{edits[mode]=editBox.value;out.textContent=editBox.value;editBox.hidden=true;applyBtn.hidden=true;};
+ right.append(bar,editBtn,editBox,applyBtn,actions(true,()=>out.textContent,null,false),make('p','위의 AI 버튼은 새 채팅을 열어요. 만든 프로젝트에 넣으려면 복사 버튼을 누른 다음, 해당 프로젝트를 직접 열어 붙여 넣으세요.','gh-guide-note'),out);
  let mode='instr';
  function update(){const list=readLines(labels,st);const scope= list.length?'\n\n[이번 사업 정보]\n'+list.join('\n'):'';
   out.textContent=mode==='sources'?'첨부할 자료 · '+d[0]+'\n\n'+d[2].split(' / ').map((x,i)=>(i+1)+'. '+x).join('\n')+'\n\n실명, 주민번호, 진단명, 상담일지 원본이나 동의 없는 사진은 첨부하지 않는다.':mode==='first'?'공동생활가정의 '+d[0]+'를 만들려고 해.\n저장된 프로젝트 지침과 첨부한 빈 서식을 먼저 읽어 줘.\n'+d[3]+'\n이미 전달한 것은 다시 묻지 말고 비어 있는 부분만 [확인 필요]로 표시해 줘.'+scope:
   '# 공동생활가정 '+d[0]+' 작성 지침\n\n## 서식과 역할\n너는 공동생활가정의 실무 문서를 작성하는 보조자다. 해당 문서만 작성하고, 첨부한 기관 빈 서식의 항목·순서·표를 그대로 따른다.\n\n## 작성 기준\n'+d[1]+'\n\n## 작업 순서\n1. 첨부 자료에서 확정 정보와 빠진 정보를 구분한다.\n2. 확인이 필요한 날짜·수치·근거만 묻는다.\n3. 본문 초안을 작성하고 근거 자료를 명시한다.\n4. 숫자·계산식·기관명·오탈자를 확인할 항목으로 나눈다.\n\n## 보호 원칙\n확인되지 않은 숫자나 활동을 꾸며내지 않는다. 실명, 연락처, 진단명, 건강정보를 사용하지 않는다.'+scope;
+  if(Object.hasOwn(edits,mode))out.textContent=edits[mode];
  }
- function setMode(target){mode=target;for(const p of bar.children){const active=p.dataset.gh===target;p.classList.toggle('gh-mint',active);p.setAttribute('aria-pressed',String(active));}update();}
+ function setMode(target){editBox.hidden=true;applyBtn.hidden=true;editBtn.hidden=target==='sources';mode=target;for(const p of bar.children){const active=p.dataset.gh===target;p.classList.toggle('gh-mint',active);p.setAttribute('aria-pressed',String(active));}update();}
  bar.addEventListener('click',e=>{const b=e.target.closest('[data-gh]');if(b)setMode(b.dataset.gh);});
  left.addEventListener('click',e=>{const b=e.target.closest('[data-gh-project]');if(b){setMode(b.dataset.ghProject);bar.querySelector('[data-gh="'+b.dataset.ghProject+'"]')?.focus({preventScroll:true});if(innerWidth<=770)right.scrollIntoView({block:'start'});}});
  setupInputs(box,labels,st,()=>['동네 장보기 연습 (가상 예시)','10월 중 1회 (가상)','이용자 4명 (가상)','이용자가 원하는 역할을 고르는 활동'],update);update();

@@ -2,8 +2,10 @@
 <html lang="ko">
 <head>
 <link rel="stylesheet" href="group-home-tools.css?v=20261130-73">
+<link rel="stylesheet" href="diary-workspace.css?v=20261204-2">
+<script src="diary-workspace.js?v=20261204-1"></script>
 <script defer src="group-home-data.js?v=20261130-1"></script>
-<script defer src="group-home-tools.js?v=20261201-80"></script>
+<script defer src="group-home-tools.js?v=20261204-2"></script>
 
 <link rel="stylesheet" id="group-home-shared-frame" href="group-home-layout.css?v=20261130-56">
 
@@ -1084,7 +1086,7 @@ details.plan-more .aibar{border-style:dashed}
 <div class="wrap">
   <header class="gnb"><div class="gnb-in">
     <button type="button" class="gnb-logo" data-gn="home" aria-label="처음 화면으로"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 14c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z"/></svg><span><b>한국장애인공동생활가정</b></span></button>
-    <nav aria-label="주 메뉴"><button type="button" data-gn="forms">서식 자료실</button><button type="button" data-gn="c-msg">문자·소통</button><button type="button" data-gn="donate">후원 관리</button><button type="button" data-gn="c-promo">홍보·안내</button><button type="button" data-gn="c-life">프로그램·생활</button><button type="button" data-gn="fridge">식단·요리</button><button type="button" data-gn="help">이용 안내</button></nav><button type="button" class="gnb-prof" id="gnb-prof" data-prof></button>
+    <nav aria-label="주 메뉴"><button type="button" class="ghd-nav" data-gn="diary">업무일지 <small class="ghd-new">신규</small></button><span class="ghd-nav-note">우리 서식 등록 · 자동 채우기 · 결과 수정</span><button type="button" data-gn="forms">서식 자료실</button><button type="button" data-gn="c-msg">문자·소통</button><button type="button" data-gn="donate">후원 관리</button><button type="button" data-gn="c-promo">홍보·안내</button><button type="button" data-gn="c-life">프로그램·생활</button><button type="button" data-gn="fridge">식단·요리</button><button type="button" data-gn="help">이용 안내</button></nav><button type="button" class="gnb-prof" id="gnb-prof" data-prof></button>
   </div></header>
   <header class="hero2" title="처음 화면으로" role="link" tabindex="0">
     <div class="hero-txt"><p class="brand">오늘두AI · 이서정 강사</p>
@@ -1808,11 +1810,11 @@ function fridgeResults(){
     </article>`;}).join("");
 }
 function renderFridge(){
-  app.innerHTML = `<div class="fade cat-life" style="display:flex;flex-direction:column;gap:18px">
+  app.innerHTML = `<div class="fade cat-life gh-fridge-page">
     <button class="back b3d" type="button" data-home>← 처음으로</button>
     <div class="page-head" style="--cc-soft:var(--c-fridge);--cc-deep:var(--c-fridge-deep)"><div class="fridge-hero"><svg class="fridge-img" viewBox="0 0 80 110" aria-hidden="true"><rect x="8" y="6" width="64" height="98" rx="16" fill="#BDE6FF" stroke="#4A3F5C" stroke-width="3"/><line x1="8" y1="44" x2="72" y2="44" stroke="#4A3F5C" stroke-width="3"/><rect x="58" y="16" width="5" height="18" rx="2.5" fill="#4A3F5C"/><rect x="58" y="54" width="5" height="24" rx="2.5" fill="#4A3F5C"/><circle cx="27" cy="66" r="4.2" fill="#4A3F5C"/><circle cx="45" cy="66" r="4.2" fill="#4A3F5C"/><circle cx="28.4" cy="64.6" r="1.4" fill="#fff"/><circle cx="46.4" cy="64.6" r="1.4" fill="#fff"/><ellipse cx="20" cy="75" rx="5" ry="3" fill="#FFB3C1"/><ellipse cx="52" cy="75" rx="5" ry="3" fill="#FFB3C1"/><path d="M31 75 q5 5 10 0" fill="none" stroke="#4A3F5C" stroke-width="2.6" stroke-linecap="round"/><circle cx="22" cy="24" r="6" fill="#FFD95A" stroke="#4A3F5C" stroke-width="2"/><rect x="33" y="18" width="11" height="11" rx="3" fill="#FFB3C1" stroke="#4A3F5C" stroke-width="2"/><rect x="18" y="104" width="8" height="5" rx="2" fill="#4A3F5C"/><rect x="54" y="104" width="8" height="5" rx="2" fill="#4A3F5C"/></svg><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><p class="label">식단·간식</p><h2>냉장고 요리 도우미 <button type="button" class="man-link" data-man="fridge">📘 사용법</button></h2></div></div>
       <p>냉장고에 있는 재료를 고르면 만들 수 있는 메뉴와 레시피가 바로 나와요.</p></div>
-    <section class="card">
+    <div class="gh-fridge-layout"><section class="card gh-fridge-input">
       <h3 class="step-title"><b>1</b>무엇을 만들까요?</h3>
       <div class="chips">${[["meal","🍚 식사"],["snack","🍪 간식"],["all","식사·간식 모두"]].map(([k,l])=>
         `<label class="chip"><input type="radio" name="ftype" id="ftype-${k}" value="${k}" data-ftype ${fr.type===k?"checked":""}><span>${l}</span></label>`).join("")}</div>
@@ -1828,12 +1830,24 @@ function renderFridge(){
       <div class="field"><label for="favoid">피할 재료 <small>(선택, 음식 이름만)</small></label>
         <input id="favoid" type="text" placeholder="예: 돼지고기, 우유" value="${esc(fr.avoid)}"></div>
     </section>
-    <section class="sec" aria-labelledby="fr-title"><h2 class="sec-title" id="fr-title">추천 메뉴</h2>
-      <div id="fresults" class="list">${fridgeResults()}</div></section>
+    <section class="sec gh-fridge-menu" id="gh-fridge-menu" aria-labelledby="fr-title" tabindex="-1">
+      <div class="gh-fridge-menu-title"><h2 class="sec-title" id="fr-title">추천 메뉴</h2><span id="gh-fridge-count" class="gh-fridge-count" role="status"></span></div>
+      <p id="gh-fridge-selected" class="gh-fridge-selected"></p>
+      <div class="gh-fridge-scroll"><div id="fresults" class="list">${fridgeResults()}</div></div></section></div>
+    <div class="gh-fridge-jump" id="gh-fridge-jump" hidden><button type="button" class="btn b3d" data-fridge-menu>추천 메뉴 보기 <span id="gh-fridge-mobile-count"></span> ↓</button></div>
     <p class="note"><b>알아두면 좋아요</b> · 레시피는 4~5인분 기준 참고용이에요. 씹거나 삼키기 어려운 분이 계시면 재료를 잘게 썰거나 부드럽게 익혀주세요. 알레르기가 있는 재료는 '피할 재료'에 적어주세요.</p>
   </div>`;
+  updateFridgeSummary();
 }
-function refreshFridge(){ const el=document.getElementById("fresults"); if(el) el.innerHTML = fridgeResults(); }
+function updateFridgeSummary(){
+  const label=document.getElementById("gh-fridge-count"); if(!label)return;
+  const {have,list}=fridgeMatches(), names=[...have], state=have.size?list.length+"가지":""; label.textContent=state;
+  document.getElementById("gh-fridge-mobile-count").textContent=state;
+  const picks=document.getElementById("gh-fridge-selected");
+  picks.textContent=names.length?"선택 재료 · "+names.slice(0,7).join(", ")+(names.length>7?" 외 "+(names.length-7)+"가지":""):"재료를 고르면 바로 바뀌어요.";
+  document.getElementById("gh-fridge-jump").hidden=!have.size;
+}
+function refreshFridge(){ const el=document.getElementById("fresults"); if(el){el.innerHTML=fridgeResults(); updateFridgeSummary();} }
 
 /* ================= 우리 시설 정보 ================= */
 let PROF = (()=>{ try{ return JSON.parse(localStorage.getItem("aibox-prof")||"null")||{}; }catch(e){ return {}; } })();
@@ -2876,16 +2890,16 @@ function blocksDocx(B){
     if(b.t==="p") return wP(b.text,{bold:b.bold,size:22,indent:b.indent});
     if(b.t==="table"){
       const cols=Math.max(...b.rows.map(r=>r.reduce((n,c)=>n+(c.span||1),0)));
-      const W=9000, cw=Math.floor(W/cols), WS=b.w&&b.w.length===cols?(()=>{ const t=b.w.reduce((a,x)=>a+x,0); return b.w.map(x=>Math.floor(W*x/t)); })():null;
-      const grid=`<w:tblGrid>${(WS||Array(cols).fill(cw)).map(x=>`<w:gridCol w:w="${x}"/>`).join("")}</w:tblGrid>`;
+      const W=9638, weights=b.w?.length===cols?b.w:Array(cols).fill(1), units=weights.reduce((a,x)=>a+x,0), WS=weights.map(x=>Math.floor(W*x/units)); WS[cols-1]+=W-WS.reduce((a,x)=>a+x,0);
+      const grid=`<w:tblGrid>${WS.map(x=>`<w:gridCol w:w="${x}"/>`).join("")}</w:tblGrid>`;
       const bd=`<w:tblBorders>${["top","left","bottom","right","insideH","insideV"].map(s=>`<w:${s} w:val="single" w:sz="6" w:space="0" w:color="555555"/>`).join("")}</w:tblBorders>`;
-      return `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/>${bd}<w:tblLayout w:type="fixed"/></w:tblPr>${grid}${b.rows.map(r=>`<w:tr>${r.map((c,ci)=>`<w:tc><w:tcPr><w:tcW w:w="${WS&&!c.span?WS[ci]:cw*(c.span||1)}" w:type="dxa"/>${c.span?`<w:gridSpan w:val="${c.span}"/>`:""}${c.label?`<w:shd w:val="clear" w:color="auto" w:fill="EEF2EA"/><w:vAlign w:val="center"/>`:""}${c.q?`<w:shd w:val="clear" w:color="auto" w:fill="E6F4EE"/>`:""}${c.opt?`<w:vAlign w:val="center"/>`:""}</w:tcPr>${wP(c.text||"",{bold:c.label||c.q,size:c.q?26:c.opt?22:20,align:(c.label||c.opt)?"center":undefined,spacing:0,pad:c.q?100:c.opt?80:c.tall?110:0})}</w:tc>`).join("")}</w:tr>`).join("")}</w:tbl><w:p/>`;
+      return `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:jc w:val="center"/>${bd}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="75" w:type="dxa"/><w:left w:w="115" w:type="dxa"/><w:bottom w:w="75" w:type="dxa"/><w:right w:w="115" w:type="dxa"/></w:tblCellMar></w:tblPr>${grid}${b.rows.map(r=>`<w:tr>${r.map((c,ci)=>`<w:tc><w:tcPr><w:tcW w:w="${(()=>{const at=r.slice(0,ci).reduce((n,x)=>n+(x.span||1),0);return WS.slice(at,at+(c.span||1)).reduce((n,x)=>n+x,0);})()}" w:type="dxa"/>${c.span?`<w:gridSpan w:val="${c.span}"/>`:""}${c.label?`<w:shd w:val="clear" w:color="auto" w:fill="EEF2EA"/><w:vAlign w:val="center"/>`:""}${c.q?`<w:shd w:val="clear" w:color="auto" w:fill="E6F4EE"/>`:""}${c.opt?`<w:vAlign w:val="center"/>`:""}</w:tcPr>${wP(c.text||"",{bold:c.label||c.q,size:c.q?26:c.opt?22:20,align:(c.label||c.opt)?"center":undefined,spacing:0,pad:c.q?100:c.opt?80:c.tall?110:0})}</w:tc>`).join("")}</w:tr>`).join("")}</w:tbl><w:p/>`;
     }
     return "";
   }).join("");
 }
 function docxFiles(bodyXml){
-  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${bodyXml}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1418" w:bottom="1418" w:left="1418" w:header="851" w:footer="992" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${bodyXml}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   return {
     "[Content_Types].xml":`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`,
     "_rels/.rels":`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`,
@@ -4080,7 +4094,7 @@ async function pdfLabels(file){
     await new Promise((res,rej)=>{ const s=document.createElement("script"); s.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"; s.onload=res; s.onerror=rej; document.head.appendChild(s); });
     pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
   }
-  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise, labels=[];
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false,enableXfa:false}).promise, labels=[];
   for(let p=1;p<=Math.min(pdf.numPages,5);p++){
     const tc=await (await pdf.getPage(p)).getTextContent();
     tc.items.map(i=>i.str.trim()).filter(s=>isLabel(s)&&s.length>=2&&s.length<=15).forEach(s=>{ const l=cleanLabel(s); if(!labels.includes(l)) labels.push(l); });
@@ -5644,11 +5658,12 @@ function route(){
   const gp=document.getElementById("gnb-prof"); if(gp){ gp.classList.toggle("set",!!PROF.name); gp.innerHTML=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>${PROF.name?esc(PROF.name):"우리 시설 정보 등록"}`; gp.title=PROF.name?"우리 시설 정보 바꾸기":"한 번 등록하면 모든 서식에 자동으로 들어가요"; }
   const h = (location.hash||"").replace("#","");
   current = null; curForm = null;
-  const isHome = !(/^(t-|c-|form-)/.test(h) || ["fridge","forms","upload","month","help","make","rec"].includes(h) || h.startsWith("manual"));
+  const isHome = !(/^(t-|c-|form-)/.test(h) || ["diary","fridge","forms","upload","month","help","make","rec"].includes(h) || h.startsWith("manual"));
   document.body.classList.toggle("home-mode", isHome);
   if(h.startsWith("t-") && BY[h.slice(2)]){ current = BY[h.slice(2)]; renderTask(current); }
   else if(h.startsWith("c-") && CATS[h.slice(2)]){ renderCat(h.slice(2)); }
   else if(h==="fridge"){ renderFridge(); }
+  else if(h==="diary"){ window.GHDiary.mount(); }
   else if(h==="forms"){ renderForms(); }
   else if(h.startsWith("form-") && FBY[h.slice(5)]){ curForm=FBY[h.slice(5)]; renderForm(curForm); }
   else if(h==="upload"){ renderUpload(); }
@@ -5689,6 +5704,9 @@ app.addEventListener("click",e=>{
   const o = e.target.closest("[data-open]"); if(o){ go("t-"+o.dataset.open); return; }
   const c = e.target.closest("[data-catopen]"); if(c){ go("c-"+c.dataset.catopen); return; }
   if(e.target.closest("[data-fridge]")){ go("fridge"); return; }
+  if(e.target.closest("[data-fridge-menu]")){
+    const box=document.getElementById("gh-fridge-menu"); if(box){box.focus({preventScroll:true});box.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"start"});} return;
+  }
   const gt = e.target.closest("[data-goto]"); if(gt){ go(gt.dataset.goto); return; }
   const fm = e.target.closest("[data-form]"); if(fm){ go("form-"+fm.dataset.form); return; }
   const bl = e.target.closest("[data-blank]");
@@ -5903,6 +5921,15 @@ window.addEventListener("hashchange",route);
 window.addEventListener("popstate",route);
 /* Register document exporters for the additive UI. */
 window.GHBridge={
+ parse:parseTemplate,
+ openPDF:async file=>{ if(!window.pdfjsLib){await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";s.onload=res;s.onerror=rej;document.head.appendChild(s)});pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";}
+  return pdfjsLib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false,enableXfa:false}).promise;},
+ fieldOptions:id=>FBY[id]?.fields.map(f=>[f.k,f.label])||[],
+ prompt:()=>curForm?(curForm.kind==="aidoc"?adPrompt(curForm,getF(curForm)):formPrompt(curForm,getF(curForm))):"",
+ nativeTemplate:async (file,vals)=>{const a=await parseTemplate(file);if(a.mode!=="same")throw Error("원본 양식으로 저장할 수 없는 파일입니다.");a.fields.forEach((f,i)=>{f.value=vals[i]||""});const keep=up;up=a;try{return await buildFilled()}finally{up=keep;}},
+
+ match:(id,label)=>FBY[id]?matchKey(FBY[id],label):"",
+ snapshot:()=>{if(!curForm)return {};const v=getF(curForm);return Object.fromEntries(curForm.fields.map(f=>[f.k,fv(curForm,v,f.k)||""]));},
  form:id=>FBY[id],
  blocks:(f,v)=>docBlocks(f,v),
  blockHTML:blocksHTML,
@@ -5927,6 +5954,8 @@ window.GHBridge={
   if(b){b.click();return true;}return false;
  }
 };
+const diaryLegacyRender=renderForm;
+renderForm=function(f){ const result=diaryLegacyRender(f); window.GHDiary?.mount(f.id,f.fields); return result; };
 route();
 })();
 </script>
