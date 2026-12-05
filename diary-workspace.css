@@ -256,3 +256,7 @@ body:has(.ghd[data-mode="diary"]:not([hidden])){background:#edf4ee}
 .ghd .ghd-activity-person-head button[aria-expanded="true"] svg{transform:rotate(180deg)}
 .ghd .ghd-person-activity-options{margin:5px 0 7px;padding:6px 8px;border:1px solid #d8e4dc;border-radius:6px;background:#fff}
 .ghd .ghd-person-activity-options[hidden]{display:none}
+
+.ghd .ghd-quick-row [data-do="undo-activity-person"]{background:#e3f3e8;border-color:#a9cdb6;color:#214d36}
+.ghd .ghd-activity-detail{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin-top:8px}
+.ghd .ghd-activity-detail input{width:min(100%,12rem)}
