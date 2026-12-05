@@ -267,3 +267,6 @@ body:has(.ghd[data-mode="diary"]:not([hidden])){background:#edf4ee}
 .ghd .ghd-roster-mirror-head button{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;width:min(100%,12rem);text-align:left}
 .ghd [data-resident-panel][aria-expanded="true"] svg{transform:rotate(180deg)}
 .ghd [data-resident-label]{overflow-wrap:anywhere}
+
+.ghd .ghd-sheet .ghd-activity-selected{color:#205b3d;font-weight:750}
+.ghd .ghd-sheet .ghd-activity-preview-details{margin-top:5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
