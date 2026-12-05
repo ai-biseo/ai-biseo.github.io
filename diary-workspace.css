@@ -248,7 +248,9 @@ body:has(.ghd[data-mode="diary"]:not([hidden])){background:#edf4ee}
 .ghd .ghd-quick-row [data-work-undo],.ghd .ghd-quick-hidden [data-quick-show]{background:#e3f3e8;border-color:#a9cdb6;color:#214d36}
 
 .ghd .ghd-resident-row{min-width:0}
-.ghd .ghd-resident-row.has-name{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:6px}
-.ghd .ghd-resident-name{display:flex;gap:4px;align-items:center;min-width:0;align-self:start}
-.ghd .ghd-resident-name label{margin:0;font-size:.81rem;white-space:nowrap}
-.ghd .ghd-resident-name input{min-width:0;width:100%;margin:0;padding:5px 6px;min-height:32px;font-size:.85rem}
+ .ghd .ghd-activity-person{min-width:0}
+.ghd .ghd-activity-person-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+.ghd .ghd-activity-person-head input{min-width:0;width:100%;margin:0;padding:5px 8px;min-height:34px}
+.ghd .ghd-activity-person-head button{min-height:34px;padding:4px 10px;white-space:nowrap}
+.ghd .ghd-person-activity-options{margin:5px 0 7px;padding:6px 8px;border:1px solid #d8e4dc;border-radius:6px;background:#fff}
+.ghd .ghd-person-activity-options[hidden]{display:none}
