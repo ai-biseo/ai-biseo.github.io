@@ -42,7 +42,17 @@ const vault=()=>new Promise((resolve,reject)=>{const x=indexedDB.open('gh-diary-
 async function vaultFile(id,file){const d=await vault();return new Promise((resolve,reject)=>{const t=d.transaction('files',file?'readwrite':'readonly');const a=file?t.objectStore('files').put(file,id):t.objectStore('files').get(id);t.oncomplete=()=>{d.close();resolve(a.result)};t.onerror=()=>{d.close();reject(t.error)};});}
 const blank=()=>({date:'',staff:'',start:'',end:'',work:[],workNote:'',activity:{},med:{},resident:null,topic:'',a:'',b:'',c:'',d:'',memo:'',note:'',none:false,visitor:'',visitorDetail:'',extra:{}});
 const sourceGroup=f=>f.id===f.source&&['work','med','activity'].includes(f.id);
-const templateFields=()=>from()?.fields?.filter(f=>active!=='diary'||!f.hidden||sourceGroup(f))||[];
+const shownFields=()=>from()?.fields?.filter(f=>active!=='diary'||!f.retiredUnlistedDiaryField)||[];
+const templateFields=()=>shownFields().filter(f=>active!=='diary'||!f.hidden||sourceGroup(f));
+function hideUnlistedDiaryField(){
+ const t=from();
+ if(!t||t.unlistedDiaryFieldChecked)return;
+ const unwanted=t.fields.filter(f=>!f.source&&!B.some(x=>x.id===f.id)&&String(f.label||'').trim()==='사무어부');
+ if(!unwanted.length)return;
+ unwanted.forEach(f=>{f.retiredUnlistedDiaryField=true;});
+ t.unlistedDiaryFieldChecked=true;
+ persist();
+}
 const hiddenWork=()=>from()?.hiddenWork||[];
 const displayedWork=()=>categories.filter(n=>!hiddenWork().includes(n));
 const pickOptions={work:categories,med:medTimes,activity:[...new Set(residentOptions.flat())]};
@@ -94,7 +104,7 @@ function controls(){
  const visitor=()=>'<label>방문 상태<select data-d="visitor">'+sopt(['방문자 있음','방문자 없음'],data.visitor)+'</select></label>'+(data.visitor==='방문자 있음'?text('visitorDetail','방문 목적·시간 등 필요한 내용'):'');
  const contents={work,med,activity,note,visitor};
  return '<div class="ghd-grid">'+input('date','일자','date') +input('staff','근무자')+'</div>'+
- from().fields.map(f=>{
+ shownFields().map(f=>{
    if(f.hidden&&!sourceGroup(f))return '<div class="ghd-quick-hidden"><span>'+esc(f.label)+' (서식에서 뺌)</span>'+atSection('quick-show',f,'항목 되돌리기')+'</div>';
    const body=f.source===f.id&&contents[f.id]?contents[f.id]():!f.source?'<label>항목 내용'+(f.opts?.length?'<select data-extra="'+esc(f.id)+'">'+sopt(f.opts,data.extra[f.id])+'</select>':'<textarea aria-label="'+esc(f.label)+' 내용" data-extra="'+esc(f.id)+'" rows="2">'+esc(data.extra[f.id])+'</textarea>')+'</label>':'<p class="ghd-help">오른쪽 서식에서 해당 칸을 고칠 수 있어요.</p>';
    return '<section class="ghd-left-field"><div class="ghd-left-field-head"><h3>'+esc(f.label)+'</h3><div class="ghd-quick-row">'+atSection('quick-add',f,'항목 추가')+(sourceGroup(f)?'<button type="button" data-work-picker="'+f.id+'" aria-controls="ghd-work-picker-'+f.id+'" aria-expanded="'+(workPickerOpen===f.id)+'">항목 빼기</button>':atSection('quick-hide',f,'항목 빼기'))+(sourceGroup(f)?quickUndo(f):'')+'</div></div>'+(sourceGroup(f)?workPicker(f.id):'')+body+'</section>';
@@ -244,7 +254,7 @@ function captureSettings(){
 }
 function make(id,fields){
  if(mounted)draftStates.set(active,{data,edits});
- active=id;workPickerOpen='';if(id==='diary'&&from()?.sourceType)lib().selected='base';if(!lib().base&&id!=='diary')lib().base={id:'base',name:document.querySelector('#app h2')?.textContent.trim().split('AI 작성')[0]||'기본 문서 서식',fields:fields.map((f,i)=>({id:'b'+i,label:f.label,source:f.k})),rules:instruction};
+ active=id;workPickerOpen='';if(id==='diary'&&from()?.sourceType)lib().selected='base';if(id==='diary')hideUnlistedDiaryField();if(!lib().base&&id!=='diary')lib().base={id:'base',name:document.querySelector('#app h2')?.textContent.trim().split('AI 작성')[0]||'기본 문서 서식',fields:fields.map((f,i)=>({id:'b'+i,label:f.label,source:f.k})),rules:instruction};
  const past=draftStates.get(id);data=past?.data||blank();edits=past?.edits||{};view=null;status='';importing=null;if(id==='diary'&&!past)data.date=localDate();mounted=true;
 }
 function edit(id,focus=true){
