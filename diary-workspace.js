@@ -53,6 +53,17 @@ function hideUnlistedDiaryField(){
  t.unlistedDiaryFieldChecked=true;
  persist();
 }
+function retireScreenshotTestField(){
+ const t=from();
+ if(!t||t.retiredScreenshotTestField)return;
+ const wanted='ㄶㅎㅇㅇ'.normalize('NFKC');
+ const field=t.fields.find(f=>!f.source&&!B.some(x=>x.id===f.id)&&!f.retiredUnlistedDiaryField&&String(f.label||'').trim().normalize('NFKC')===wanted);
+ if(!field)return;
+ if(t.id==='base')lib('diary').base=t;
+ field.retiredUnlistedDiaryField=true;
+ t.retiredScreenshotTestField=true;
+ persist();
+}
 const hiddenWork=()=>from()?.hiddenWork||[];
 const displayedWork=()=>categories.filter(n=>!hiddenWork().includes(n));
 const pickOptions={work:categories,med:medTimes,activity:[...new Set(residentOptions.flat())]};
@@ -347,7 +358,7 @@ function captureSettings(){
 }
 function make(id,fields){
  if(mounted)draftStates.set(active,{data,edits});
- active=id;workPickerOpen='';activityPersonPicker=false;Object.values(panelSets).forEach(x=>x.clear());if(id==='diary'&&from()?.sourceType)lib().selected='base';if(id==='diary')hideUnlistedDiaryField();if(!lib().base&&id!=='diary')lib().base={id:'base',name:document.querySelector('#app h2')?.textContent.trim().split('AI 작성')[0]||'기본 문서 서식',fields:fields.map((f,i)=>({id:'b'+i,label:f.label,source:f.k})),rules:instruction};
+ active=id;workPickerOpen='';activityPersonPicker=false;Object.values(panelSets).forEach(x=>x.clear());if(id==='diary'&&from()?.sourceType)lib().selected='base';if(id==='diary'){hideUnlistedDiaryField();retireScreenshotTestField();}if(!lib().base&&id!=='diary')lib().base={id:'base',name:document.querySelector('#app h2')?.textContent.trim().split('AI 작성')[0]||'기본 문서 서식',fields:fields.map((f,i)=>({id:'b'+i,label:f.label,source:f.k})),rules:instruction};
  const past=draftStates.get(id);data=past?.data||blank();edits=past?.edits||{};view=null;status='';importing=null;if(id==='diary'&&!past)data.date=localDate();mounted=true;
 }
 function edit(id,focus=true){
