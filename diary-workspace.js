@@ -81,6 +81,29 @@ const input=(name,label,type='text')=>'<label>'+label+'<input type="'+type+'" da
 const text=(n,l)=>'<label>'+l+'<textarea data-d="'+n+'" rows="2">'+esc(data[n])+'</textarea></label>';
 const localDate=()=>new Date().toLocaleDateString('sv-SE');
 const scopes=()=>[...Array(from()?.n||4)].map((_,i)=>'입주자 '+String.fromCharCode(65+i));
+const typedName=i=>String(data['residentName'+i]||'').trim();
+const activityName=(n,i)=>typedName(i)||n;
+const medAlerts=i=>medTimes.flatMap((n,j)=>{
+ const st=data.med[i+'-'+j];
+ return shown('med',n)&&['미복용','미확인'].includes(st)?[n+' '+st]:[];
+});
+const canMarkNoIssue=()=>!scopes().some((_,i)=>medAlerts(i).length);
+const noIssue=()=>data.none&&canMarkNoIssue();
+function diaryHandoff(){
+ const rows=[];
+ const jobs=displayedWork().filter(x=>data.work.includes(x));
+ if(jobs.length)rows.push('종사자 업무: '+jobs.join(', ')+' 항목을 확인했습니다.');
+ scopes().forEach((n,i)=>{
+  const routine=everyday.filter(x=>isSelected(i,x));
+  const activity=(residentOptions[i]||[]).filter(x=>shown('activity',x)&&isSelected(i,x));
+  const alert=medAlerts(i),fields=[];
+  if(routine.length)fields.push('일과 '+routine.join(', '));
+  if(activity.length)fields.push('활동 '+activity.join(', '));
+  if(alert.length)fields.push('약물복용 '+alert.join(', '));
+  if(fields.length)rows.push(activityName(n,i)+': '+fields.join(' / ')+'으로 기록했습니다.');
+ });
+ return [data.note.trim(),...rows].filter(Boolean).join('\n');
+}
 const fmt=s=>s?s.replace(/[.。]\s*$/,'')+'.':'';
 const consult=()=>[
  data.a&&('상황: '+data.a), data.b&&('지원: '+data.b), data.c&&('반응: '+data.c), data.d&&('다음 조치: '+data.d)
@@ -90,17 +113,17 @@ function values(){
  const med=[], a=['아침','점심','저녁','취침 전'];resident.forEach((v,i)=>{const m=a.map((t,j)=>data.med[i+'-'+j]&&t+' '+data.med[i+'-'+j]).filter(Boolean);if(m.length)med.push(v+': '+m.join(' / '))});
  const activity=resident.map((v,i)=>data.activity[i]?.length?v+': '+data.activity[i].join(', '):'').filter(Boolean);
  const notes=consult();if(notes)activity.push((Number.isInteger(data.resident)&&resident[data.resident]?resident[data.resident]+' · ':'')+'상담·정서지원: '+notes);
- return {date:data.date,staff:data.staff,time,work:[time,data.work.some(n=>displayedWork().includes(n))?'확인한 업무: '+data.work.filter(n=>displayedWork().includes(n)).join(', '):'',data.workNote.trim()].filter(Boolean).join('\n'),med:med.join('\n'),activity:activity.join('\n'),notes,note:data.none?'특이사항 없음':data.note.trim(),visitor:data.visitor?(data.visitor==='방문자 있음'?[data.visitor,data.visitorDetail.trim()].filter(Boolean).join(' · '):data.visitor):''};
+ return {date:data.date,staff:data.staff,time,work:[time,data.work.some(n=>displayedWork().includes(n))?'확인한 업무: '+data.work.filter(n=>displayedWork().includes(n)).join(', '):'',data.workNote.trim()].filter(Boolean).join('\n'),med:med.join('\n'),activity:activity.join('\n'),notes,note:diaryHandoff()||(noIssue()?'특이사항 없음':''),visitor:data.visitor?(data.visitor==='방문자 있음'?[data.visitor,data.visitorDetail.trim()].filter(Boolean).join(' · '):data.visitor):''};
 }
 const valFor=(f,v)=>Object.hasOwn(edits,f.id)?edits[f.id]:(data.extra[f.id]??v[f.source]??'');
 function controls(){
  const rut=(i,n)=>'<label><input type="checkbox" data-record-kind="routine" data-record-person="'+i+'" value="'+esc(n)+'" '+(isSelected(i,n)?'checked':'')+'>'+esc(n)+'</label>';
  const activityPick=(i,n)=>'<label><input type="checkbox" data-record-kind="activity" data-record-person="'+i+'" value="'+esc(n)+'" '+(isSelected(i,n)?'checked':'')+'>'+esc(n)+'</label>';
- const residents=(content)=>'<div class="ghd-source-people">'+scopes().map((n,i)=>'<details data-source-person="'+i+'"><summary>'+esc(n)+'</summary>'+content(i)+'</details>').join('')+'</div>';
+ const residents=(content,withName=false)=>'<div class="ghd-source-people">'+scopes().map((n,i)=>'<div class="ghd-resident-row'+(withName?' has-name':'')+'"><details data-source-person="'+i+'"><summary>'+esc(n)+'</summary>'+content(i)+'</details>'+(withName?'<div class="ghd-resident-name"><label for="ghd-resname-'+i+'">이름</label><input type="text" id="ghd-resname-'+i+'" data-d="residentName'+i+'" aria-label="'+esc(n+' 이름')+'" maxlength="40" placeholder="이름 입력" autocomplete="off" value="'+esc(typedName(i))+'"></div>':'')+'</div>').join('')+'</div>';
  const work=()=>'<h4>종사자 일과</h4><div class="ghd-grid">'+input('start','출근','time')+input('end','퇴근','time')+'</div><div class="ghd-check">'+displayedWork().map(n=>'<label><input type="checkbox" data-work value="'+esc(n)+'" '+(data.work.includes(n)?'checked':'')+'>'+esc(n==='외부업무'?'외부업무(교육,출장 등)':n)+'</label>').join('')+'</div><h4>입주자 일과</h4>'+residents(i=>'<div class="ghd-check">'+everyday.map(n=>rut(i,n)).join('')+'</div>');
  const med=()=>residents(i=>'<div class="ghd-grid">'+medTimes.map((n,j)=>!shown('med',n)?'':'<label>'+n+'<select data-med="'+i+'-'+j+'" aria-label="'+esc(scopes()[i]+' '+n+' 복용 상태')+'">'+medChoices.map(([value,mark,label])=>'<option value="'+value+'" '+((data.med[i+'-'+j]||'')===value?'selected':'')+'>'+mark+' '+label+'</option>').join('')+'</select></label>').join('')+'</div>');
- const activity=()=>residents(i=>'<div class="ghd-check">'+(residentOptions[i]||[]).filter(n=>shown('activity',n)).map(n=>activityPick(i,n)).join('')+'</div>'+(i===3&&shown('activity','본가방문')?'<div class="ghd-grid">'+input('homeStart','본가방문 시작일','date')+input('homeEnd','본가방문 종료일','date')+'</div>':''));
- const note=()=>'<label class="ghd-inline"><input type="checkbox" data-d="none" '+(data.none?'checked':'')+'> 특이사항 없음 (직접 확인한 경우)</label>'+text('note','전달 문구');
+ const activity=()=>residents(i=>'<div class="ghd-check">'+(residentOptions[i]||[]).filter(n=>shown('activity',n)).map(n=>activityPick(i,n)).join('')+'</div>'+(i===3&&shown('activity','본가방문')?'<div class="ghd-grid">'+input('homeStart','본가방문 시작일','date')+input('homeEnd','본가방문 종료일','date')+'</div>':''),true);
+ const note=()=>'<label class="ghd-inline"><input type="checkbox" data-d="none" '+(noIssue()?'checked':'')+(!canMarkNoIssue()?' disabled':'')+'> 특이사항 없음 (직접 확인한 경우)</label><p class="ghd-help">선택한 항목은 오른쪽에 문장으로 반영됩니다. 확인한 상담 내용이나 다음 조치는 아래에 적으세요.</p>'+text('note','전달 문구');
  const visitor=()=>'<label>방문 상태<select data-d="visitor">'+sopt(['방문자 있음','방문자 없음'],data.visitor)+'</select></label>'+(data.visitor==='방문자 있음'?text('visitorDetail','방문 목적·시간 등 필요한 내용'):'');
  const contents={work,med,activity,note,visitor};
  return '<div class="ghd-grid">'+input('date','일자','date') +input('staff','근무자')+'</div>'+
@@ -126,6 +149,9 @@ function update(){
  const v=active==='diary'?values():generalValues(),o=$('#ghd-out',root);if(!o)return;
  const pending=[...o.querySelectorAll('[data-result] textarea')].map(box=>[box.closest('[data-result]').dataset.result,box.value]);
  if(active==='diary'){
+  const noIssueCheck=$('[data-d="none"]',root);
+  if(!canMarkNoIssue())data.none=false;
+  if(noIssueCheck){noIssueCheck.checked=noIssue();noIssueCheck.disabled=!canMarkNoIssue();noIssueCheck.title=canMarkNoIssue()?'':'미복용 또는 미확인으로 기록된 항목이 있습니다.';}
   const bs=outputBlocks(), plain=window.GHBridge.blockHTML;
   const direct=b=>'<span class="ghd-direct-cell" role="textbox" aria-multiline="true" tabindex="0" contenteditable="plaintext-only" data-direct="'+esc(b.direct)+'" aria-label="'+esc(b.hint||'내용 직접 수정')+'">'+esc(b.text||'').replace(/\n/g,'<br>')+'</span>';
   const tick=(label,on)=>'<span class="ghd-preview-mark">'+(on?'☑':'□')+(label?' '+esc(label):'')+'</span>';
@@ -136,7 +162,7 @@ function update(){
    const id=esc(f.id),b=parts.get(f.id);
    if(!b)return '';
    const cap=plain([{t:'p',text:b.field==='note'?b.caption.split('    ')[0]:b.caption,bold:1}]);
-   return '<section class="ghd-paper-section"><div class="ghd-paper-head">'+cap+(b.field==='note'?tick('특이사항 없음',data.none):'')+'</div><div data-result="'+id+'">'+plain(b.parts||[b],view)+'</div></section>';
+   return '<section class="ghd-paper-section"><div class="ghd-paper-head">'+cap+(b.field==='note'?tick('특이사항 없음',noIssue()):'')+'</div><div data-result="'+id+'">'+plain(b.parts||[b],view)+'</div></section>';
   }).join('')+plain(tail,view);
 
  }else{
@@ -182,13 +208,13 @@ function outputBlocks(){
     const visitDate=v=>v?' '+Number(v.slice(5,7))+'월 '+Number(v.slice(8,10))+'일 ':'    월    일 ';
     const ticks=(residentOptions[j]||[]).filter(n=>shown('activity',n)).map(x=>({id:'activity:'+j+':'+x,label:x==='본가방문'?x+' ('+visitDate(data.homeStart)+'~'+visitDate(data.homeEnd)+')':x,title:'오른쪽 표: '+n+' '+x,on:isSelected(j,x)}));
     const picks=ticks.map(x=>mark(x.on)+' '+x.label).join('   ');
-    return [cell(n,true),{...cell([picks,(data.resident===j&&notes)?'상담·정서지원: '+notes:''].filter(Boolean).join('\n')),ticks}];
+    return [cell(activityName(n,j),true),{...cell([picks,(data.resident===j&&notes)?'상담·정서지원: '+notes:''].filter(Boolean).join('\n')),ticks}];
    });
    if(notes&&!Number.isInteger(data.resident))per.push([cell('상담·정서지원',true),cell(notes)]);
    pick(id,name,[tb([1,4.8],[[cell('구분',true),cell('개별 활동 내용',true)],...per])]);
   }else if(id==='note'){
-   const v=changed?edits[id]:(!data.none?data.note.trim():''); const lines=v.split(/\r?\n/);
-   pick(id,name+'    '+mark(data.none)+' 특이사항 없음',[tb([1],Array.from({length:Math.max(7,lines.length)},(_,n)=>[direct(cell(lines[n]||' '),'note:'+n,'보고 및 전달사항 '+(n+1)+'번째 줄')]))]);
+   const v=changed?edits[id]:diaryHandoff(); const lines=v.split(/\r?\n/);
+   pick(id,name+'    '+mark(noIssue())+' 특이사항 없음',[tb([1],Array.from({length:Math.max(7,lines.length)},(_,n)=>[direct(cell(lines[n]||' '),'note:'+n,'보고 및 전달사항 '+(n+1)+'번째 줄')]))]);
   }else if(id==='visitor'){
    const detail=changed?edits[id]:(data.visitor==='방문자 있음'?data.visitorDetail.trim():'');
    pick(id,name,[...(!data.visitor?[pp('□ 방문자 있음 __________________     □ 방문자 없음')]:[pp(mark(data.visitor==='방문자 있음')+' 방문자 있음     '+mark(data.visitor==='방문자 없음')+' 방문자 없음')]),...(data.visitor==='방문자 있음'?[{...direct(pp(detail),id,'방문자 상세 내용'),omitEmpty:true}]:[])]);
@@ -383,7 +409,7 @@ function listen(el){
   if(d.auto!==undefined){delete edits[d.auto];x.closest('[data-result]').replaceChildren();update();return;}
   if(d.rm!==undefined||d.up!==undefined||d.down!==undefined){captureSettings();const n=+(d.rm??d.up??d.down);if(d.rm!==undefined)view.fields.splice(n,1);else{const g=n+(d.up!==undefined?-1:1);[view.fields[n],view.fields[g]]=[view.fields[g],view.fields[n]];}render('settings');return;}
   if(k==='base'){lib().selected='base';edits={};persist();render();return;}
-  if(k==='reset'){if((Object.keys(edits).length||data.work.length||Object.values(values()).some(x=>x&&x!==data.date)||Object.keys(data.extra).length)&&!confirm('지금 작성 중인 일지를 비울까요? PDF로 저장하지 않은 내용은 사라집니다.'))return;data=blank();data.date=localDate();edits={};render();return;}
+  if(k==='reset'){if((Object.keys(edits).length||data.work.length||scopes().some((_,i)=>typedName(i))||Object.values(values()).some(x=>x&&x!==data.date)||Object.keys(data.extra).length)&&!confirm('지금 작성 중인 일지를 비울까요? PDF로 저장하지 않은 내용은 사라집니다.'))return;data=blank();data.date=localDate();edits={};render();return;}
   if(k==='restore-output'){edits={};x.hidden=true;update();$('[data-do=focus-output]',el)?.focus({preventScroll:true});return;}
   if(k==='focus-output'){(el.querySelector('[data-direct]')||el.querySelector('[data-tick]'))?.focus();return;}
   if(k==='settings'){view=structuredClone(from());render('settings');return;}
