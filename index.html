@@ -8,7 +8,7 @@ button:is(.app-result-edit,.gh-edit-cue,[data-gh-edit="focus"],[data-project-act
 <link rel="stylesheet" href="diary-workspace.css?v=20261205-33">
 <script src="diary-workspace.js?v=20261205-33"></script>
 <script defer src="group-home-data.js?v=20261130-1"></script>
-<script defer src="group-home-tools.js?v=20261205-34"></script>
+<script defer src="group-home-tools.js?v=20261205-35"></script>
 
 <link rel="stylesheet" id="group-home-shared-frame" href="group-home-layout.css?v=20261130-56">
 
@@ -4590,7 +4590,17 @@ function fixHwpxPageMargins(doc){
       margin.setAttribute("footer","0");
       page.appendChild(margin);
     }
-    for(const side of ["left","right","top","bottom"]) margin.setAttribute(side,"5669");
+    const edge=5669;
+    for(const side of ["left","right"]) margin.setAttribute(side,String(edge));
+    // Native Hangul lays out the main body after the header/footer reserve.
+    // Keep the actual header/footer controls; cap only their requested space
+    // when it alone exceeds the 20 mm body inset.
+    for(const [side,zone] of [["top","header"],["bottom","footer"]]){
+      const old=Number(margin.getAttribute(zone));
+      const reserve=Number.isFinite(old)?Math.max(0,Math.min(edge,Math.round(old))):0;
+      if(margin.getAttribute(zone)!==String(reserve)) margin.setAttribute(zone,String(reserve));
+      margin.setAttribute(side,String(edge-reserve));
+    }
     margin.setAttribute("gutter","0");
   }
 }

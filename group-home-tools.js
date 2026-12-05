@@ -18,7 +18,7 @@ const modes=[
 ];
 function make(tag,html='',cls=''){const e=document.createElement(tag);if(cls)e.className=cls;e.innerHTML=html;return e;}
 const icon=k=>k==='settings'?'<svg class="gh-home-app-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#164454" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10.4 3h3.2l.65 2.45 2.08 1.2 2.43-.65 1.6 2.77-1.78 1.78v2.4l1.78 1.78-1.6 2.77-2.43-.65-2.08 1.2-.65 2.45h-3.2l-.65-2.45-2.08-1.2-2.43.65-1.6-2.77 1.78-1.78v-2.4L3.64 8.77 5.24 6l2.43.65 2.08-1.2z"/></svg>':k==='desktop'?'<svg class="gh-home-app-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#164454" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="4" width="18.8" height="12.4" rx="2"/><path d="M12 16.5v3.3m-4 0h8M6 13h12"/></svg>':k==='canva'?'<img class="gh-canva-logo" alt="" width="22" height="22" src="./canva-icon.svg">':logos[k]?'<img class="gh-logo" alt="" src="'+logos[k]+'">':'';
-const refRoute={'photo-cards':'work-original.html?v=20261205-34#photo','generator':'work-original.html?v=20261205-34#gen','design':'work-original.html?v=20261205-34#room','entry-progplan':'work-original.html?v=20261205-34#plan','entry-program':'work-original.html?v=20261205-34#journal','channel':'work-original.html?v=20261205-34#promo','project-plan':'projects-original.html?v=20261204-23#dw-plan','project-result':'projects-original.html?v=20261204-23#dw-result','project-impact':'projects-original.html?v=20261204-23#dw-perf','project-promo':'projects-original.html?v=20261204-23#dw-all','guide':'ai-apps-original.html?v=20261130-72#guide','app-0':'ai-apps-original.html?v=20261130-72#gpt','app-1':'ai-apps-original.html?v=20261130-72#gem','app-2':'ai-apps-original.html?v=20261130-72#cla','app-3':'ai-apps-original.html?v=20261130-72#canva','app-5':'ai-apps-original.html?v=20261130-72#desktop','vent':'mind-tools-original.html?v=20261130-73#vent','rest':'mind-tools-original.html?v=20261130-73#heart','photo':'mind-tools-original.html?v=20261130-73#studio','gemini':'mind-tools-original.html?v=20261130-73#gbiz','music':'mind-tools-original.html?v=20261130-73#song'};
+const refRoute={'photo-cards':'work-original.html?v=20261205-35#photo','generator':'work-original.html?v=20261205-35#gen','design':'work-original.html?v=20261205-35#room','entry-progplan':'work-original.html?v=20261205-35#plan','entry-program':'work-original.html?v=20261205-35#journal','channel':'work-original.html?v=20261205-35#promo','project-plan':'projects-original.html?v=20261204-23#dw-plan','project-result':'projects-original.html?v=20261204-23#dw-result','project-impact':'projects-original.html?v=20261204-23#dw-perf','project-promo':'projects-original.html?v=20261204-23#dw-all','guide':'ai-apps-original.html?v=20261130-72#guide','app-0':'ai-apps-original.html?v=20261130-72#gpt','app-1':'ai-apps-original.html?v=20261130-72#gem','app-2':'ai-apps-original.html?v=20261130-72#cla','app-3':'ai-apps-original.html?v=20261130-72#canva','app-5':'ai-apps-original.html?v=20261130-72#desktop','vent':'mind-tools-original.html?v=20261130-73#vent','rest':'mind-tools-original.html?v=20261130-73#heart','photo':'mind-tools-original.html?v=20261130-73#studio','gemini':'mind-tools-original.html?v=20261130-73#gbiz','music':'mind-tools-original.html?v=20261130-73#song'};
 const link=(key,label,cl='')=>'<a class="gh-btn '+cl+'" href="'+(refRoute[key]||'#gh-'+key)+'">'+label+'</a>';
 const btn=(act,text,cls='')=>'<button class="gh-btn '+cls+'" type="button" data-gh="'+act+'">'+text+'</button>';
 const tabTone=k=>({ 'entry-progplan':'program','entry-program':'program',channel:'social',generator:'generator','photo-cards':'generator' }[k]||'project');
@@ -224,7 +224,7 @@ function hxSection(B,diary=false){
   return '';}).join('');
  // Keep the native section controls and line geometry so Hancom applies the page setup.
  const native=H['Contents/section0.xml'].trim();
- const sec=native.replace(/<hp:margin(?=\s)[^>]*\/>/, '<hp:margin header="'+(compact?'0':'2834')+'" footer="'+(compact?'0':'2834')+'" gutter="0" left="5669" right="5669" top="5669" bottom="5669"/>')
+ const sec=native.replace(/<hp:margin(?=\s)[^>]*\/>/, '<hp:margin header="0" footer="0" gutter="0" left="5669" right="5669" top="5669" bottom="5669"/>')
    .replace('outlineShapeIDRef="1"','outlineShapeIDRef="0"')
    .replace(/horzsize="42520"/g,String(TW).replace(/^(\d+)$/,'horzsize="$1"'));
  return (compact?sec.replace(/<hp:p id="3121190098" paraPrIDRef="0"/, '<hp:p id="3121190098" paraPrIDRef="8"').replace(/<hp:run charPrIDRef="0">/g,'<hp:run charPrIDRef="8">').replace(/vertsize="1000" textheight="1000" baseline="850" spacing="600"/,'vertsize="150" textheight="150" baseline="125" spacing="0"'):sec).replace(/<\/hs:sec>\s*$/,()=>body+'</hs:sec>');
@@ -571,7 +571,7 @@ function fpShortcuts(){
   const id=$('[data-form]',slot)?.dataset.form;
   if(id!=='yesan')return;
   const li=slot.closest('li'),title=$('.bd-t',li),write=$('[data-form]',slot);
-  const url='work-original.html?v=20261205-34&mode=facility-promo';
+  const url='work-original.html?v=20261205-35&mode=facility-promo';
   title.removeAttribute('data-form');title.textContent='우리 시설 홍보물 만들기';
   title.addEventListener('click',()=>location.assign(url+'#gen'));
   let help=$('.bd-man',slot);
@@ -646,7 +646,7 @@ function fpControls(rows){
  return {out,bar,setPrompt};
 }
 function fpPage(id){
- if(id==='facility-promo'||id==='facility-promo-guide'){location.replace('work-original.html?v=20261205-34&mode=facility-promo'+(id.endsWith('-guide')?'&guide=1':'')+'#gen');return true;}
+ if(id==='facility-promo'||id==='facility-promo-guide'){location.replace('work-original.html?v=20261205-35&mode=facility-promo'+(id.endsWith('-guide')?'&guide=1':'')+'#gen');return true;}
  if(id!=='facility-promo'&&id!=='facility-promo-guide'&&B.form(id)){location.replace('#form-'+id);return true;}
  const promo=id==='facility-promo'||id==='facility-promo-guide',f=promo?null:B.form(id);
  if(!promo&&!f)return false;
@@ -760,7 +760,7 @@ function routeNew(){
 }
 let currentHash;
 function sync(){
- if(location.hash==='#month'){location.replace('work-original.html?v=20261205-34#month');return;}
+ if(location.hash==='#month'){location.replace('work-original.html?v=20261205-35#month');return;}
  if(currentHash!==location.hash){currentHash=location.hash;if(routeNew())return;}
  if(location.hash.startsWith('#gh-')&&$('.gh-new',app))return;
  home();fpShortcuts();categoryLinks();adapter();
