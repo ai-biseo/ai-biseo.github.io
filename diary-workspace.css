@@ -223,3 +223,24 @@ body:has(.ghd[data-mode="diary"]:not([hidden])){background:#edf4ee}
 .ghd .ghd-left-field-head{display:flex;gap:4px 7px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:5px}
 .ghd .ghd-left-field-head h3{margin:0;color:#23483d;font-size:1rem}
 .ghd .ghd-left-field .ghd-help{margin:0}
+
+/* 업무사항: 서식에 넣고 뺄 항목을 왼쪽에서 하나씩 선택 */
+.ghd .ghd-quick-row [data-work-picker]{color:#71403f}
+.ghd .ghd-work-picker[hidden]{display:none}
+.ghd .ghd-work-picker{display:block;margin:6px 0;padding:6px;background:#eef5f2;border-radius:6px}
+.ghd .ghd-work-picker p{margin:2px 0 6px;font-size:.84rem}
+.ghd .ghd-work-picks{display:flex;flex-wrap:wrap;gap:5px}
+.ghd .ghd-work-picks button{font-size:.84rem;min-height:34px;padding:4px 9px}
+.ghd .ghd-work-picks button span{font-size:.72rem;color:#27573d;margin-left:2px}
+.ghd .ghd-work-picks button:disabled{opacity:.65;cursor:not-allowed}
+
+/* 기관 서식 항목은 왼쪽에서 선택하고 오른쪽에는 기록만 표시 */
+.ghd .ghd-left-field h4{margin:8px 0 5px;font-size:.92rem}
+.ghd .ghd-source-people{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.ghd .ghd-source-people details{border:1px solid #d8e4dc;border-radius:6px;background:white;padding:0 8px}
+.ghd .ghd-source-people summary{cursor:pointer;padding:6px 1px;min-height:30px;font-size:.86rem;font-weight:650}
+.ghd .ghd-source-people details[open]{padding-bottom:6px}
+.ghd .ghd-sheet .ghd-preview-mark{display:inline-block;vertical-align:middle;font:inherit;white-space:nowrap}
+.ghd .ghd-sheet .ghd-paper-head .ghd-preview-mark{font-size:.85rem}
+.ghd .ghd-sheet .ghd-activity-ticks{gap:1px 9px}
+.ghd .ghd-sheet .ghd-activity-ticks .ghd-preview-mark{white-space:normal}
