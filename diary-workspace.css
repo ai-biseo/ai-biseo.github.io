@@ -260,3 +260,10 @@ body:has(.ghd[data-mode="diary"]:not([hidden])){background:#edf4ee}
 .ghd .ghd-quick-row [data-do="undo-activity-person"]{background:#e3f3e8;border-color:#a9cdb6;color:#214d36}
 .ghd .ghd-activity-detail{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin-top:8px}
 .ghd .ghd-activity-detail input{width:min(100%,12rem)}
+
+.ghd .ghd-roster-head{margin-top:8px}
+.ghd .ghd-roster-head h4{margin:0}
+.ghd [data-roster-mirror][hidden],.ghd [data-resident-panel][hidden],.ghd [data-roster-empty][hidden]{display:none}
+.ghd .ghd-roster-mirror-head button{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;width:min(100%,12rem);text-align:left}
+.ghd [data-resident-panel][aria-expanded="true"] svg{transform:rotate(180deg)}
+.ghd [data-resident-label]{overflow-wrap:anywhere}
