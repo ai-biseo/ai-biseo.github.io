@@ -48,6 +48,12 @@ const displayedWork=()=>categories.filter(n=>!hiddenWork().includes(n));
 const pickOptions={work:categories,med:medTimes,activity:[...new Set(residentOptions.flat())]};
 const suppressed=group=>group==='work'?hiddenWork():(from()?.hiddenItems?.[group]||[]);
 const shown=(group,n)=>!suppressed(group).includes(n);
+const lastRemoved=group=>suppressed(group).filter(n=>pickOptions[group].includes(n)).at(-1);
+const quickUndo=f=>{const n=lastRemoved(f.id);return n?'<button type="button" data-work-undo="'+f.id+'" title="'+esc(n+' 다시 넣기')+'" aria-label="'+esc('항목 되돌리기: '+n)+'">항목 되돌리기</button>':'';};
+function setSuppressed(t,group,next){
+ if(group==='work')t.hiddenWork=next;else{t.hiddenItems??={};t.hiddenItems[group]=next;}
+ persist();
+}
 let workPickerOpen='';
 const workPicker=group=>'<div id="ghd-work-picker-'+group+'" class="ghd-work-picker" role="group" aria-label="뺄 항목 선택"'+(workPickerOpen===group?'':' hidden')+'><p>서식에서 뺄 항목을 고르세요.</p><div class="ghd-work-picks">'+pickOptions[group].map((n,i)=>{
  const hidden=!shown(group,n), count=pickOptions[group].filter(x=>shown(group,x)).length;
@@ -89,9 +95,9 @@ function controls(){
  const contents={work,med,activity,note,visitor};
  return '<div class="ghd-grid">'+input('date','일자','date') +input('staff','근무자')+'</div>'+
  from().fields.map(f=>{
-   if(f.hidden&&!sourceGroup(f))return '<div class="ghd-quick-hidden"><span>'+esc(f.label)+' (서식에서 뺌)</span>'+atSection('quick-show',f,'다시 넣기')+'</div>';
+   if(f.hidden&&!sourceGroup(f))return '<div class="ghd-quick-hidden"><span>'+esc(f.label)+' (서식에서 뺌)</span>'+atSection('quick-show',f,'항목 되돌리기')+'</div>';
    const body=f.source===f.id&&contents[f.id]?contents[f.id]():!f.source?'<label>항목 내용'+(f.opts?.length?'<select data-extra="'+esc(f.id)+'">'+sopt(f.opts,data.extra[f.id])+'</select>':'<textarea aria-label="'+esc(f.label)+' 내용" data-extra="'+esc(f.id)+'" rows="2">'+esc(data.extra[f.id])+'</textarea>')+'</label>':'<p class="ghd-help">오른쪽 서식에서 해당 칸을 고칠 수 있어요.</p>';
-   return '<section class="ghd-left-field"><div class="ghd-left-field-head"><h3>'+esc(f.label)+'</h3><div class="ghd-quick-row">'+atSection('quick-add',f,'항목 추가')+(sourceGroup(f)?'<button type="button" data-work-picker="'+f.id+'" aria-controls="ghd-work-picker-'+f.id+'" aria-expanded="'+(workPickerOpen===f.id)+'">항목 빼기</button>':atSection('quick-hide',f,'항목 빼기'))+'</div></div>'+(sourceGroup(f)?workPicker(f.id):'')+body+'</section>';
+   return '<section class="ghd-left-field"><div class="ghd-left-field-head"><h3>'+esc(f.label)+'</h3><div class="ghd-quick-row">'+atSection('quick-add',f,'항목 추가')+(sourceGroup(f)?'<button type="button" data-work-picker="'+f.id+'" aria-controls="ghd-work-picker-'+f.id+'" aria-expanded="'+(workPickerOpen===f.id)+'">항목 빼기</button>':atSection('quick-hide',f,'항목 빼기'))+(sourceGroup(f)?quickUndo(f):'')+'</div></div>'+(sourceGroup(f)?workPicker(f.id):'')+body+'</section>';
  }).join('');
 }
 function renderSettings(t){
@@ -342,13 +348,18 @@ function listen(el){
    el.querySelectorAll('[data-work-picker]').forEach(b=>{const open=b.dataset.workPicker===workPickerOpen;b.setAttribute('aria-expanded',String(open));$('#'+b.getAttribute('aria-controls'),el).hidden=!open;});
    return;
   }
+  if(d.workUndo!==undefined){
+   const group=d.workUndo,n=lastRemoved(group);if(!n)return;
+   setSuppressed(diaryTemplate(),group,suppressed(group).filter(v=>v!==n));render();
+   (el.querySelector('[data-work-undo="'+group+'"]')||el.querySelector('[data-work-picker="'+group+'"]'))?.focus({preventScroll:true});
+   return;
+  }
   if(d.workPick!==undefined){
    const [group,i]=d.workPick.split(':'), options=pickOptions[group], n=options?.[+i];if(!n)return;
    const t=diaryTemplate(),old=suppressed(group),restore=old.includes(n);
    if(!restore&&options.filter(x=>shown(group,x)).length<=1)return;
    const next=restore?old.filter(v=>v!==n):[...old,n];
-   if(group==='work')t.hiddenWork=next;else{t.hiddenItems??={};t.hiddenItems[group]=next;}
-   persist();render();
+   setSuppressed(t,group,next);render();
    el.querySelector('[data-work-pick="'+d.workPick+'"]')?.focus({preventScroll:true});return;
   }
   if(d.quickHide!==undefined||d.quickShow!==undefined){

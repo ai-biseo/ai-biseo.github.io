@@ -244,3 +244,5 @@ body:has(.ghd[data-mode="diary"]:not([hidden])){background:#edf4ee}
 .ghd .ghd-sheet .ghd-paper-head .ghd-preview-mark{font-size:.85rem}
 .ghd .ghd-sheet .ghd-activity-ticks{gap:1px 9px}
 .ghd .ghd-sheet .ghd-activity-ticks .ghd-preview-mark{white-space:normal}
+
+.ghd .ghd-quick-row [data-work-undo],.ghd .ghd-quick-hidden [data-quick-show]{background:#e3f3e8;border-color:#a9cdb6;color:#214d36}
