@@ -124,10 +124,10 @@ function controls(){
  const work=()=>'<h4>종사자 일과</h4><div class="ghd-grid">'+input('start','출근','time')+input('end','퇴근','time')+'</div><div class="ghd-check">'+displayedWork().map(n=>'<label><input type="checkbox" data-work value="'+esc(n)+'" '+(data.work.includes(n)?'checked':'')+'>'+esc(n==='외부업무'?'외부업무(교육,출장 등)':n)+'</label>').join('')+'</div><h4>입주자 일과</h4>'+residents(i=>'<div class="ghd-check">'+everyday.map(n=>rut(i,n)).join('')+'</div>');
  const med=()=>residents(i=>'<div class="ghd-grid">'+medTimes.map((n,j)=>!shown('med',n)?'':'<label>'+n+'<select data-med="'+i+'-'+j+'" aria-label="'+esc(scopes()[i]+' '+n+' 복용 상태')+'">'+medChoices.map(([value,mark,label])=>'<option value="'+value+'" '+((data.med[i+'-'+j]||'')===value?'selected':'')+'>'+mark+' '+label+'</option>').join('')+'</select></label>').join('')+'</div>');
  const activity=()=>'<div class="ghd-source-people">'+scopes().map((_,i)=>{
-  const open=openActivityRows.has(i)&&Boolean(typedName(i)), panel='ghd-person-activity-'+i;
+  const hasName=Boolean(typedName(i)), open=openActivityRows.has(i)&&hasName, panel='ghd-person-activity-'+i;
   const choices=(residentOptions[i]||[]).filter(n=>shown('activity',n)).map(n=>activityPick(i,n)).join('');
   const home=i===3&&shown('activity','본가방문')?'<div class="ghd-grid">'+input('homeStart','본가방문 시작일','date')+input('homeEnd','본가방문 종료일','date')+'</div>':'';
-  return '<div class="ghd-activity-person"><div class="ghd-activity-person-head"><input type="text" data-name-slot="'+i+'" data-d="residentName'+i+'" aria-label="'+(i+1)+'번째 입주자 이름" maxlength="40" placeholder="이름 입력" autocomplete="off" value="'+esc(typedName(i))+'"><button type="button" data-person-activity="'+i+'" aria-controls="'+panel+'" aria-expanded="'+open+'">'+(open?'활동 닫기':'활동 선택')+'</button></div><div class="ghd-person-activity-options" id="'+panel+'"'+(open?'':' hidden')+'><div class="ghd-check">'+choices+'</div>'+home+'</div></div>';
+  return '<div class="ghd-activity-person"><div class="ghd-activity-person-head"><input type="text" data-name-slot="'+i+'" data-d="residentName'+i+'" aria-label="'+(i+1)+'번째 입주자 이름" maxlength="40" placeholder="이름" autocomplete="off" value="'+esc(typedName(i))+'"><button type="button" data-person-activity="'+i+'" aria-controls="'+panel+'" aria-expanded="'+open+'" aria-label="'+(open?'활동 항목 접기':'활동 항목 펼치기')+'"'+(hasName?'':' hidden')+'><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="ghd-person-activity-options" id="'+panel+'"'+(open?'':' hidden')+'><div class="ghd-check">'+choices+'</div>'+home+'</div></div>';
  }).join('')+'</div>';
  const note=()=>'<label class="ghd-inline"><input type="checkbox" data-d="none" '+(noIssue()?'checked':'')+(!canMarkNoIssue()?' disabled':'')+'> 특이사항 없음 (직접 확인한 경우)</label><p class="ghd-help">선택한 항목은 오른쪽에 문장으로 반영됩니다. 확인한 상담 내용이나 다음 조치는 아래에 적으세요.</p>'+text('note','전달 문구');
  const visitor=()=>'<label>방문 상태<select data-d="visitor">'+sopt(['방문자 있음','방문자 없음'],data.visitor)+'</select></label>'+(data.visitor==='방문자 있음'?text('visitorDetail','방문 목적·시간 등 필요한 내용'):'');
@@ -338,7 +338,7 @@ async function original(){
 function setActivityOpen(el,i,open){
  const b=$('[data-person-activity="'+i+'"]',el),p=$('#ghd-person-activity-'+i,el);if(!b||!p)return;
  if(open)openActivityRows.add(i);else openActivityRows.delete(i);
- p.hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?'활동 닫기':'활동 선택';
+ p.hidden=!open;b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'활동 항목 접기':'활동 항목 펼치기');
 }
 function listen(el){
  el.addEventListener('keydown',e=>{const slot=e.target.dataset.nameSlot;if(e.key==='Enter'&&slot!==undefined&&!e.isComposing&&typedName(+slot)){e.preventDefault();setActivityOpen(el,+slot,true);el.querySelector('#ghd-person-activity-'+slot+' input')?.focus();}});
@@ -353,7 +353,7 @@ function listen(el){
   if(d.direct!==undefined){edits[d.direct]=x.innerText.replace(/\u00a0/g,' ');const reset=$('[data-do=restore-output]',el);if(reset)reset.hidden=false;return;}
   if(d.label!==undefined&&view){view.fields[d.label].label=x.value;return;}
   if(d.extra!==undefined){data.extra[d.extra]=x.value;update();return;}
-  if(d.d&&x.type!=='checkbox'&&x.tagName!=='SELECT'){const n=d.d;data[n]=x.value;if(d.nameSlot!==undefined&&!typedName(+d.nameSlot))setActivityOpen(el,+d.nameSlot,false);update();}
+  if(d.d&&x.type!=='checkbox'&&x.tagName!=='SELECT'){const n=d.d;data[n]=x.value;if(d.nameSlot!==undefined){const named=Boolean(typedName(+d.nameSlot));const b=$('[data-person-activity="'+d.nameSlot+'"]',el);if(b)b.hidden=!named;if(!named)setActivityOpen(el,+d.nameSlot,false);}update();}
   if(x.id==='ghd-prompt')from().draftPrompt=x.value;
  });
  el.addEventListener('change',async e=>{const x=e.target,d=x.dataset;

@@ -249,8 +249,10 @@ body:has(.ghd[data-mode="diary"]:not([hidden])){background:#edf4ee}
 
 .ghd .ghd-resident-row{min-width:0}
  .ghd .ghd-activity-person{min-width:0}
-.ghd .ghd-activity-person-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+.ghd .ghd-activity-person-head{display:grid;grid-template-columns:minmax(0,8.5rem) max-content;gap:4px;align-items:center}
 .ghd .ghd-activity-person-head input{min-width:0;width:100%;margin:0;padding:5px 8px;min-height:34px}
-.ghd .ghd-activity-person-head button{min-height:34px;padding:4px 10px;white-space:nowrap}
+.ghd .ghd-activity-person-head button{display:inline-grid;place-items:center;width:34px;min-height:34px;padding:0}
+.ghd .ghd-activity-person-head button[hidden]{display:none}
+.ghd .ghd-activity-person-head button[aria-expanded="true"] svg{transform:rotate(180deg)}
 .ghd .ghd-person-activity-options{margin:5px 0 7px;padding:6px 8px;border:1px solid #d8e4dc;border-radius:6px;background:#fff}
 .ghd .ghd-person-activity-options[hidden]{display:none}

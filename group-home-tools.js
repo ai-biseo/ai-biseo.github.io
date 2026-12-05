@@ -169,39 +169,58 @@ function actions(ai, read, native, files=true, structured=null){
 function copy(s,status,ai=false){B.copy(s,()=>{status.textContent=ai?'복사했어요. 열린 AI에 붙여 넣으세요.':'복사했어요.';},()=>{status.textContent='자동 복사가 막혔어요. 결과 글을 선택해 복사해 주세요.';});}
 const xe=esc;
 const HXNS='xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph" xmlns:hs="http://www.hancom.co.kr/hwpml/2011/section" xmlns:hc="http://www.hancom.co.kr/hwpml/2011/core" xmlns:hh="http://www.hancom.co.kr/hwpml/2011/head"';
-function hxHeader(){
- const L=['HANGUL','LATIN','HANJA','JAPANESE','OTHER','SYMBOL','USER'];
- const ff=L.map(l=>`<hh:fontface lang="${l}" fontCnt="2"><hh:font id="0" face="함초롬바탕" type="TTF" isEmbedded="0"/><hh:font id="1" face="함초롬돋움" type="TTF" isEmbedded="0"/></hh:fontface>`).join('');
- const seven=(v)=>`hangul="${v}" latin="${v}" hanja="${v}" japanese="${v}" other="${v}" symbol="${v}" user="${v}"`;
- const bd=(t,c)=>['left','right','top','bottom'].map(s=>`<hh:${s}Border type="${t}" width="0.12 mm" color="${c}"/>`).join('');
- const bf=(id,t,fill)=>`<hh:borderFill id="${id}" threeD="0" shadow="0" centerLine="NONE" breakCellSeparateLine="0"><hh:slash type="NONE" Crooked="0" isCounter="0"/><hh:backSlash type="NONE" Crooked="0" isCounter="0"/>${bd(t,'#555555')}<hh:diagonal type="SOLID" width="0.1 mm" color="#000000"/>${fill?`<hc:fillBrush><hc:winBrush faceColor="${fill}" hatchColor="#999999" alpha="0"/></hc:fillBrush>`:''}</hh:borderFill>`;
- const cp=(id,h,bold,f,sp)=>`<hh:charPr id="${id}" height="${h}" textColor="#000000" shadeColor="none" useFontSpace="0" useKerning="0" symMark="NONE" borderFillIDRef="1"><hh:fontRef ${seven(f||0)}/><hh:ratio ${seven(100)}/><hh:spacing ${seven(sp||0)}/><hh:relSz ${seven(100)}/><hh:offset ${seven(0)}/>${bold?'<hh:bold/>':''}<hh:underline type="NONE" shape="SOLID" color="#000000"/><hh:strikeout shape="NONE" color="#000000"/><hh:outline type="NONE"/><hh:shadow type="NONE" color="#B2B2B2" offsetX="10" offsetY="10"/></hh:charPr>`;
- const pp=(id,al,ls,k=false,before=0)=>`<hh:paraPr id="${id}" tabPrIDRef="0" condense="0" fontLineHeight="0" snapToGrid="1" suppressLineNumbers="0" checked="0"><hh:align horizontal="${al}" vertical="BASELINE"/><hh:heading type="NONE" idRef="0" level="0"/><hh:breakSetting breakLatinWord="KEEP_WORD" breakNonLatinWord="KEEP_WORD" widowOrphan="0" keepWithNext="${k?1:0}" keepLines="0" pageBreakBefore="0" lineWrap="BREAK"/><hh:autoSpacing eAsianEng="0" eAsianNum="0"/><hh:margin><hc:intent value="0" unit="HWPUNIT"/><hc:left value="0" unit="HWPUNIT"/><hc:right value="0" unit="HWPUNIT"/><hc:prev value="${before}" unit="HWPUNIT"/><hc:next value="0" unit="HWPUNIT"/></hh:margin><hh:lineSpacing type="PERCENT" value="${ls||160}" unit="HWPUNIT"/><hh:border borderFillIDRef="1" offsetLeft="0" offsetRight="0" offsetTop="0" offsetBottom="0" connect="0" ignoreMargin="0"/></hh:paraPr>`;
- return `<?xml version="1.0" encoding="UTF-8" standalone="yes" ?><hh:head ${HXNS} version="1.4" secCnt="1"><hh:beginNum page="1" footnote="1" endnote="1" pic="1" tbl="1" equation="1"/><hh:refList><hh:fontfaces itemCnt="7">${ff}</hh:fontfaces><hh:borderFills itemCnt="3">${bf(1,'NONE')}${bf(2,'SOLID')}${bf(3,'SOLID','#E7E6E6')}</hh:borderFills><hh:charProperties itemCnt="10">${cp(0,1200,0,0,-5)}${cp(1,1200,1,1,-5)}${cp(2,2000,1,1,-3)}${cp(3,1000,1,1)}${cp(4,1200,0,0)}${cp(5,950,0,1)}${cp(6,950,1,1)}${cp(7,1700,1,1)}${cp(8,150,0,1)}${cp(9,500,0,1)}</hh:charProperties><hh:tabProperties itemCnt="1"><hh:tabPr id="0" autoTabLeft="0" autoTabRight="0"/></hh:tabProperties><hh:paraProperties itemCnt="10">${pp(0,'JUSTIFY')}${pp(1,'CENTER')}${pp(2,'RIGHT')}${pp(3,'LEFT')}${pp(4,'JUSTIFY',160)}${pp(5,'CENTER',130)}${pp(6,'LEFT',124)}${pp(7,'CENTER',124)}${pp(8,'LEFT',100)}${pp(9,'LEFT',124,true,200)}</hh:paraProperties><hh:styles itemCnt="1"><hh:style id="0" type="PARA" name="바탕글" engName="Normal" paraPrIDRef="0" charPrIDRef="0" nextStyleIDRef="0" langID="1042" lockForm="0"/></hh:styles></hh:refList><hh:compatibleDocument targetProgram="HWP201X"><hh:layoutCompatibility/></hh:compatibleDocument><hh:docOption><hh:linkinfo path="" pageInherit="0" footnoteInherit="0"/></hh:docOption></hh:head>`;
+// Diary print CSS uses A4, 20 mm margins, 9.5 pt body, 1.24 line height.
+// Keep each checkbox with its label; normalize only generated diary activity options.
+function diaryHxCell(c){
+ if(!c.ticks?.length)return c.text;
+ const text=String(c.text||''),idx=text.indexOf('\n');
+ const choices=c.ticks.map((x,i)=>((i===0?'':' ')+(x.on?'☑':'□')+'\u202f'+x.label)).join('');
+ return choices+(idx<0?'':text.slice(idx));
 }
-function hxSection(B){
+const diaryHxLayout=Object.freeze({pageWidth:59528,margin:5669,row:1600,cellX:400,cellY:150,tableGap:300,line:1178,titleLine:2040});
+function hxHeader(diary=false){
+ const L=['HANGUL','LATIN','HANJA','JAPANESE','OTHER','SYMBOL','USER'];
+ const ff=L.map(l=>`<hh:fontface lang="${l}" fontCnt="2"><hh:font id="0" face="${diary?'맑은 고딕':'함초롬바탕'}" type="TTF" isEmbedded="0"/><hh:font id="1" face="${diary?'맑은 고딕':'함초롬돋움'}" type="TTF" isEmbedded="0"/></hh:fontface>`).join('');
+ const seven=(v)=>`hangul="${v}" latin="${v}" hanja="${v}" japanese="${v}" other="${v}" symbol="${v}" user="${v}"`;
+ const bd=(t,c)=>['left','right','top','bottom'].map(s=>`<hh:${s}Border type="${t}" width="${diary?'0.25 mm':'0.12 mm'}" color="${c}"/>`).join('');
+ const bf=(id,t,fill)=>`<hh:borderFill id="${id}" threeD="0" shadow="0" centerLine="NONE" breakCellSeparateLine="0"><hh:slash type="NONE" Crooked="0" isCounter="0"/><hh:backSlash type="NONE" Crooked="0" isCounter="0"/>${bd(t,diary?'#666666':'#555555')}<hh:diagonal type="SOLID" width="0.1 mm" color="#000000"/>${fill?`<hc:fillBrush><hc:winBrush faceColor="${fill}" hatchColor="#999999" alpha="0"/></hc:fillBrush>`:''}</hh:borderFill>`;
+ const cp=(id,h,bold,f,sp)=>`<hh:charPr id="${id}" height="${h}" textColor="#000000" shadeColor="none" useFontSpace="0" useKerning="0" symMark="NONE" borderFillIDRef="1"><hh:fontRef ${seven(f||0)}/><hh:ratio ${seven(100)}/><hh:spacing ${seven(diary?0:sp||0)}/><hh:relSz ${seven(100)}/><hh:offset ${seven(0)}/>${bold?'<hh:bold/>':''}<hh:underline type="NONE" shape="SOLID" color="#000000"/><hh:strikeout shape="NONE" color="#000000"/><hh:outline type="NONE"/><hh:shadow type="NONE" color="#B2B2B2" offsetX="10" offsetY="10"/></hh:charPr>`;
+ const pp=(id,al,ls,k=false,before=0,after=0,fixed=false)=>`<hh:paraPr id="${id}" tabPrIDRef="0" condense="0" fontLineHeight="0" snapToGrid="${diary?0:1}" suppressLineNumbers="0" checked="0"><hh:align horizontal="${al}" vertical="BASELINE"/><hh:heading type="NONE" idRef="0" level="0"/><hh:breakSetting breakLatinWord="KEEP_WORD" breakNonLatinWord="KEEP_WORD" widowOrphan="0" keepWithNext="${k?1:0}" keepLines="0" pageBreakBefore="0" lineWrap="BREAK"/><hh:autoSpacing eAsianEng="0" eAsianNum="0"/><hh:margin><hc:intent value="0" unit="HWPUNIT"/><hc:left value="0" unit="HWPUNIT"/><hc:right value="0" unit="HWPUNIT"/><hc:prev value="${before}" unit="HWPUNIT"/><hc:next value="${after}" unit="HWPUNIT"/></hh:margin><hh:lineSpacing type="${fixed?'FIXED':'PERCENT'}" value="${ls||160}" unit="HWPUNIT"/><hh:border borderFillIDRef="1" offsetLeft="0" offsetRight="0" offsetTop="0" offsetBottom="0" connect="0" ignoreMargin="0"/></hh:paraPr>`;
+ return `<?xml version="1.0" encoding="UTF-8" standalone="yes" ?><hh:head ${HXNS} version="1.4" secCnt="1"><hh:beginNum page="1" footnote="1" endnote="1" pic="1" tbl="1" equation="1"/><hh:refList><hh:fontfaces itemCnt="7">${ff}</hh:fontfaces><hh:borderFills itemCnt="3">${bf(1,'NONE')}${bf(2,'SOLID')}${bf(3,'SOLID',diary?'':'#E7E6E6')}</hh:borderFills><hh:charProperties itemCnt="10">${cp(0,1200,0,0,-5)}${cp(1,1200,1,1,-5)}${cp(2,2000,1,1,-3)}${cp(3,1000,1,1)}${cp(4,1200,0,0)}${cp(5,950,0,1)}${cp(6,950,1,1)}${cp(7,1700,1,1)}${cp(8,150,0,1)}${cp(9,500,0,1)}</hh:charProperties><hh:tabProperties itemCnt="1"><hh:tabPr id="0" autoTabLeft="0" autoTabRight="0"/></hh:tabProperties><hh:paraProperties itemCnt="${diary?16:10}">${pp(0,'JUSTIFY')}${pp(1,'CENTER')}${pp(2,'RIGHT')}${pp(3,'LEFT')}${pp(4,'JUSTIFY',160)}${pp(5,'CENTER',130)}${pp(6,'LEFT',124)}${pp(7,'CENTER',124)}${pp(8,'LEFT',100)}${pp(9,'LEFT',124,true,200)}${diary?[
+  pp(10,'CENTER',diaryHxLayout.titleLine,true,0,500,true),
+  pp(11,'LEFT',diaryHxLayout.line,false,0,300,true),
+  pp(12,'LEFT',diaryHxLayout.line,true,0,300,true),
+  pp(13,'LEFT',diaryHxLayout.line,false,0,0,true),
+  pp(14,'CENTER',diaryHxLayout.line,false,0,0,true),
+  pp(15,'RIGHT',1805,false,0,200,true)
+ ].join(''):''}</hh:paraProperties><hh:styles itemCnt="1"><hh:style id="0" type="PARA" name="바탕글" engName="Normal" paraPrIDRef="0" charPrIDRef="0" nextStyleIDRef="0" langID="1042" lockForm="0"/></hh:styles></hh:refList><hh:compatibleDocument targetProgram="HWP201X"><hh:layoutCompatibility/></hh:compatibleDocument><hh:docOption><hh:linkinfo path="" pageInherit="0" footnoteInherit="0"/></hh:docOption></hh:head>`;
+}
+function hxSection(B,diary=false){
  let pid=1,tid=1;const compact=B.some(x=>x.compact);
  const P=(text,{al=0,cp=0}={})=>String(text==null?'':text).split('\n').map(t=>`<hp:p id="${pid++}" paraPrIDRef="${al}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="${cp}">${t?`<hp:t>${xe(t)}</hp:t>`:'<hp:t/>'}</hp:run></hp:p>`).join('');
- const HX_PAGE_W=59528,HX_SIDE=5669,TW=HX_PAGE_W-2*HX_SIDE;
+ const HX_PAGE_W=diaryHxLayout.pageWidth,HX_SIDE=diaryHxLayout.margin,TW=HX_PAGE_W-2*HX_SIDE;
  const tbl=(rows,ws,al,asChar,tight=false)=>{ /* rows: [[{text,label,span,rs,skip}]] ws: 열 너비 */
-  const rc=rows.length,cc=ws.length,RH=tight?1650:2600;
+  const rc=rows.length,cc=ws.length,RH=diary?diaryHxLayout.row:tight?1650:2600;
+  const mx=diary?diaryHxLayout.cellX:tight?360:567,my=diary?diaryHxLayout.cellY:tight?155:425;
+  const heights=rows.map(r=>diary?Math.max(RH,...r.map(c=>String(c.text||'').split('\n').length*diaryHxLayout.line+2*my)):(r[0]?.h||RH));
   const trs=rows.map((r,ri)=>{let ci=0;return '<hp:tr>'+r.map(c=>{while(c._at!=null&&ci<c._at)ci++;const sp=c.span||1,w=ws.slice(ci,ci+sp).reduce((a,x)=>a+x,0),rs=c.rs||1;
-   const x=`<hp:tc name="" header="0" hasMargin="1" protect="0" editable="0" dirty="0" borderFillIDRef="${c.label?3:2}"><hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="${tight||c.label?'CENTER':'TOP'}" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">${P(c.text,{al:tight?(c.label||c.center?7:6):(c.label||c.center?5:3),cp:tight?(c.label?6:5):(c.label?(c.small?3:1):0)})}</hp:subList><hp:cellAddr colAddr="${ci}" rowAddr="${ri}"/><hp:cellSpan colSpan="${sp}" rowSpan="${rs}"/><hp:cellSz width="${w}" height="${(c.h||RH)*rs}"/><hp:cellMargin left="${tight?360:567}" right="${tight?360:567}" top="${tight?155:425}" bottom="${tight?155:425}"/></hp:tc>`;ci+=sp;return x}).join('')+'</hp:tr>'}).join('');
-  const W=ws.reduce((a,x)=>a+x,0),H=rows.reduce((a,r)=>a+(r[0]&&r[0].h||RH),0);
-  return `<hp:p id="${pid++}" paraPrIDRef="${al||0}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="0"><hp:tbl id="${tid++}" zOrder="0" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="0" rowCnt="${rc}" colCnt="${cc}" cellSpacing="0" borderFillIDRef="2" noAdjust="0"><hp:sz width="${W}" widthRelTo="ABSOLUTE" height="${H}" heightRelTo="ABSOLUTE" protect="0"/><hp:pos treatAsChar="${asChar?1:0}" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="${asChar?'LEFT':'CENTER'}" vertOffset="0" horzOffset="0"/><hp:outMargin left="0" right="0" top="0" bottom="0"/><hp:inMargin left="${tight?360:567}" right="${tight?360:567}" top="${tight?155:425}" bottom="${tight?155:425}"/>${trs}</hp:tbl><hp:t/></hp:run></hp:p>`;
+   const x=`<hp:tc name="" header="0" hasMargin="1" protect="0" editable="0" dirty="0" borderFillIDRef="${c.label?3:2}"><hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="${diary?'TOP':tight||c.label?'CENTER':'TOP'}" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">${P(c.text,{al:diary?(c.label||c.center?14:13):tight?(c.label||c.center?7:6):(c.label||c.center?5:3),cp:tight?(c.label?6:5):(c.label?(c.small?3:1):0)})}</hp:subList><hp:cellAddr colAddr="${ci}" rowAddr="${ri}"/><hp:cellSpan colSpan="${sp}" rowSpan="${rs}"/><hp:cellSz width="${w}" height="${(diary?heights[ri]:c.h||RH)*rs}"/><hp:cellMargin left="${mx}" right="${mx}" top="${my}" bottom="${my}"/></hp:tc>`;ci+=sp;return x}).join('')+'</hp:tr>'}).join('');
+  const W=ws.reduce((a,x)=>a+x,0),H=heights.reduce((a,h)=>a+h,0);
+  return `<hp:p id="${pid++}" paraPrIDRef="${al||0}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="0"><hp:tbl id="${tid++}" zOrder="0" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="0" rowCnt="${rc}" colCnt="${cc}" cellSpacing="0" borderFillIDRef="2" noAdjust="0"><hp:sz width="${W}" widthRelTo="ABSOLUTE" height="${H}" heightRelTo="ABSOLUTE" protect="0"/><hp:pos treatAsChar="${asChar?1:0}" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="${asChar?'LEFT':'CENTER'}" vertOffset="0" horzOffset="0"/><hp:outMargin left="0" right="0" top="0" bottom="${diary?diaryHxLayout.tableGap:0}"/><hp:inMargin left="${mx}" right="${mx}" top="${my}" bottom="${my}"/>${trs}</hp:tbl><hp:t/></hp:run></hp:p>`;
  };
  const body=B.map(b=>{
-  if(b.t==='title')return b.compact?P(b.text,{al:7,cp:7}):P(b.text,{al:1,cp:2})+P('');
+  if(b.t==='title')return diary?P(b.text,{al:10,cp:7}):b.compact?P(b.text,{al:7,cp:7}):P(b.text,{al:1,cp:2})+P('');
   if(b.t==='approval'){const n=b.labels.length,ws=[2000].concat(Array(n).fill(4800));
    return tbl([[{text:'결\n재',label:1,small:1,rs:2,h:1300}].concat(b.labels.map(l=>({text:l,label:1,small:1,h:1300}))),b.labels.map((l,i)=>({text:'',_at:i+1,h:2600}))],ws,2,1)}
+  if(b.t==='sign'&&diary)return P(b.date,{al:15,cp:5})+P(`작성자  ${b.name||'            '}  (서명)`,{al:15,cp:5});
   if(b.t==='sign'&&b.compact)return P(`${b.date}   작성자  ${b.name||'         '}  (서명)`,{al:2,cp:5});
   if(b.t==='sign')return P('')+P(b.date,{al:2,cp:4})+P(`작성자  ${b.name||'            '}  (서명)`,{al:2,cp:4});
   if(b.t==='center')return P(b.text,{al:1,cp:b.bold?1:0});
   if(b.t==='gap'||b.t==='line')return P('');
-  if(b.t==='p')return P(b.text,{al:b.compact?(b.keep?9:6):0,cp:b.compact?(b.bold?6:5):(b.bold?1:0)});
+  if(b.t==='p')return P(b.text,{al:diary?(b.keep?12:11):b.compact?(b.keep?9:6):0,cp:b.compact?(b.bold?6:5):(b.bold?1:0)});
   if(b.t==='table'){const cols=Math.max(...b.rows.map(r=>r.reduce((n,c)=>n+(c.span||1),0)));
-   const tw=b.w&&b.w.length===cols?b.w.reduce((a,x)=>a+x,0):cols;const ws=(b.w&&b.w.length===cols?b.w:Array(cols).fill(1)).map(x=>Math.floor(TW*x/tw)); if(cols===2&&b.w?.[0]===1&&b.w?.[1]===4)ws[0]=8504; ws[cols-1]=TW-ws.slice(0,-1).reduce((a,x)=>a+x,0);
-   return tbl(b.rows.map(r=>r.map(c=>({text:c.label?c.text:String(c.text||'').replace(/^· /gm,'○ ').replace(/^- /gm,'  - '),label:c.label||c.q,span:c.span,center:c.opt}))),ws,b.compact?8:0,false,!!b.compact)+(b.compact?P("\u00a0",{al:8,cp:9}):"")}
+   const tw=b.w&&b.w.length===cols?b.w.reduce((a,x)=>a+x,0):cols;const ws=(b.w&&b.w.length===cols?b.w:Array(cols).fill(1)).map(x=>Math.floor(TW*x/tw)); if(!diary&&cols===2&&b.w?.[0]===1&&b.w?.[1]===4)ws[0]=8504; ws[cols-1]=TW-ws.slice(0,-1).reduce((a,x)=>a+x,0);
+   return tbl(b.rows.map(r=>r.map(c=>({text:diary?diaryHxCell(c):c.label?c.text:String(c.text||'').replace(/^· /gm,'○ ').replace(/^- /gm,'  - '),label:c.label||c.q,span:c.span,center:c.opt}))),ws,b.compact?8:0,diary,!!b.compact)+(!diary&&b.compact?P("\u00a0",{al:8,cp:9}):"")}
   return '';}).join('');
  // Keep the native section controls and line geometry so Hancom applies the page setup.
  const native=H['Contents/section0.xml'].trim();
@@ -245,7 +264,10 @@ function structuredPDF(name,blocks){
  w.document.write('<!doctype html><html lang="ko"><meta charset="utf-8"><title>'+esc(name)+'</title><style>'+style+'</style><body>'+B.blockHTML(blocks)+'</body></html>');w.document.close();
  setTimeout(()=>w.print(),420);
 }
-function hwpxBlocks(bs){return B.zip(Object.entries(H).map(([f,x])=>[f,f==='Contents/section0.xml'?hxSection(bs):f==='Contents/header.xml'?hxHeader():x]));}
+function hwpxBlocks(bs){
+ const diary=bs[0]?.t==='title'&&!!bs[0].compact&&bs[0].text==='업 무 일 지';
+ return B.zip(Object.entries(H).map(([f,x])=>[f,f==='Contents/section0.xml'?hxSection(bs,diary):f==='Contents/header.xml'?hxHeader(diary):x]));
+}
 B.hwpxBlocks=hwpxBlocks;
 function hwpx(text){return hwpxBlocks(text.split('\n').map(line=>({t:'p',text:line})));}
 function pdf(text){
